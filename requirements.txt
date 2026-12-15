@@ -1,2 +1,2 @@
-deepl>=1.21.0
+deepl>=1.21.0,<3
 python-dotenv>=1.0.0

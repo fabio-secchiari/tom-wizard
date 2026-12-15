@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-Traduce i capitoli inglesi verso tedesco e francese usando DeepL.
+Traduce i capitoli inglesi verso tedesco e francese con Claude (API
+Anthropic, default) oppure DeepL (TRANSLATOR=deepl).
 
 Strategia:
   1. Il sorgente LaTeX viene suddiviso in "testo" e "codice" (comandi,
@@ -25,7 +26,6 @@ from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 from xml.sax.saxutils import escape as xml_escape, unescape as xml_unescape
 
-import deepl
 from dotenv import load_dotenv
 
 # ============================================================
@@ -44,6 +44,11 @@ TARGET_LANGS = {
 # tag e la cache si riusa meglio quando cambia solo una parte di un capitolo.
 CHUNK_TARGET_CHARS = 4_000
 CHUNK_MAX_CHARS = 20_000          # DeepL accetta fino a 128 KiB per richiesta
+
+# Motore di traduzione: "claude" (default) o "deepl".
+TRANSLATOR = os.getenv("TRANSLATOR", "claude").strip().lower()
+CLAUDE_MODEL = os.getenv("CLAUDE_MODEL", "claude-sonnet-5-5")
+LANG_NAMES = {"de": "German", "fr": "French"}
 
 # Cache delle traduzioni già pagate (una per lingua). In CI viene salvata con
 # actions/cache anche quando la run fallisce, così non si ripaga la quota.
@@ -311,15 +316,155 @@ def blank_lines_inside_groups(text: str) -> int:
 
 
 # ============================================================
-# DEEPL
+# MOTORI DI TRADUZIONE
 # ============================================================
 
-def get_deepl_client() -> "deepl.DeepLClient":
-    api_key = os.getenv("DEEPL_API_KEY")
-    if not api_key:
-        print("❌ DEEPL_API_KEY non trovata")
+class FatalTranslationError(RuntimeError):
+    """Errore che riguarda tutti i file (chiave non valida, credito o quota
+    esauriti): inutile continuare con gli altri."""
+
+
+class DeepLTranslator:
+    name = "DeepL"
+    cache_prefix = ""                     # cache storica: .translation_cache/{lang}.json
+
+    def __init__(self, api_key: str) -> None:
+        import deepl
+        self._deepl = deepl
+        self.client = deepl.DeepLClient(api_key)
+
+    def translate(self, xml: str, lang: str) -> str:
+        deepl = self._deepl
+        try:
+            return self.client.translate_text(
+                xml,
+                source_lang="EN",
+                target_lang=lang.upper(),
+                formality="prefer_more",
+                tag_handling="xml",
+                ignore_tags=["x"],
+                preserve_formatting=True,
+            ).text
+        except (deepl.QuotaExceededException, deepl.AuthorizationException) as e:
+            raise FatalTranslationError(f"Errore DeepL: {e}") from e
+
+    def check_budget(self, needed: int) -> bool:
+        return check_quota(self.client, needed)
+
+
+CLAUDE_SYSTEM = """You are a professional technical translator. You translate a user \
+manual for ToM+, a hobbyist-made dashboard/monitoring device for the Renault Twizy \
+electric vehicle, from English into {language}.
+
+The text you receive is a fragment of a LaTeX document in which every piece of \
+LaTeX code (commands, braces, math, file names, passwords, MQTT topics, URLs, \
+line breaks around code) has been replaced by a placeholder tag like <x id="12"/>. \
+The plain text is XML-escaped (&amp; &lt; &gt;).
+
+Rules:
+- Translate only the human-readable text. Return every <x id="N"/> tag exactly once, \
+unchanged. Never add, remove, duplicate or edit tags.
+- Tags may move only inside the same sentence when {language} word order requires it. \
+Never move a tag across a line break or into another sentence.
+- Keep the text XML-escaped exactly as in the input (&amp; &lt; &gt;). Do not add \
+LaTeX commands, Markdown or other markup.
+- Keep line breaks and blank lines exactly where they are. Keep leading and \
+trailing spaces.
+- Keep these names untranslated: ToM, ToM+, BigToM, Twizy, Renault, BMS, ESP32, \
+WiFi, MQTT, Tasmota, Home Assistant, OTA, GitHub, Codeberg, DeepL, and any \
+on-screen label written in English inside quotes.
+- {formality}
+- If a fragment has nothing to translate (only tags, numbers or names), return it \
+unchanged.
+
+Reply with JSON whose "translation" field holds the translated fragment."""
+
+CLAUDE_FORMALITY = {
+    "de": "Address the reader formally (Sie).",
+    "fr": "Address the reader formally (vous).",
+}
+
+
+class ClaudeTranslator:
+    name = "Claude"
+    cache_prefix = "claude-"
+
+    def __init__(self, api_key: str) -> None:
+        import anthropic
+        self._anthropic = anthropic
+        # Il rate limit dei conti nuovi è basso: l'SDK ritenta da solo i 429.
+        self.client = anthropic.Anthropic(api_key=api_key, max_retries=8, timeout=600)
+
+    def translate(self, xml: str, lang: str) -> str:
+        anthropic = self._anthropic
+        system = CLAUDE_SYSTEM.format(language=LANG_NAMES[lang],
+                                      formality=CLAUDE_FORMALITY[lang])
+        try:
+            response = self.client.beta.messages.create(
+                model=CLAUDE_MODEL,
+                max_tokens=16000,             # blocchi <= 20k caratteri
+                system=system,
+                messages=[{"role": "user", "content": xml}],
+                output_config={
+                    "effort": "low",
+                    "format": {
+                        "type": "json_schema",
+                        "schema": {
+                            "type": "object",
+                            "properties": {"translation": {"type": "string"}},
+                            "required": ["translation"],
+                            "additionalProperties": False,
+                        },
+                    },
+                },
+                # Se un classificatore di sicurezza rifiuta per errore il
+                # blocco, l'API lo riprova da sola su un altro modello.
+                betas=["server-side-fallback-2026-07-01"],
+                fallbacks="default",
+            )
+        except (anthropic.AuthenticationError, anthropic.PermissionDeniedError) as e:
+            raise FatalTranslationError(f"Errore API Claude (chiave non valida?): {e}") from e
+        except anthropic.BadRequestError as e:
+            if "credit" in str(e).lower():
+                raise FatalTranslationError(f"Credito API Claude esaurito: {e}") from e
+            raise RuntimeError(f"Errore API Claude: {e}") from e
+        except anthropic.APIError as e:
+            raise RuntimeError(f"Errore API Claude: {e}") from e
+
+        if response.stop_reason == "refusal":
+            raise RuntimeError("Claude ha rifiutato il blocco")
+        if response.stop_reason == "max_tokens":
+            raise RuntimeError("risposta di Claude troncata (max_tokens)")
+        text = next((b.text for b in response.content if b.type == "text"), "")
+        try:
+            translation = json.loads(text)["translation"]
+        except (ValueError, KeyError, TypeError) as e:
+            raise RuntimeError(f"risposta di Claude non valida: {text[:80]!r}") from e
+        if not isinstance(translation, str):
+            raise RuntimeError("risposta di Claude non valida")
+        return translation
+
+    def check_budget(self, needed: int) -> bool:
+        # Nessuna API per il credito residuo: solo una stima (~4 caratteri per
+        # token in ingresso, un po' di più in uscita).
+        print(f"Traduzione con {CLAUDE_MODEL}: ~{needed:,} caratteri da tradurre "
+              f"(~{needed // 3:,} token in ingresso + prompt, simili in uscita).")
+        return True
+
+
+def get_translator():
+    if TRANSLATOR == "deepl":
+        key_name, cls = "DEEPL_API_KEY", DeepLTranslator
+    elif TRANSLATOR == "claude":
+        key_name, cls = "ANTHROPIC_API_KEY", ClaudeTranslator
+    else:
+        print(f"❌ TRANSLATOR sconosciuto: {TRANSLATOR!r} (usa 'claude' o 'deepl')")
         sys.exit(1)
-    return deepl.DeepLClient(api_key)
+    api_key = os.getenv(key_name)
+    if not api_key:
+        print(f"❌ {key_name} non trovata")
+        sys.exit(1)
+    return cls(api_key)
 
 
 # ------------------------------------------------------------
@@ -330,7 +475,10 @@ _caches: Dict[str, Dict[str, str]] = {}
 
 
 def _cache_file(lang: str) -> Path:
-    return CACHE_DIR / f"{lang}.json"
+    # Ogni motore ha la sua cache: le traduzioni DeepL non vengono riusate
+    # quando si traduce con Claude e viceversa.
+    prefix = "" if TRANSLATOR == "deepl" else f"{TRANSLATOR}-"
+    return CACHE_DIR / f"{prefix}{lang}.json"
 
 
 def cache_for(lang: str) -> Dict[str, str]:
@@ -396,47 +544,38 @@ def chunk_problem(translated: str, chunk: Chunk, placeholders: Dict[int, str],
 # Traduzione
 # ------------------------------------------------------------
 
-def deepl_translate(client: "deepl.DeepLClient", xml: str, lang: str,
-                    stats: Dict[str, int]) -> str:
+def engine_translate(translator, xml: str, lang: str, stats: Dict[str, int]) -> str:
     cache = cache_for(lang)
     key = cache_key(xml, lang)
     if key in cache:
         stats["cached"] += 1
         return cache[key]
     try:
-        res = client.translate_text(
-            xml,
-            source_lang="EN",
-            target_lang=lang.upper(),
-            formality="prefer_more",
-            tag_handling="xml",
-            ignore_tags=["x"],
-            preserve_formatting=True,
-        )
-    except deepl.DeepLException as e:
+        text = translator.translate(xml, lang)
+    except Exception:
         Path("debug_protected.txt").write_text(xml, encoding="utf-8")
-        raise RuntimeError(f"Errore DeepL: {e} (blocco salvato in debug_protected.txt)") from e
+        raise
     stats["requests"] += 1
     stats["chars"] += len(TAG_RE.sub("", xml))
-    cache[key] = res.text
+    cache[key] = text
     save_cache(lang)
-    return res.text
+    return text
 
 
 def translate_chunk(client, chunk: Chunk, placeholders: Dict[int, str], lang: str,
                     start_depth: int, depth_before: Dict[int, int],
                     stats: Dict[str, int], level: int = 0) -> str:
-    """Traduce un blocco; se DeepL ne rovina la struttura lo ritraduce
+    """Traduce un blocco; se il traduttore ne rovina la struttura lo ritraduce
     diviso in pezzi più piccoli (una riga alla volta)."""
     if not chunk.has_text():
         return chunk.xml
-    translated = deepl_translate(client, chunk.xml, lang, stats)
+    translated = engine_translate(client, chunk.xml, lang, stats)
     problem = chunk_problem(translated, chunk, placeholders, start_depth, depth_before)
     if problem is None:
         return translated
     parts = split_chunk(chunk, placeholders)
     if level >= 1 or len(parts) <= 1:
-        raise RuntimeError(f"DeepL ha rovinato la struttura LaTeX: {problem}")
+        raise RuntimeError(f"il traduttore ha rovinato la struttura LaTeX: {problem}")
     stats["retried"] += 1
     out, depth = [], start_depth
     for part in parts:
@@ -465,7 +604,7 @@ def pending_chars(text: str, lang: str) -> int:
                if c.has_text() and cache_key(c.xml, lang) not in cache)
 
 
-def translate_text(client: "deepl.DeepLClient", text: str, target_lang: str,
+def translate_text(client, text: str, target_lang: str,
                    stats: Optional[Dict[str, int]] = None) -> str:
     if not text.strip():
         return text
@@ -483,7 +622,7 @@ def translate_text(client: "deepl.DeepLClient", text: str, target_lang: str,
 
     missing = [i for i in placeholders if seen.get(i, 0) != 1]
     if missing:
-        raise RuntimeError(f"DeepL ha alterato i segnaposto LaTeX (id {missing[:5]})")
+        raise RuntimeError(f"il traduttore ha alterato i segnaposto LaTeX (id {missing[:5]})")
 
     translated = "".join(result)
     # La struttura delle graffe ora è garantita uguale al sorgente, quindi le
@@ -492,11 +631,11 @@ def translate_text(client: "deepl.DeepLClient", text: str, target_lang: str,
     if blank_lines_inside_groups(text) == 0:
         translated, fixed = fix_blank_lines_inside_groups(translated)
         if fixed:
-            print(f"    ⚠️ Corrette {len(fixed)} righe vuote inserite da DeepL dentro {{...}}:")
+            print(f"    ⚠️ Corrette {len(fixed)} righe vuote inserite dal traduttore dentro {{...}}:")
             for f in fixed[:10]:
                 print(f"       {f}")
     elif blank_lines_inside_groups(translated) != blank_lines_inside_groups(text):
-        raise RuntimeError("DeepL ha cambiato le righe vuote dentro {...} (LaTeX non valido)")
+        raise RuntimeError("il traduttore ha cambiato le righe vuote dentro {...} (LaTeX non valido)")
     return translated
 
 
@@ -504,7 +643,7 @@ def translate_text(client: "deepl.DeepLClient", text: str, target_lang: str,
 # FILE
 # ============================================================
 
-def translate_file(client: "deepl.DeepLClient", source_file: Path,
+def translate_file(client, source_file: Path,
                    target_dir: Path, lang: str, stats: Dict[str, int]) -> bool:
     target_dir.mkdir(parents=True, exist_ok=True)
     target_file = target_dir / source_file.name
@@ -514,6 +653,8 @@ def translate_file(client: "deepl.DeepLClient", source_file: Path,
 
     try:
         translated = translate_text(client, content, lang, stats)
+    except FatalTranslationError:
+        raise
     except Exception as e:
         print(f"    ❌ Errore: {e}")
         return False
@@ -527,7 +668,7 @@ def translate_file(client: "deepl.DeepLClient", source_file: Path,
 # MAIN
 # ============================================================
 
-def check_quota(client: "deepl.DeepLClient", needed: int) -> bool:
+def check_quota(client, needed: int) -> bool:
     """False solo se la quota DeepL sicuramente non basta. Qualsiasi problema
     nel leggerla (es. API della libreria cambiata) non blocca la traduzione."""
     try:
@@ -568,20 +709,23 @@ def main(files_to_translate: Optional[List[str]] = None) -> int:
 
     needed = sum(pending_chars(f.read_text(encoding="utf-8"), lang)
                  for f in source_files for lang in TARGET_LANGS)
-    client = get_deepl_client()
-    if needed and not check_quota(client, needed):
+    client = get_translator()
+    if needed and not client.check_budget(needed):
         return 1
 
     stats = {"cached": 0, "requests": 0, "chars": 0, "retried": 0}
     total_jobs = len(source_files) * len(TARGET_LANGS)
     success_count = 0
-    for source_file in source_files:
-        for lang, target_dir in TARGET_LANGS.items():
-            if translate_file(client, source_file, target_dir, lang, stats):
-                success_count += 1
+    try:
+        for source_file in source_files:
+            for lang, target_dir in TARGET_LANGS.items():
+                if translate_file(client, source_file, target_dir, lang, stats):
+                    success_count += 1
+    except FatalTranslationError as e:
+        print(f"    ❌ {e}\n❌ Traduzione interrotta: il problema riguarda tutti i file.")
 
     print(f"\nTraduzione completata: {success_count}/{total_jobs} file tradotti con successo.")
-    print(f"Blocchi dalla cache: {stats['cached']}, richieste a DeepL: {stats['requests']} "
+    print(f"Blocchi dalla cache: {stats['cached']}, richieste a {client.name}: {stats['requests']} "
           f"(~{stats['chars']:,} caratteri), blocchi ritradotti a pezzi: {stats['retried']}.")
     return 0 if success_count == total_jobs else 1
 

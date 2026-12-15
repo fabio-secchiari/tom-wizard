@@ -364,6 +364,9 @@ def brace_delta(code: str) -> int:
     return code.count("{") - code.count("}")
 
 
+STRUCT_RE = re.compile(r"\n|\\(?:begin|end|item|chapter|(?:sub)*section|paragraph|par)\b")
+
+
 def chunk_problem(translated: str, chunk: Chunk, placeholders: Dict[int, str],
                   start_depth: int, depth_before: Dict[int, int]) -> Optional[str]:
     """None se la traduzione di un blocco è strutturalmente valida, altrimenti
@@ -375,6 +378,12 @@ def chunk_problem(translated: str, chunk: Chunk, placeholders: Dict[int, str],
         missing = set(chunk.ids) - set(ids)
         extra = [i for i in ids if ids.count(i) > 1 or i not in chunk.ids]
         return f"segnaposto mancanti {sorted(missing)[:5]} / in più {sorted(set(extra))[:5]}"
+    # I segnaposto "strutturali" (a capo, \begin/\end, \item, titoli) devono
+    # restare nello stesso ordine: DeepL può spostare parole dentro una riga,
+    # non scambiare righe o argomenti (es. i tre argomenti di \iconbox).
+    struct = [i for i in ids if STRUCT_RE.search(placeholders[i])]
+    if struct != [i for i in chunk.ids if STRUCT_RE.search(placeholders[i])]:
+        return "ordine delle righe/ambienti cambiato"
     depth = start_depth
     for idx in ids:
         if depth != depth_before[idx]:
@@ -519,16 +528,24 @@ def translate_file(client: "deepl.DeepLClient", source_file: Path,
 # ============================================================
 
 def check_quota(client: "deepl.DeepLClient", needed: int) -> bool:
+    """False solo se la quota DeepL sicuramente non basta. Qualsiasi problema
+    nel leggerla (es. API della libreria cambiata) non blocca la traduzione."""
     try:
-        usage = client.get_usage().character
-    except deepl.DeepLException as e:
+        usage = client.get_usage()
+        detail = getattr(usage, "character", None)
+        count = getattr(detail, "count", None)
+        limit = getattr(detail, "limit", None)
+        end_time = getattr(usage, "end_time", None)   # solo deepl >= 2
+    except Exception as e:                            # noqa: BLE001
         print(f"⚠️ Impossibile leggere la quota DeepL ({e}), proseguo.")
         return True
-    if not usage.valid or not usage.limit:
+    if count is None or not limit:
+        print("⚠️ Quota DeepL non disponibile, proseguo.")
         return True
-    left = usage.limit - usage.count
-    print(f"Quota DeepL: usati {usage.count:,} / {usage.limit:,} caratteri, "
-          f"disponibili {left:,}; da tradurre ~{needed:,}.")
+    left = limit - count
+    renew = f", si rinnova il {end_time:%d/%m/%Y}" if end_time else ""
+    print(f"Quota DeepL: usati {count:,} / {limit:,} caratteri, disponibili {left:,}"
+          f"{renew}; da tradurre ~{needed:,}.")
     if needed > left:
         print("❌ Quota DeepL insufficiente: niente viene tradotto finché la quota non si "
               "rinnova (o non si passa a un piano superiore).")

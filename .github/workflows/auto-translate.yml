@@ -108,16 +108,22 @@ jobs:
             echo "No English chapters changed."
           fi
 
-      # Cache delle traduzioni DeepL: i blocchi già tradotti non consumano quota.
-      - name: Restore DeepL translation cache
+      # Cache delle traduzioni: i blocchi già tradotti non si ripagano.
+      - name: Restore translation cache
         uses: actions/cache/restore@v4
         with:
           path: .translation_cache
-          key: deepl-cache-${{ github.run_id }}
-          restore-keys: deepl-cache-
+          key: translation-cache-${{ github.run_id }}
+          restore-keys: |
+            translation-cache-
+            deepl-cache-
 
       - name: Translate changed chapters
         env:
+          # Motore: "claude" (default) o "deepl", sovrascrivibile con la
+          # variabile di repository TRANSLATOR (Settings > Variables).
+          TRANSLATOR: ${{ vars.TRANSLATOR || 'claude' }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           DEEPL_API_KEY: ${{ secrets.DEEPL_API_KEY }}
         shell: bash
         run: |
@@ -138,12 +144,12 @@ jobs:
           fi
 
       # Salvata anche se la traduzione fallisce (es. quota esaurita a metà)
-      - name: Save DeepL translation cache
+      - name: Save translation cache
         if: always() && hashFiles('.translation_cache/*.json') != ''
         uses: actions/cache/save@v4
         with:
           path: .translation_cache
-          key: deepl-cache-${{ github.run_id }}
+          key: translation-cache-${{ github.run_id }}
 
       # ========== MARKDOWN (sito web) ==========
       # Rigenera markdown/index*.md dai sorgenti (anche DE/FR appena tradotti).
@@ -212,7 +218,7 @@ jobs:
           commit-message: "chore: auto-translate DE/FR + rebuild Markdown/PDFs"
           title: "Auto-translate: update DE/FR + Markdown + PDFs"
           body: |
-            Traduzione automatica (DeepL) + Markdown del sito rigenerati + PDF ricompilati.
+            Traduzione automatica (${{ vars.TRANSLATOR || 'claude' }}) + Markdown del sito rigenerati + PDF ricompilati.
 
             **File inglesi modificati:**
             `${{ steps.changed.outputs.files }}`

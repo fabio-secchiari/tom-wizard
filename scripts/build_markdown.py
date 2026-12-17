@@ -18,6 +18,7 @@ come nei Markdown usati finora dal sito.
 Dopo pandoc controlla che nel Markdown non sia rimasto nessun comando LaTeX
 non convertito e che i caratteri speciali (es. GIVE_ME_DF!) siano intatti.
 """
+import os
 import re
 import subprocess
 import sys
@@ -138,6 +139,13 @@ def check_output(lang: str, md: str) -> List[str]:
         problems.append(f"comandi LaTeX rimasti nel Markdown: {leftovers}")
     if lang == "en":
         problems += [f"manca '{s}'" for s in MUST_CONTAIN if s not in md]
+    # Il sito gira su un server che distingue maiuscole e minuscole:
+    # "Foo.png" non trova "Foo.PNG", anche se il PDF compila.
+    missing = sorted({p for p in re.findall(r"\]\(((?:figures|icons)/[^)\s]+)\)", md)
+                      if not (ROOT / p).parent.is_dir()
+                      or Path(p).name not in os.listdir(ROOT / Path(p).parent)})
+    if missing:
+        problems.append(f"immagini inesistenti (controlla maiuscole/minuscole): {missing}")
     return problems
 
 

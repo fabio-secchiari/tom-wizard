@@ -304,7 +304,7 @@ Affiche la liste des derniers trajets et leurs détails.
 :::
 
 ::: tcolorbox
-![image](icons/Gyroscope.png){height="8mm"} **Page gyroscope**\
+![image](icons/Gyroscope.PNG){height="8mm"} **Page gyroscope**\
 Affiche les principales valeurs du gyroscope et des informations diverses.
 :::
 
@@ -429,12 +429,12 @@ L'état binaire de la broche PIN2 du connecteur d'extension.
 ### Groupe gyroscope
 
 ::: tcolorbox
-![image](icons/InclDX.PNG){height="8mm"} **(62) Gyroscope, axe X à droite (°)**\
+![image](icons/InclDx.PNG){height="8mm"} **(62) Gyroscope, axe X à droite (°)**\
 L'angle actuel vers la droite selon l'axe X.
 :::
 
 ::: tcolorbox
-![image](icons/InclSX.PNG){height="8mm"} **(62) Gyroscope, axe X à gauche (°)**\
+![image](icons/InclSx.PNG){height="8mm"} **(62) Gyroscope, axe X à gauche (°)**\
 L'angle actuel vers la gauche selon l'axe X.
 :::
 
@@ -528,7 +528,7 @@ L'autonomie restante calculée par le tableau de bord d'origine.
 :::
 
 ::: tcolorbox
-![image](icons/KmRCalc.png){height="8mm"} **(51) Kilomètres restants calculés ($km$)**\
+![image](icons/KmRCalc.PNG){height="8mm"} **(51) Kilomètres restants calculés ($km$)**\
 L'autonomie restante calculée par le ToM+ avec une moyenne pondérée personnalisable.
 :::
 
@@ -1023,7 +1023,7 @@ Passe à la page des réglages WiFi. (Section [4.1](#sec:wifi_settings){referen
 :::
 
 ::: tcolorbox
-![image](icons/MQTTBianco.PNG){height="8mm"} **Page des réglages MQTT**\
+![image](icons/MQTTbianco.PNG){height="8mm"} **Page des réglages MQTT**\
 Passe à la page des réglages MQTT. (Section [4.2](#sec:MQTT){reference-type="ref" reference="sec:MQTT"})
 :::
 

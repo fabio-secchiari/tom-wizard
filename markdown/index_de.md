@@ -304,7 +304,7 @@ Zeigt die Liste der letzten Fahrten mit ihren Details.
 :::
 
 ::: tcolorbox
-![image](icons/Gyroscope.png){height="8mm"} **Gyroskopseite**\
+![image](icons/Gyroscope.PNG){height="8mm"} **Gyroskopseite**\
 Zeigt die wichtigsten Werte des Gyroskops und Verschiedenes.
 :::
 
@@ -429,12 +429,12 @@ Der binäre Zustand von PIN2 des Erweiterungsanschlusses.
 ### Gruppe Gyroskop
 
 ::: tcolorbox
-![image](icons/InclDX.PNG){height="8mm"} **(62) Gyroskop X-Achse rechts (°)**\
+![image](icons/InclDx.PNG){height="8mm"} **(62) Gyroskop X-Achse rechts (°)**\
 Der aktuelle Neigungswinkel nach rechts entlang der X-Achse.
 :::
 
 ::: tcolorbox
-![image](icons/InclSX.PNG){height="8mm"} **(62) Gyroskop X-Achse links (°)**\
+![image](icons/InclSx.PNG){height="8mm"} **(62) Gyroskop X-Achse links (°)**\
 Der aktuelle Neigungswinkel nach links entlang der X-Achse.
 :::
 
@@ -528,7 +528,7 @@ Die vom originalen Dashboard berechnete Restreichweite.
 :::
 
 ::: tcolorbox
-![image](icons/KmRCalc.png){height="8mm"} **(51) Berechnete Restreichweite ($km$)**\
+![image](icons/KmRCalc.PNG){height="8mm"} **(51) Berechnete Restreichweite ($km$)**\
 Die von ToM+ mit einem einstellbaren gewichteten Mittelwert berechnete Restreichweite.
 :::
 
@@ -1023,7 +1023,7 @@ Wechselt zu den WLAN-Einstellungen. (Abschnitt [4.1](#sec:wifi_settings){refere
 :::
 
 ::: tcolorbox
-![image](icons/MQTTBianco.PNG){height="8mm"} **Seite MQTT-Einstellungen**\
+![image](icons/MQTTbianco.PNG){height="8mm"} **Seite MQTT-Einstellungen**\
 Wechselt zu den MQTT-Einstellungen. (Abschnitt [4.2](#sec:MQTT){reference-type="ref" reference="sec:MQTT"})
 :::
 

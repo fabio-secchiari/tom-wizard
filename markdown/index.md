@@ -304,7 +304,7 @@ Shows the list of last trips and their details.
 :::
 
 ::: tcolorbox
-![image](icons/Gyroscope.png){height="8mm"} **Gyroscope page**\
+![image](icons/Gyroscope.PNG){height="8mm"} **Gyroscope page**\
 Shows main values about the gyroscope and miscellaneous.
 :::
 
@@ -429,12 +429,12 @@ The binary state of the expansion port PIN2.
 ### Gyroscope group
 
 ::: tcolorbox
-![image](icons/InclDX.PNG){height="8mm"} **(62) Gyroscope right X-axis (°)**\
+![image](icons/InclDx.PNG){height="8mm"} **(62) Gyroscope right X-axis (°)**\
 The current right angle of the gyroscope along the X-axis.
 :::
 
 ::: tcolorbox
-![image](icons/InclSX.PNG){height="8mm"} **(62) Gyroscope left X-axis (°)**\
+![image](icons/InclSx.PNG){height="8mm"} **(62) Gyroscope left X-axis (°)**\
 The current left angle of the gyroscope along the X-axis.
 :::
 
@@ -528,7 +528,7 @@ The remaining distance calculated by the original dashboard.
 :::
 
 ::: tcolorbox
-![image](icons/KmRCalc.png){height="8mm"} **(51) Calculated kilometers left ($km$)**\
+![image](icons/KmRCalc.PNG){height="8mm"} **(51) Calculated kilometers left ($km$)**\
 The km left calculated by the ToM+ with customizable weighted average.
 :::
 
@@ -1023,7 +1023,7 @@ Change page to the WiFi settings. (Section [4.1](#sec:wifi_settings){reference-
 :::
 
 ::: tcolorbox
-![image](icons/MQTTBianco.PNG){height="8mm"} **MQTT settings page**\
+![image](icons/MQTTbianco.PNG){height="8mm"} **MQTT settings page**\
 Change page to the MQTT settings. (Section [4.2](#sec:MQTT){reference-type="ref" reference="sec:MQTT"})
 :::
 

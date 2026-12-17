@@ -1,193 +1,193 @@
 \appendix
-\chapter{Réglage sur votre ToM+ (Twizy-cfg)}
+\chapter{Réglage (tuning) avec votre ToM+ (Twizy-cfg)}
 \label{apx:tuning}
 
 \section{Qu'est-ce que Twizy-cfg ?}
 
-\href{http://github.com/dexterbg/Twizy-Cfg}{Twizy-Cfg} est un shell de configuration \textbf{open-source} et léger conçu pour le contrôleur de moteur SEVCON
-Gen4 intégré dans la Renault Twizy, développé par \href{https://github.com/dexterbg}{dexterbg}. 
-Développé pour fonctionner sur des microcontrôleurs Arduino équipés d'un module CAN-bus SPI MCP2515,
-cet outil fournit aux hackers matériels, techniciens et passionnés de VE une interface en ligne
-de commande directe pour interagir avec le système de transmission du véhicule via le port de
-\textbf{diagnostic OBD-II} standard.\\
+\href{http://github.com/dexterbg/Twizy-Cfg}{Twizy-Cfg} est un shell de configuration léger et \textbf{open source}, conçu pour le contrôleur moteur SEVCON
+Gen4 intégré au Renault Twizy, développé par \href{https://github.com/dexterbg}{dexterbg}.
+Conçu pour fonctionner sur des microcontrôleurs Arduino équipés d'un module CAN-bus SPI MCP2515,
+cet outil offre aux bidouilleurs, techniciens et passionnés de véhicules électriques une interface
+en ligne de commande directe avec la chaîne de traction du véhicule, via le port standard
+\textbf{de diagnostic OBD-II}.\\
 
-À son cœur, Twizy-Cfg agit comme un pont entre des commandes macro de \textit{haut niveau} et des opérations de
-registre SDO (Service Data Object) CANopen de \textit{bas niveau}. Il permet un réglage et une
-surveillance précis du groupe motopropulseur, offrant des fonctionnalités telles que :\\
+Fondamentalement, Twizy-Cfg fait le pont entre des macro-commandes de \textit{haut niveau} et des opérations de \textit{bas niveau}
+sur les registres CANopen SDO (Service Data Object). Il permet un réglage et une
+surveillance précis du groupe motopropulseur, avec des fonctions comme :\\
 
 \begin{itemize}
-    \item Personnalisation du profil de conduite : Ajustement des paramètres clés de performance, notamment la puissance maximale, les limites de couple, la vitesse maximale et les rampes d'accélération.
-    \item Gestion de l'énergie : Réglage fin des niveaux de récupération d'énergie pendant la roue libre et le freinage pour équilibrer l'autonomie de conduite et la force de freinage.
-    \item Gestion des profils : Sauvegarde, chargement et restauration de profils de performance personnalisés directement depuis et vers l'EEPROM de l'Arduino.
-    \item Diagnostics et accès bas niveau : Émission de commandes CANopen brutes et de requêtes de diagnostic OBD-II de base pour inspecter les états du contrôleur et les révisions du micrologiciel.  
+    \item Personnalisation du profil de conduite : réglage des principaux paramètres de performance, dont la puissance maximale, les limites de couple, la vitesse maximale et les rampes d'accélération.
+    \item Gestion de l'énergie : réglage fin de la récupération d'énergie en roue libre et au freinage, pour équilibrer autonomie et force de freinage.
+    \item Gestion des profils : enregistrement, chargement et restauration de profils de performance personnalisés directement dans l'EEPROM de l'Arduino.
+    \item Diagnostic \& accès bas niveau : envoi de commandes CANopen brutes et de requêtes de diagnostic OBD-II simples pour examiner l'état et les versions du firmware du contrôleur.
 \end{itemize}
 \  \\
-Cet appendice couvrira la façon dont ToM+ peut gérer une partition spéciale avec le logiciel
-mentionné ci-dessus, adapté pour fonctionner sur sa carte ESP32 (puce ToM+).
+Cette annexe explique comment ToM+ peut gérer une partition spéciale avec le logiciel
+mentionné ci-dessus, adapté pour fonctionner sur sa carte ESP32 (la puce de ToM+).
 
 
-\section{Prérequis avant de commencer}
+\section{Prérequis}
 
-\textbf{AVERTISSEMENT !} L'objectif de cet appendice est d'installer et de faire fonctionner dans la
-boîte noire un micrologiciel alternatif, non codé par moi, en utilisant le matériel pour un
-usage différent de celui pour lequel il a été conçu.
-En suivant ce guide, vous aurez une \textbf{boîte noire à double démarrage}, avec le micrologiciel ToM+ et le
-micrologiciel Twizy-cfg coexistant, chacun amorçable selon vos besoins.\\
+\textbf{AVERTISSEMENT !} Le but de cette annexe est d'installer et d'exécuter dans le
+boîtier noir un firmware alternatif, que je n'ai pas écrit, en utilisant le matériel dans un autre
+but que celui pour lequel il a été conçu.
+En suivant ce guide, vous aurez un \textbf{boîtier noir en double démarrage}, où le firmware ToM+ et
+le firmware Twizy-cfg cohabitent, chacun pouvant être démarré selon vos besoins.\\
 
-Pour atteindre cet objectif, vous aurez besoin d'une boîte noire exécutant une version de micrologiciel \textbf{1.45}
-ou supérieure. Il s'agit d'une exigence cruciale, car ce processus nécessite la fonctionnalité
-de mise à jour OTA, introduite dans la version mentionnée. Consultez la Section~\ref{sec:settings_page}
-pour vérifier la version du micrologiciel de votre ESP et la Section~\ref{sec:web_ota_update} pour mettre à
-jour votre micrologiciel via OTA si nécessaire.\\
+Pour cela, il vous faut un boîtier noir équipé d'un firmware en version \textbf{1.45}
+ou supérieure. C'est une condition indispensable, car cette procédure a besoin de la fonction
+de mise à jour OTA, introduite dans cette version. Voir la Section~\ref{sec:settings_page}
+pour vérifier la version de votre firmware ESP et la Section~\ref{sec:web_ota_update} pour mettre à jour votre
+firmware via OTA si nécessaire.\\
 
-Ensuite, vous aurez besoin de la version compilée de Twizy-cfg compatible ESP32, que vous pouvez
-télécharger depuis \href{https://www.mediafire.com/file/n5waunl2w19cpl6/TwizyCfg_ok.ino.bin.zip/file}{ce lien}.
-Extrayez son contenu et conservez le fichier \textit{“.bin”} dont nous aurons besoin plus tard.
+Il vous faut ensuite la version compilée de Twizy-cfg compatible ESP32, que vous pouvez
+télécharger via \href{https://www.mediafire.com/file/n5waunl2w19cpl6/TwizyCfg_ok.ino.bin.zip/file}{ce lien}.
+Extrayez son contenu et gardez le fichier \textit{« .bin »}, dont nous aurons besoin plus tard.
 
 
-\section{Le flux de travail de mise à jour}
+\section{Déroulement de la mise à jour}
 
-Connectez-vous maintenant au serveur web en suivant l'une des méthodes expliquées à la
-Section~\ref{sec:web_server_access}, puis naviguez vers la page \textbf{“OTA Update and Prefs”}
-(Section~\ref{sec:web_ota_update}) et utilisez le fichier \textit{“.bin”} précédemment extrait
-pour effectuer la mise à jour, en cochant la case \textbf{“Update to special partition”} (sinon vous
-remplacerez le micrologiciel ToM+ d'origine).\\
+Connectez-vous maintenant au serveur web selon l'une des méthodes expliquées dans la
+Section~\ref{sec:web_server_access}, puis allez sur la page \textbf{« OTA Update and Prefs »}
+(Section~\ref{sec:web_ota_update}) et utilisez le fichier \textit{« .bin »} extrait plus tôt
+pour faire la mise à jour, en cochant l'indicateur \textbf{« Update to special partition »} (sinon vous
+remplacerez le firmware ToM+ d'origine).\\
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{figures/ota_page3.png}
-    \caption{Page de mise à jour OTA --- Table de mise à jour et d'informations.}
+    \caption{Page OTA Update --- tableau de mise à jour et d'infos.}
 \end{figure}
 
-Lorsque la barre de progression de la mise à jour atteint 100\%, l'écran LCD du ToM+ devient noir et
-c'est le signe concluant que ToM+ redémarre, en chargeant le logiciel \textit{Twizy-cfg}.
-Maintenant, vous devez vous connecter au point d'accès \textbf{“Twizy-cfg”} sur votre appareil pour accéder
-à son serveur web et, si cela vous est demandé, accepter de maintenir la connexion active même si
-elle ne fournit pas d'accès Internet.
+Quand la barre de progression atteint 100\%, l'écran LCD de ToM+ devient noir :
+c'est le signe que ToM+ redémarre correctement en chargeant le logiciel \textit{Twizy-cfg}.
+Vous devez maintenant connecter votre appareil au point d'accès \textbf{« Twizy-cfg »} pour accéder
+à son serveur web et, si on vous le demande, accepter de garder la connexion active même si
+elle ne donne pas accès à Internet.
 
-Le \textbf{mot de passe} est le mot de passe ToM+ par défaut, c'est-à-dire le mot “pass” suivi du
-numéro de série de votre appareil (par ex. \textit{pass129777}). Le numéro de série se trouve sur la
-page des paramètres comme expliqué à la Figure~\ref{fig:settings_page}.\\
+Le \textbf{mot de passe} est le mot de passe par défaut de ToM+, c'est-à-dire le mot « pass » suivi du
+numéro de série de votre appareil (p. ex. \textit{pass129777}). Le numéro de série se trouve dans la
+page des réglages, comme expliqué sur la Figure~\ref{fig:settings_page}.\\
 
-Maintenant, ouvrez un navigateur web et tapez \textbf{192.168.4.1/webserial} pour naviguer vers
-l'interface du serveur web, où vous pouvez envoyer des commandes de réglage. Le terminal de commande ressemble
-à celui montré sur l'image ici. Comme déjà dit, le réglage n'est pas une fonctionnalité officielle de ToM+
-et \textit{Twizy-cfg} n'a pas été écrit par moi, veuillez donc vous référer au \href{https://www.twizy-forum.de/projekte-twizy/83451-twizy-cfg-sevcon-shell-fuer-arduino?start=0}{sujet Twizy-cfg}
-ou à son \href{https://github.com/dexterbg/Twizy-Cfg}{dépôt Github} pour connaître les
-commandes et configurations de réglage.\\
+Ouvrez maintenant un navigateur web et tapez \textbf{192.168.4.1/webserial} pour accéder à
+l'interface du serveur web, d'où vous pouvez envoyer des commandes de réglage. Le terminal de commandes ressemble
+à celui de l'image ici. Comme déjà dit, le réglage n'est pas une fonction officielle de ToM+
+et \textit{Twizy-cfg} n'a pas été écrit par moi : reportez-vous donc au \href{https://www.twizy-forum.de/projekte-twizy/83451-twizy-cfg-sevcon-shell-fuer-arduino?start=0}{sujet Twizy-cfg}
+ou à son \href{https://github.com/dexterbg/Twizy-Cfg}{dépôt GitHub} pour connaître
+les commandes et configurations de réglage.\\
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.7\textwidth]{figures/TuningMonitor.PNG}
-    \caption{Moniteur de réglage pour exécuter les commandes de configuration.}
+    \caption{Moniteur de réglage pour envoyer les commandes.}
 \end{figure}
 
-Tant que vous utilisez Twizy-cfg, le micrologiciel ToM+ ne sera pas chargé et l'écran ne s'allumera
-donc pas. Lorsque vous souhaitez revenir au micrologiciel officiel ToM+, il vous suffira de taper
-dans le moniteur de réglage cette commande explicite : \textbf{reboot}.\\
+Tant que vous utilisez Twizy-cfg, le firmware ToM+ n'est pas chargé et l'écran
+ne s'allume donc pas. Pour revenir au firmware officiel de ToM+, il suffit
+de taper dans le moniteur de réglage cette commande explicite : \textbf{reboot}.\\
 
-Et voilà, ToM+ redémarre sur l'autre partition et revient à son comportement normal,
-et la configuration de réglage persistera dans votre Twizy. La prochaine fois
-que vous aurez besoin du shell Twizy-cfg, allez simplement sur la page \textbf{“OTA Update and Prefs”}
-du serveur web ToM+ et sélectionnez l'option \textit{“REBOOT FROM SPECIAL PARTITION”}
-dans le tableau présenté dans l'image suivante. Pas besoin de téléverser à nouveau le fichier \textit{“.bin”}.
+Et voilà : ToM+ redémarre sur l'autre partition et retrouve son fonctionnement
+normal, et la configuration de réglage reste enregistrée dans votre Twizy. La prochaine fois
+que vous aurez besoin du shell Twizy-cfg, allez simplement sur la page \textbf{« OTA Update and Prefs »}
+du serveur web de ToM+ et choisissez l'option \textit{« REBOOT FROM SPECIAL PARTITION »}
+dans le tableau de l'image suivante. Inutile de charger à nouveau le fichier \textit{« .bin »}.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{figures/ota_boot.png}
-    \caption{Page de mise à jour OTA --- Tableau des options de démarrage.}
+    \caption{Page OTA Update --- tableau Boot options.}
 \end{figure}
 
 
-\chapter{Contrôle de l'interrupteur WiFi Tasmota}
+\chapter{Piloter une prise Wi-Fi Tasmota}
 \label{apx:tasmota}
 
-\section{Que sont les interrupteurs/prises WiFi ?}
+\section{Que sont les interrupteurs/prises Wi-Fi ?}
 
-Dans cet appendice, j'expliquerai comment vous pouvez configurer votre ToM+ pour interagir avec un interrupteur
-AC WiFi / une prise AC, ou tout autre appareil exécutant un \textbf{micrologiciel Tasmota}.
+Dans cette annexe, j'explique comment configurer votre ToM+ pour interagir avec un interrupteur
+ou une prise Wi-Fi, ou tout autre appareil équipé d'un \textbf{firmware Tasmota}.
 
-Il s'agit essentiellement de \textit{modules relais} qui peuvent être contrôlés à distance via une connexion sans fil.
-Vous pouvez facilement trouver ce genre d'appareils sur de nombreux sites d'e-commerce (comme Amazon),
+En gros, ce sont des \textit{modules relais} pilotables à distance par une connexion sans fil.
+On trouve facilement ce genre d'appareils sur de nombreux sites de vente en ligne (comme Amazon),
 pour quelques dizaines d'euros.\\
 
-Ils existent sous plusieurs formats, mais ils apparaissent fréquemment sous les deux formes montrées dans l'image.
-La seconde est plus compacte et conviviale, tandis que la première nécessite des connexions
-par câble pour fonctionner avec vos équipements électriques.
+Ils existent sous de nombreux formats, mais on les trouve souvent sous les deux formes montrées sur l'image.
+La seconde est plus compacte et plus simple à utiliser, tandis que la première demande un peu
+de câblage pour fonctionner avec vos équipements électriques.
 
 \begin{figure}[ht]
     \centering
     \begin{subfigure}[t]{0.48\textwidth}
         \centering
         \includegraphics[width=\linewidth]{figures/Sonoff.PNG}
-        \caption{Interrupteur intelligent WiFi Sonoff.}
+        \caption{Interrupteur connecté Wi-Fi Sonoff.}
     \end{subfigure}
     \hfill
     \begin{subfigure}[t]{0.48\textwidth}
         \centering
         \includegraphics[width=\linewidth]{figures/TasmotaPlug.PNG}
-        \caption{Prise intelligente WiFi Tasmota.}
+        \caption{Prise connectée Wi-Fi Tasmota.}
     \end{subfigure}
 \end{figure}
 
-\textit{Mais pourquoi est-ce utile ?} Il existe de nombreuses raisons pour lesquelles vous pourriez avoir besoin de connecter ToM+ à ces appareils.
-Par exemple : vous souhaitez arrêter la charge de la batterie de traction si le chargeur surchauffe et
-reprendre la charge lorsque la température diminue ; ou peut-être souhaitez-vous \textbf{arrêter la charge}
-lorsqu'un SOC souhaité est atteint.
+\textit{Mais à quoi cela sert-il ?} Il y a bien des raisons de relier ToM+ à ces appareils.
+Par exemple : vous voulez arrêter la charge de la batterie de traction si le chargeur surchauffe et
+la reprendre quand la température baisse ; ou bien vous voulez \textbf{arrêter la charge}
+quand un SOC donné est atteint.
 
-Ou encore, comme je l'ai fait dans cet appendice à des fins expérimentales, pour allumer une lampe dans ma
-chambre lorsque la Twizy (garée dans le garage) a presque terminé sa charge.
-En résumé, il existe de nombreuses idées utiles où un interrupteur/prise WiFi combiné à
-ToM+ peut aider à créer de superbes projets.
+Ou encore, comme je l'ai fait dans cette annexe à titre expérimental, allumer une lampe dans ma
+chambre quand le Twizy (garé au garage) a presque fini de charger.
+Bref, les idées utiles ne manquent pas, où un interrupteur ou une prise Wi-Fi associé à
+ToM+ peut aider à créer de beaux projets.
 
 
-\section{Prérequis avant de commencer}
+\section{Prérequis}
 
-Pour atteindre cet objectif, vous aurez besoin d'une boîte noire exécutant une version de micrologiciel \textbf{1.4}
-ou supérieure. Il s'agit d'une exigence cruciale, car ce processus nécessite des
-fonctionnalités introduites dans la version mentionnée. Consultez la Section~\ref{sec:settings_page}
-pour vérifier la version du micrologiciel de votre ESP et la Section~\ref{sec:web_ota_update} pour mettre à
-jour votre micrologiciel via OTA si nécessaire.
+Pour cela, il vous faut un boîtier noir équipé d'un firmware en version \textbf{1.4}
+ou supérieure. C'est une condition indispensable, car cette procédure a besoin de
+fonctions introduites dans cette version. Voir la Section~\ref{sec:settings_page}
+pour vérifier la version de votre firmware ESP et la Section~\ref{sec:web_ota_update} pour mettre à jour votre
+firmware via OTA si nécessaire.
 
-De plus, vous devrez avoir \textbf{configuré le WiFi et MQTT} pour faire fonctionner
-l'ensemble du système. Si ce n'est pas le cas, veuillez vous référer à la Section~\ref{sec:wifi_settings} pour configurer le WiFi et à la
-Section~\ref{sec:mqtt_connection} pour la configuration MQTT. Ils doivent tous deux être
-activés et connectés pour accomplir cette tâche.\\
+Il faut en outre que le \textbf{Wi-Fi et MQTT soient configurés} pour que l'ensemble
+fonctionne. Sinon, reportez-vous à la Section~\ref{sec:wifi_settings} pour configurer le Wi-Fi et à la
+Section~\ref{sec:mqtt_connection} pour la configuration MQTT. Tous deux doivent être
+activés et connectés.\\
 
-Ensuite, vous aurez évidemment besoin d'un interrupteur ou d'une prise sans fil, selon vos besoins, et
-il doit exécuter un \textbf{micrologiciel Tasmota} (\textit{version 7} ou supérieure).
+Il vous faut ensuite, bien sûr, un interrupteur ou une prise sans fil, selon vos besoins, et
+il doit être équipé d'un \textbf{firmware Tasmota} (\textit{version 7} ou supérieure).
 
-Gardez à l'esprit que les appareils de type \textit{“Sonoff”} sortent d'usine avec un micrologiciel
+Sachez que les appareils de type \textit{« Sonoff »} sortent d'usine avec un firmware
 propriétaire qui ne prend pas en charge nativement le protocole MQTT.\\
 
-Afin de les utiliser, comme je l'ai fait dans cet appendice, vous devez les mettre à niveau vers le micrologiciel Tasmota.
-Le web regorge de guides sur l'installation du micrologiciel Tasmota, recherchez donc celui qui
-convient à votre appareil et suivez-le.
-Pour les utilisateurs qui ne souhaitent pas effectuer la procédure de mise à jour du micrologiciel, je suggère personnellement
-d'acheter un appareil fonctionnant déjà sous le micrologiciel Tasmota.
+Pour les utiliser, comme je l'ai fait dans cette annexe, vous devez les passer au firmware Tasmota.
+Le web regorge de guides d'installation du firmware Tasmota : cherchez celui qui
+correspond à votre appareil et suivez-le.
+Si vous ne voulez pas vous lancer dans la mise à jour du firmware, je vous conseille personnellement
+d'acheter un appareil déjà équipé du firmware Tasmota.
 
 
 \section{Configuration MQTT de Tasmota}
 
-Naviguez vers l'interface \textbf{Tasmota WebUI} et vous obtiendrez une page d'accueil similaire à celle
-présentée ci-dessous. À tout moment, en cas de doute, veuillez consulter la \href{https://tasmota.github.io/docs/}{documentation officielle}.
+Ouvrez l'\textbf{interface web de Tasmota} : vous verrez une page d'accueil semblable à celle
+ci-dessous. En cas de doute, reportez-vous à tout moment à la \href{https://tasmota.github.io/docs/}{documentation officielle}.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.45\textwidth]{figures/Mqtt1.PNG}
-    \caption{Tasmota webUI --- Page d'accueil.}
+    \caption{Interface web Tasmota --- page d'accueil.}
 \end{figure}
 
-Tout d'abord, appuyez sur le bouton \textbf{“Configuration”} qui vous mènera à la page montrée
-dans la première image ci-dessous.
-Ensuite, configurez la \textit{connexion WiFi}, en entrant vos paramètres (SSID et mot de passe) dans la
-page \textbf{“Configure WiFi”} de Tasmota. Ensuite, suivez les instructions pour configurer
-les \textit{paramètres MQTT}, en accédant à la page webUI \textbf{“Configure MQTT”}.\\
+Appuyez d'abord sur le bouton \textbf{« Configuration »}, qui vous mène à la page montrée
+sur la première image ci-dessous.
+Configurez ensuite la \textit{connexion Wi-Fi} en saisissant vos paramètres (SSID et mot de passe) dans la
+page \textbf{« Configure WiFi »} de Tasmota. Suivez ensuite les instructions pour configurer les
+\textit{réglages MQTT}, dans la page \textbf{« Configure MQTT »} de l'interface web.\\
 
 \clearpage
 
 \begin{figure}[ht]
-    
+
     \begin{subfigure}[t]{0.4\textwidth}
         \centering
         \includegraphics[width=\linewidth]{figures/Mqtt2.PNG}
@@ -201,90 +201,90 @@ les \textit{paramètres MQTT}, en accédant à la page webUI \textbf{“Configur
     \end{subfigure}
 \end{figure}
 
-Entrez maintenant l'adresse de votre broker, votre ID utilisateur, votre mot de passe et le numéro de port. Ils doivent être les mêmes
-que ceux définis sur ToM+ ! Vous pouvez consulter l'explication de chaque champ dans la Section~\ref{sec:mqtt_connection}.\\
+Saisissez maintenant l'adresse du broker, l'identifiant, le mot de passe et le port. Ils doivent être identiques
+à ceux de ToM+ ! L'explication de chaque champ se trouve dans la Section~\ref{sec:mqtt_connection}.\\
 
-Les paramètres les plus difficiles à comprendre sont \textbf{“Topic”} et \textbf{“Full Topic”}.
-Ceux-ci ne doivent pas être identiques aux topics MQTT de ToM+, car ils sont spécifiques à l'appareil que vous utilisez.
-Si vous mettez les mêmes topics \textit{TOMin} et \textit{TOMout}, les communications risquent de se
-perturber mutuellement.\\
+Les paramètres les plus difficiles à comprendre sont \textbf{« Topic »} et \textbf{« Full Topic »}.
+Ils ne doivent pas être identiques aux topics MQTT de ToM+, car ils sont propres à l'appareil utilisé.
+Si vous mettez les mêmes topics \textit{TOMin} et \textit{TOMout}, les communications risquent
+de se perturber mutuellement.\\
 
-Dans le premier champ, entrez ce que vous voulez. Je suggère quelque chose qui rappelle la
-fonction de votre appareil. Mais veuillez utiliser une chaîne courte (5/6 caractères suffisent), car ce
-champ sera une partie minimale de la chaîne du topic complet et ToM+ a une limite de 50 caractères
-pour le champ \textbf{“Auxilliary MQTT command”} (discuté dans la Section~\ref{sec:web_alarm_triggers}).
+Dans le premier champ, saisissez ce que vous voulez. Je conseille un nom qui rappelle la fonction de
+l'appareil. Mais utilisez une chaîne courte (5/6 caractères suffisent), car ce
+champ sera une petite partie de la chaîne complète du topic, et ToM+ limite à 50 caractères
+le champ \textbf{« Auxilliary MQTT command »} (vu dans la Section~\ref{sec:web_alarm_triggers}).
 
-Dans le second champ, il est important de distinguer deux options, selon le
-broker que vous utilisez. Si vous avez votre propre broker (c'est-à-dire \textit{pas Maqiatto}),
+Pour le second champ, il faut distinguer deux cas, selon
+le broker utilisé. Si vous avez votre propre broker (c.-à-d. \textit{pas Maqiatto}),
 laissez la chaîne par défaut \textbf{\%prefix\%/\%topic\%/}.\\
 
-Si vous utilisez plutôt Maqiatto, configuré selon la Section~\ref{sec:free_broker} ou 
-tout autre broker qui ajoute \textit{votre e-mail comme préfixe} du nom de topic, alors
-modifiez le champ \textbf{“Full Topic”} en conséquence. \linebreak Les champs seront ceux présentés 
-dans la deuxième image ci-dessus, ce qui donne \linebreak \textbf{myemail@gmail.com/\%prefix\%/\%topic\%/},
-en ajoutant votre userID (e-mail) comme préfixe.
+Si vous utilisez au contraire Maqiatto, configuré selon la Section~\ref{sec:free_broker}, ou
+tout autre broker qui ajoute \textit{votre e-mail en préfixe} du nom du topic, alors
+modifiez le champ \textbf{« Full Topic »} en conséquence. \linebreak Les champs seront ceux montrés
+sur la deuxième image ci-dessus ; la valeur devient donc \linebreak \textbf{myemail@gmail.com/\%prefix\%/\%topic\%/},
+avec votre identifiant (e-mail) en préfixe.
 
-Enfin, appuyez sur le bouton vert \textbf{“Save”} et attendez que l'appareil redémarre.\\
+Enfin, appuyez sur le bouton vert \textbf{« Save »} et attendez que l'appareil redémarre.\\
 
-\textbf{RAPPEL !} Si vous utilisez le broker Maqiatto, vous devrez peut-être ajouter le nouveau topic
-à votre compte comme expliqué à la Figure~\ref{sec:free_broker_add_topics}.
+\textbf{ATTENTION !} Si vous utilisez le broker Maqiatto, vous devrez peut-être ajouter le nouveau topic
+à votre compte, comme expliqué sur la Figure~\ref{sec:free_broker_add_topics}.
 
-Dans ce cas, vous devrez ajouter \textbf{cmnd/<your\_Tasmota\_topic\_name>/Power} comme nouveau nom de topic,
-qui deviendra \textit{cmnd/charge/Power} si vous avez suivi l'image.
+Dans ce cas, il faut ajouter \textbf{cmnd/<your\_Tasmota\_topic\_name>/Power} comme nom du nouveau topic,
+ce qui donne \textit{cmnd/charge/Power} si vous avez suivi l'image.
 
 
 \section{Configuration Tasmota sur ToM+}
 
-Ouvrez le serveur web ToM+ comme expliqué dans la Section~\ref{sec:web_server_access} et allez sur la
-page \textbf{“Alarm triggers”}. Maintenant, ajoutez une nouvelle alarme à la liste en fonction de
-l'élément qui contrôlera votre appareil Tasmota, comme expliqué dans la Section~\ref{sec:web_alarm_triggers}.
+Ouvrez le serveur web de ToM+ comme expliqué dans la Section~\ref{sec:web_server_access} et allez sur la
+page \textbf{« Alarm triggers »}. Ajoutez maintenant à la liste une nouvelle alarme portant sur la
+donnée qui pilotera votre appareil Tasmota, comme expliqué dans la Section~\ref{sec:web_alarm_triggers}.
 
-Dans mon cas, j'ai choisi l'élément \textbf{“Battery SOC”}, qui déclenchera l'alarme lorsque sa
-valeur sera \textit{égale à 97\%}, pour notifier que la charge est presque terminée.
+Dans mon cas, j'ai choisi la donnée \textbf{« Battery SOC »}, qui déclenche l'alarme quand sa
+valeur est \textit{égale à 97\%}, pour signaler que la charge est presque terminée.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.7\textwidth]{figures/Tom01.PNG}
-    \caption{Ajout du déclencheur Tasmota sur ToM+.}
+    \caption{Ajout de l'alarme Tasmota sur ToM+.}
 \end{figure}
 
-Comme vous pouvez le remarquer, la partie la plus importante est de configurer correctement le champ \textbf{“Aux Cmd”},
-car il contient la commande MQTT de contrôle que ToM+ enverra à
+Comme vous le voyez, le plus important est de bien configurer le champ \textbf{« Aux Cmd »},
+car il contient la commande MQTT de pilotage que ToM+ enverra à
 l'appareil Tasmota.
 
-Si vous avez votre propre broker MQTT (c'est-à-dire \textit{pas Maqiatto}), la \textbf{Aux Cmd} aura cette syntaxe :
+Si vous avez votre propre broker MQTT (c.-à-d. \textit{pas Maqiatto}), \textbf{Aux Cmd} aura cette syntaxe :
 \begin{itemize}
-    \item \textit{cmnd/<your\_Tasmota\_topic\_name>/Power 1} si vous souhaitez allumer l'appareil.
-    \item \textit{cmnd/<your\_Tasmota\_topic\_name>/Power 0} si vous souhaitez l'éteindre.
+    \item \textit{cmnd/<your\_Tasmota\_topic\_name>/Power 1} pour allumer l'appareil.
+    \item \textit{cmnd/<your\_Tasmota\_topic\_name>/Power 0} pour l'éteindre.
 \end{itemize}
-À nouveau, dans notre exemple, la commande devient \textbf{cmnd/charge/Power 1} pour allumer la lampe.\\
+Là encore, dans notre exemple, la commande pour allumer la lampe devient \textbf{cmnd/charge/Power 1}.\\
 
-Sinon, si vous utilisez le broker Maqiatto ou un autre qui utilise votre userID (e-mail)
-comme préfixe dans le nom des topics, la syntaxe de la \textbf{Aux Cmd} ressemblera à ceci :
+Sinon, si vous utilisez le broker Maqiatto ou un autre qui utilise votre identifiant (e-mail)
+comme préfixe des noms de topic, la syntaxe d'\textbf{Aux Cmd} sera la suivante :
 \begin{itemize}
     \item \textit{myemail@gmail.com/cmnd/<your\_Tasmota\_topic\_name>/Power 1} pour l'allumer.
     \item \textit{myemail@gmail.com/cmnd/<your\_Tasmota\_topic\_name>/Power 0} pour l'éteindre.
 \end{itemize}
 Dans notre cas, la commande devient \textbf{myemail@gmail.com/cmnd/charge/Power 1}.\\
 
-Si vous souhaitez arrêter la charge puis la redémarrer lorsque des conditions spécifiques sont remplies, vous
-devez ajouter deux alarmes, une pour chaque condition d'allumage/extinction (Power ON/OFF), en utilisant la syntaxe expliquée en conséquence.\\
+Si vous voulez arrêter la charge puis la relancer quand certaines conditions sont réunies, il
+faut ajouter deux alarmes, une pour la mise en marche et une pour l'arrêt, avec la syntaxe expliquée ci-dessus.\\
 
-Veuillez noter que si vous avez un appareil avec plusieurs relais, vous devrez 
-modifier la syntaxe ci-dessus en spécifiant quel relais vous souhaitez contrôler : en utilisant \textbf{“Power1”}
-pour le premier relais, \textbf{“Power2”} pour le second et ainsi de suite. Cela devient :
-\begin{itemize} 
+Notez que, si votre appareil a plusieurs relais, vous devez
+préciser dans la syntaxe ci-dessus quel relais piloter : \textbf{« Power1 »}
+pour le premier relais, \textbf{« Power2 »} pour le deuxième, et ainsi de suite. Cela donne :
+\begin{itemize}
     \item \textit{cmnd/<your\_Tasmota\_topic\_name>/Power1 1} pour allumer le premier relais.
     \item \textit{cmnd/<your\_Tasmota\_topic\_name>/Power1 0} pour l'éteindre.
 \end{itemize}
-La même distinction de syntaxe concernant Maqiatto et les brokers possédés s'applique également ici.
+La même distinction entre Maqiatto et un broker personnel s'applique ici aussi.
 
 \section{Problèmes courants et solutions}
 
-Certains micrologiciels Tasmota n'aiment pas le format de topic \textit{Maqiatto}, donc si vous souhaitez 
-piloter un appareil Tasmota avec ToM+, vous devez utiliser un autre broker MQTT.
-Après quelques tests, j'ai remarqué que vous pouvez utiliser avec succès \href{https://dealgate.ru/}{mqtt.dealgate.ru},
-gratuit et plus riche en fonctionnalités. 
+Certains firmwares Tasmota n'acceptent pas le format de topic de \textit{Maqiatto} : si vous voulez
+piloter un appareil Tasmota avec ToM+, vous devez donc utiliser un autre broker MQTT.
+Après quelques tests, j'ai constaté qu'on peut utiliser avec succès \href{https://dealgate.ru/}{mqtt.dealgate.ru},
+gratuit et plus riche en fonctions.
 
-L'inconvénient est que vous devez faire face à quelques traductions en russe pour créer le compte.
+L'inconvénient, c'est qu'il faut affronter quelques textes en russe pour créer le compte.
 Mais rien qu'un traducteur en ligne ne puisse résoudre.

@@ -1,403 +1,403 @@
-\chapter{Erweiterte ToM+-Konfigurationen}
+\chapter{Erweiterte Konfiguration von ToM+}
 
-\section{Die Seite mit den WLAN-Einstellungen}
+\section{Die Seite WLAN-Einstellungen}
 \label{sec:wifi_settings}
 
-Seit der zweiten Firmware-Version kann Ihr ToM+ nun über ein WLAN-Modul eine Verbindung zum Internet herstellen
-integrierten Modul eine Verbindung zum Internet herstellen. Dies ermöglicht es Ihnen, die Echtzeitdaten Ihres Twizy einzusehen, wenn dies
-mit dem MQTT-Protokoll kombiniert wird, auf das in Abschnitt~\ref{sec:MQTT} eingegangen wird.\\
+Seit der zweiten Firmware-Version kann Ihr ToM+ über ein eingebautes WLAN-Modul
+eine Verbindung zum Internet herstellen. So können Sie die Echtzeitdaten Ihres Twizy ansehen, in Kombination
+mit dem MQTT-Protokoll, das in Abschnitt~\ref{sec:MQTT} behandelt wird.\\
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{figures/wifi_settings_3d.png}
-    \caption{Die WLAN-Einstellungsseite.}
+    \caption{Die Seite WLAN-Einstellungen.}
 \end{figure}
 
-Auf dieser Seite können bis zu vier Verbindungsprofile gespeichert werden, um eine Verbindung zum
-Internet herzustellen, wenn Sie zu Hause, am Arbeitsplatz oder an einem öffentlichen Ort mit kostenlosem WLAN sind.
-\\Darüber hinaus verfügt ToM+ über eine Weboberfläche, über die Sie Daten in Echtzeit überwachen
-oder Ihre Einstellungen wesentlich einfacher anpassen können. Sehen wir uns nun an, warum Sie dies tun sollten…
+Die Seite speichert bis zu vier Verbindungsprofile, damit ToM+ mit dem
+Internet verbunden ist, wenn Sie zu Hause, bei der Arbeit oder an einem öffentlichen Ort mit kostenlosem WLAN sind.
+\\Außerdem hat ToM+ eine Weboberfläche, auf der Sie Daten in Echtzeit verfolgen
+oder Ihre Einstellungen viel bequemer anpassen können. Sehen wir uns nun an, warum sich das lohnt…
 
-\subsection{Vorteile von ToM+ WLAN}
+\subsection{Vorteile des WLAN von ToM+}
 
-Seit der zweiten Firmware-Version kann sich Ihr ToM+ nun über ein integriertes WLAN-Modul
-mit dem Internet verbinden, wodurch Ihnen weitaus mehr Funktionen als bisher zur Verfügung stehen.
-Nun können Sie von Ihrem Smartphone aus aus der Ferne auf Ihre Twizy-Daten zugreifen!\\
+Seit der zweiten Firmware-Version kann Ihr ToM+ über ein eingebautes WLAN-Modul
+eine Verbindung zum Internet herstellen, und damit schalten Sie viele weitere Funktionen frei.
+Jetzt können Sie die Daten Ihres Twizy aus der Ferne auf Ihrem Smartphone abrufen!\\
 
-Sie müssen den Ladezustand Ihres Twizy nicht mehr manuell überprüfen, denn diese
-neue Funktion übermittelt die Ladezustandsdaten direkt auf Ihr Smartphone, wobei diese
-zugleich geschützt und vertraulich bleiben. Dazu ist lediglich eine MQTT-Konfiguration erforderlich.\\
+Sie müssen den Ladezustand Ihres Twizy nicht mehr selbst kontrollieren, denn diese
+neue Funktion sendet die Ladedaten direkt auf Ihr Smartphone, und sie
+bleiben dabei geschützt und privat. Dazu ist nur etwas MQTT-Konfiguration nötig.\\
 
 \begin{itemize}
-    \item Kein mühsames manuelles Überprüfen des Ladezustands Ihres Twizy mehr!
-    \item Zahlreiche Möglichkeiten, Ihren Twizy mithilfe von MQTT in ein IoT-System zu integrieren
-    \item WLAN hat kaum Auswirkungen auf den Stromverbrauch und die ToM-Leistung 
-    \item Entdecken Sie eine neue Webseite mit Twizy-Echtzeitdaten und benutzerfreundlichen ToM-Einstellungen
+    \item Kein ständiges Nachsehen mehr, wie weit Ihr Twizy geladen ist!
+    \item Viele Möglichkeiten, Ihren Twizy über MQTT in ein IoT-System einzubinden
+    \item WLAN beeinflusst weder den Stromverbrauch noch die Leistung von ToM nennenswert
+    \item Eine neue Webseite mit Echtzeitdaten des Twizy und benutzerfreundlichen ToM-Einstellungen
 \end{itemize}
 
-\subsection{Hinzufügen eines WLAN-Verbindungsprofils}
+\subsection{Ein WLAN-Verbindungsprofil hinzufügen}
 \label{sec:add_wifi_profile}
 
-Auf dieser neuen Einstellungsseite finden Sie eine kleine Tabelle mit vier Zeilen und zwei Spalten.
-Die erste Spalte enthält die \textbf{SSID} (d. h. den Namen) des Netzwerks, mit dem Sie eine Verbindung herstellen möchten. 
-Zur Verdeutlichung: Es handelt sich um den Namen, den Sie auf Ihrem Smartphone oder Laptop sehen. Er kann alphanumerisch sein und 
-es wird zwischen Groß- und Kleinschreibung unterschieden (Großbuchstaben spielen eine Rolle, achten Sie also auf die korrekte Schreibweise!).
-Die zweite Spalte unter der Überschrift \textbf{„KEY“} ist hingegen für das WLAN-Passwort vorgesehen.\\
+Auf dieser neuen Einstellungsseite gibt es eine kleine Tabelle mit vier Zeilen und zwei Spalten.
+Die erste Spalte enthält die \textbf{SSID} (d.~h. den Namen) des Netzwerks, mit dem Sie sich verbinden möchten.
+Gemeint ist der Name, den Sie auf Ihrem Telefon oder Laptop sehen. Er kann alphanumerisch sein, und
+Groß- und Kleinschreibung wird unterschieden (achten Sie also auf die richtige Schreibweise!).
+Die zweite Spalte unter der Überschrift \textbf{„KEY“} ist für das WLAN-Passwort.\\
 
-Wenn Sie auf eine Tabellenzelle tippen – sei es bei der SSID oder beim Schlüssel –, öffnet ToM+ eine Tastaturseite,
-auf der Sie Ihre Daten eingeben können. Durch Drücken von „OK“ bestätigen Sie die eingegebene Zeichenfolge und
-gelangen zurück zur Seite mit den WLAN-Einstellungen. Wir werden die Tastaturseite in Abschnitt~\ref{sec:keyboard_page} näher erläutern.\\
+Wenn Sie auf eine Tabellenzelle tippen, egal ob SSID oder Passwort, öffnet ToM+ eine Tastaturseite,
+auf der Sie Ihre Daten eingeben können. Mit OK bestätigen Sie die Eingabe und gelangen
+zurück zur Seite WLAN-Einstellungen. Die Tastaturseite wird in Abschnitt~\ref{sec:keyboard_page} besprochen.\\
 
-Mittlerweile können Sie \textbf{vier verschiedene Verbindungsprofile} mit jeweils vier Kombinationen aus SSID
-und Passwort einrichten. Wenn Sie kein Profil festlegen, der WLAN-Schieberegler jedoch aktiviert ist, führt ToM+ dennoch
-alle zwei Minuten einen WLAN-Scan durch, um nach öffentlichen Verbindungen ohne Passwortschutz
-zu suchen, und versucht anschließend, eine Verbindung herzustellen. Drücken Sie die untere \textbf{Pfeiltaste nach rechts, um zu speichern}.\\
+Derzeit können Sie \textbf{vier verschiedene Verbindungsprofile} mit vier Paaren aus SSID
+und Passwort einrichten. Wenn Sie kein Profil einrichten, die WLAN-Schalter aber aktiviert sind, führt ToM+ trotzdem
+alle zwei Minuten eine WLAN-Suche durch, um offene Netzwerke ohne Passwortschutz zu finden,
+und versucht dann, sich zu verbinden. Tippen Sie unten auf die \textbf{Pfeiltaste rechts, um zu speichern}.\\
 
-Das vierte WLAN-Verbindungsprofil ist etwas Besonderes, da das Feld \textbf{„KEY 4“}
-sowohl als Standard-Passwortfeld für die letzte SSID als auch zum Ändern des Standard-Webserver-Passworts dient,
-wie in Abschnitt~\ref{sec:web_change_password} erläutert wird.
+Das vierte WLAN-Verbindungsprofil ist besonders, denn das Feld \textbf{„KEY 4“} dient
+sowohl als normales Passwortfeld für die letzte SSID als auch zum Ändern des Standard-Passworts des Webservers,
+wie in Abschnitt~\ref{sec:web_change_password} erklärt.
 
-Darüber hinaus gibt es einige spezielle Codes, die Sie in dieses Feld eingeben können, um bestimmte
-geheime Konfigurationen vorzunehmen. Bei diesen Codes wird die Groß-/Kleinschreibung beachtet, und sie haben keine Auswirkungen auf Ihr Feld \textbf{„KEY 4“},
-sofern sie korrekt geschrieben sind, da ToM+ sie ausschließlich als Befehle verwendet. Sie können
-\textbf{GIVE\_ME\_DF!} (genau so, wie es hier geschrieben steht, einschließlich Unterstrich
-und Ausrufezeichen) eingeben, um \textit{die DF-Fehlernummerierung und die Fehlerbeschreibung} sowohl in der 
-Anzeige als auch in der Web-Benutzeroberfläche anzuzeigen.\\
+Außerdem gibt es einige Spezialcodes, die Sie in dieses Feld eingeben können, um
+geheime Einstellungen vorzunehmen. Bei diesen Codes wird Groß- und Kleinschreibung unterschieden; richtig geschrieben verändern sie Ihr Feld \textbf{„KEY 4“}
+nicht, da ToM+ sie nur als Befehle verwendet. Sie können
+\textbf{GIVE\_ME\_DF!} eingeben (genau wie hier geschrieben, auch mit Unterstrichen
+und Ausrufezeichen), um \textit{die DF-Fehlernummern und Fehlerbeschreibungen anzuzeigen}, sowohl auf dem
+Display als auch in der Weboberfläche.\\
 
-\textbf{BITTE BEACHTEN SIE!} Die Befehle werden von ToM+ nur ausgeführt, wenn sie über
-diese WLAN-Einstellungsseite eingegeben werden, nicht über die später besprochene Web-UI. Da zudem die
-Herkunft der DF-Nummer unklar ist, liegt die Aktivierung dieser Funktion in Ihrem Ermessen und unterliegt 
-Ihrer Verantwortung.
+\textbf{ACHTUNG!} Die Befehle werden von ToM+ nur ausgeführt, wenn sie auf
+dieser Seite WLAN-Einstellungen eingegeben werden, nicht in der später besprochenen Weboberfläche. Da außerdem
+die Herkunft der DF-Nummern nicht geklärt ist, entscheiden Sie selbst, ob Sie diese Funktion aktivieren, und tun dies auf
+eigene Verantwortung.
 
 \clearpage
 
-\Unterabschnitt{WLAN-Verbindung prüfen}
+\subsection{WLAN-Verbindung prüfen}
 \label{sec:check_wifi_connection}
 
-Um zu prüfen, ob Ihr ToM+ über WLAN mit dem Internet verbunden ist, ist die Vorgehensweise sehr
-einfach. Auf allen Seiten befindet sich das WLAN-Symbol (siehe Abschnitt~\ref{sec:status_icon_bar}),
+Ob Ihr ToM+ über WLAN mit dem Internet verbunden ist, lässt sich ganz
+einfach prüfen. Auf allen Seiten gibt es das WLAN-Symbol (behandelt in Abschnitt~\ref{sec:status_icon_bar}),
 das den Status anzeigt.
 
 \iconbox{icons/Tray_WiFiOff.png}
-{WLAN ist ausgeschaltet}
-{Das ToM+ ist nicht verbunden und veröffentlicht keine Daten.}
+{WLAN ist aus}
+{ToM+ ist nicht verbunden und sendet keine Daten.}
 
 \iconbox{icons/Tray_WiFi.png}
-{WLAN ist eingeschaltet}
-{Das ToM+ ist verbunden und wird Daten veröffentlichen, sofern eine MQTT-Verbindung besteht.}
+{WLAN ist an}
+{ToM+ ist verbunden und sendet Daten, wenn MQTT verbunden ist.}
 
 \iconbox{icons/Tray_WiFi.png}
 {WLAN-Suche läuft}
-{Wenn das Symbol blinkt, sucht ToM+ derzeit nach verfügbaren WLAN-Netzwerken.}
+{Wenn es blinkt, sucht ToM+ gerade nach verfügbaren WLAN-Netzwerken.}
 
-Wenn Sie genauere Informationen darüber erhalten möchten, ob Ihr ToM+ mit
-einem Netzwerk verbunden ist, können Sie zusätzliche Felder auf der WLAN-Einstellungsseite in der unteren rechten
-Ecke überprüfen, wie in der Abbildung unten dargestellt.
+Wenn Sie genauer wissen möchten, ob Ihr ToM+ mit einem
+Netzwerk verbunden ist, sehen Sie sich die zusätzlichen Felder unten rechts auf der Seite WLAN-Einstellungen an,
+wie im Bild unten gezeigt.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.7\textwidth]{figures/wifi_bottom_line.png}
-    \caption{Die Informationen im unteren WLAN-Raster.}
+    \caption{Die Infofelder unten auf der WLAN-Seite.}
     \label{fig:wifi_bottom_line}
 \end{figure}
 
-Wie wir sehen können, wird eine IP-Adresse angezeigt, wenn das ToM+ mit einem Netzwerk verbunden ist
-(hier lautet sie \textbf{10.24.126.204}). Dies ist die Adresse, die das ToM+ für die Verbindung
-mit dem Internet verwendet. Enthält dieses Feld eine beliebige Folge von vier Zahlen (von 0 bis 255),
-die durch Punkte getrennt sind, besteht eine WLAN-Verbindung; andernfalls bleibt das Feld leer. 
+Wie Sie sehen, wird eine IP-Adresse angezeigt, wenn ToM+ mit einem Netzwerk verbunden ist
+(hier \textbf{10.24.126.204}). Das ist die Adresse, die ToM+ für die Verbindung
+zum Internet erhalten hat. Steht in diesem Feld eine Folge von vier Zahlen (von 0 bis 255),
+getrennt durch Punkte, ist das WLAN verbunden; andernfalls bleibt es leer.
 
-Tippen Sie darauf, um die MAC-Adresse des ToM+ anzuzeigen, und tippen Sie erneut, um zu sehen, mit welcher SSID (Netzwerkname) das ToM+ verbunden ist.
-Weitere interessante Funktionen, bei denen die IP-Adresse von ToM+ eine Rolle spielt, werden wir später im Abschnitt~\ref{sec:web_server_access} behandeln.
+Tippen Sie darauf, um die MAC-Adresse von ToM+ zu sehen, und noch einmal, um zu sehen, mit welcher SSID (Netzwerkname) ToM+ verbunden ist.
+Weitere interessante Funktionen, bei denen die IP-Adresse von ToM+ eine Rolle spielt, sehen wir später in Abschnitt~\ref{sec:web_server_access}.
 
 \subsection{WLAN-Funktionen aktivieren/deaktivieren}
 \label{sec:enable_disable_wifi}
 
-Am unteren Rand der WLAN-Einstellungsseite befinden sich zwei Schieberegler. Um zwischen den
-Zuständen „EIN“ und „AUS“ zu wechseln, tippen Sie einfach darauf oder schieben Sie den Regler. Sehen wir uns an, welche Funktionen die beiden Schieberegler haben.\\
+In der Fußzeile der Seite WLAN-Einstellungen gibt es zwei Schiebeschalter. Um zwischen
+ON und OFF zu wechseln, tippen Sie einfach darauf oder schieben Sie ihn. Sehen wir uns an, was die beiden Schalter bewirken.\\
 
-Der erste dient dazu, \textbf{WLAN während des Ladevorgangs} zu deaktivieren. Dadurch wird Ihr ToM+ vollständig offline geschaltet,
-und Sie können Ihre Twizy-Daten erst wieder aus der Ferne überwachen, wenn Sie diese Funktion erneut aktivieren.
-In diesem Zustand ist das WLAN-Statussymbol stets ausgegraut, wie in Abschnitt~\ref{sec:check_wifi_connection} dargestellt.\\
+Mit dem ersten deaktivieren Sie das \textbf{WLAN beim Laden}. Ihr ToM+ ist dann vollständig offline,
+und Sie können die Daten Ihres Twizy nicht aus der Ferne verfolgen, bis Sie es wieder aktivieren.
+In diesem Zustand ist das WLAN-Statussymbol immer grau, wie in Abschnitt~\ref{sec:check_wifi_connection} gezeigt.\\
 
-Der zweite Schieberegler dient dazu, \textbf{WLAN während der Fahrt} zu aktivieren. Dadurch kann
-Ihr ToM+ auch dann mit dem Internet verbunden bleiben, wenn Sie mit Ihrem Twizy unterwegs sind.
-Dies ist nützlich, wenn Sie Echtzeitdaten über MQTT auf Ihr Smartphone übertragen möchten.~Dadurch
-wird auch der Zugriff auf die Weboberfläche während der Fahrt ermöglicht, und Ihr ToM+ wird
-ebenfalls nach verfügbaren WLAN-Netzwerken suchen.\\
+Mit dem zweiten Schiebeschalter aktivieren Sie das \textbf{WLAN während der Fahrt}. So bleibt
+Ihr ToM+ auch während der Fahrt mit dem Internet verbunden.
+Das ist nützlich, wenn Sie Echtzeitdaten per MQTT auf Ihr Smartphone senden möchten.~Damit
+ist auch die Weboberfläche während der Fahrt erreichbar, und Ihr ToM+ sucht
+ebenfalls nach verfügbaren WLAN-Netzwerken.\\
 
-Wie bereits erwähnt, müssen Sie die Pfeiltaste unten rechts drücken, um \textit{Ihre Änderungen zu speichern}.
-Wenn Sie dies nicht tun, gehen Ihre Änderungen verloren, sobald Sie die Seite verlassen.
+Wie bereits erwähnt, müssen Sie zum \textit{Speichern Ihrer Änderungen} auf die Pfeiltaste unten rechts tippen.
+Tun Sie das nicht, gehen Ihre Änderungen beim Verlassen der Seite verloren.
 
 \clearpage
 
-\section{Die MQTT-Einstellungsseite}
+\section{Die Seite MQTT-Einstellungen}
 \label{sec:MQTT}
 
-Wenn Sie sich bereits den Abschnitt zum WLAN angesehen haben~\ref{sec:wifi_settings}, wissen Sie wahrscheinlich bereits,
-wissen, dass MQTT erforderlich ist, um aus der Ferne auf Ihre Daten zuzugreifen, und dieser Abschnitt zeigt
-Ihnen, wie Sie es korrekt einrichten und wie die ToM+-Schnittstelle mit diesem Protokoll umgeht.
+Wenn Sie sich den WLAN-Abschnitt~\ref{sec:wifi_settings} schon angesehen haben, wissen Sie jetzt wahrscheinlich,
+dass MQTT nötig ist, um aus der Ferne auf Ihre Daten zuzugreifen. Dieser Abschnitt zeigt
+Ihnen, wie Sie es richtig einrichten und wie die Oberfläche von ToM+ mit diesem Protokoll umgeht.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{figures/mqtt_settings_page.png}
-    \caption{Die Seite mit den MQTT-Einstellungen.}
+    \caption{Die Seite MQTT-Einstellungen.}
 \end{figure}
 
 Wenn ToM+ über WLAN mit dem Internet verbunden ist, kann MQTT aktiviert werden, und dann
-können Sie Ihre Twizy-Daten in Echtzeit direkt auf Ihren Geräten einsehen. Die Seite
-erlaubt nur die Konfiguration eines einzigen MQTT-Servers, um \textbf{Datensicherheit und Datenschutz} zu gewährleisten. Sie
-können diese Parameter sowohl auf dem ToM+ selbst als auch auf dessen Webserver-Seite konfigurieren (Abschnitt~\ref{sec:web_network_settings}).
-Lassen Sie uns nun erläutern, was MQTT ist und welche wesentlichen Vorteile es bietet…
+können Sie die Echtzeitdaten Ihres Twizy direkt auf Ihren Geräten ansehen. Die Seite
+erlaubt nur eine einzige MQTT-Serverkonfiguration, um \textbf{Datensicherheit und Privatsphäre} zu gewährleisten. Sie
+können diese Parameter sowohl auf dem ToM+ als auch auf seiner Webserver-Seite einstellen (Abschnitt~\ref{sec:web_network_settings}).
+Sehen wir uns nun an, was MQTT ist und welche Vorteile es bietet…
 
-\subsection{Kurze Erläuterung zu MQTT}
+\subsection{MQTT kurz erklärt}
 \label{sec:brief_mqtt}
 
-MQTT ist eines der einfachsten Protokolle in der IT, das zur Übertragung kleiner Datenmengen
-unter Verwendung einer \textbf{Client-Server-Architektur} dient. Diese Methode erfordert einen oder mehrere Clients, die
-in der Regel Daten erfassen und diese dauerhaft speichern und/oder Berechnungen durchführen möchten.
+MQTT ist eines der einfachsten Protokolle in der IT, um kleine Datenmengen zu übertragen,
+und nutzt eine \textbf{Client/Server-Architektur}. Dabei gibt es einen oder mehrere Clients, die
+meist Daten sammeln und sie dauerhaft speichern und/oder Berechnungen damit durchführen wollen.
 
 
-Daher benötigt der Prozess einen Server, der die Daten aller Clients verarbeitet und Aufgaben ausführt.
-Dieser Server wird als \textbf{MQTT-Broker} oder umgangssprachlich einfach „Broker“ genannt und ist in dieser Art
-von Architektur unverzichtbar. Doch wie können Clients und Server miteinander kommunizieren?\\
+Deshalb braucht es einen Server, der die Daten aller Clients verarbeitet und Aufgaben ausführt.
+Dieser Server heißt \textbf{MQTT-Broker} oder einfach Broker und ist bei dieser Art
+von Architektur unverzichtbar. Aber wie kommunizieren Clients und Server miteinander?\\
 
 
-Der Kommunikationsprozess basiert auf einer Publish/Subscribe-Struktur. Einige Clients
-erfassen und veröffentlichen Daten und werden aus diesem Grund als \textbf{Publisher} bezeichnet, während
-andere darauf warten, dass diese Daten gesendet werden, und als \textbf{Abonnenten}.
-Der Broker-Server befindet sich in der Mitte und ist die Vermittlungsinstanz, auf der alle Daten
-der Publisher gespeichert und an die Abonnenten weitergeleitet werden. Kommen wir nun zu den Themen…\\
+Die Kommunikation beruht auf einem Publish/Subscribe-Prinzip. Einige Clients
+sammeln und veröffentlichen Daten und heißen deshalb \textbf{Publisher}, während
+andere darauf warten, dass diese Daten gesendet werden; sie heißen \textbf{Subscriber}.
+Der Broker-Server steht dazwischen: Er ist die Vermittlungsstelle, auf der alle Daten
+der Publisher gespeichert und an die Subscriber weitergeleitet werden. Jetzt kommen die Topics ins Spiel…\\
 
 
-Ein \textbf{Thema} ist eine Folge alphanumerischer Zeichen, die sich typischerweise auf ein bestimmtes
-Thema bezieht und dazu dient, (wie ein Container) alle Daten zu diesem bestimmten
-Thema zu speichern. Themen sind nützlich, um große Mengen an Daten, die von verschiedenen
-Publishern gesammelt wurden, zu verwalten und zu organisieren, damit diese Informationen nicht durcheinander geraten. Wie nutzt ToM+ also MQTT?
+Ein \textbf{Topic} ist eine Folge alphanumerischer Zeichen, die meist zu einem bestimmten
+Thema gehört, und dient dazu, alle Daten zu diesem Thema (wie in einem Behälter)
+abzulegen. Topics helfen, viele Daten von verschiedenen
+Publishern geordnet zu halten, damit diese Informationen nicht durcheinandergeraten. Wie nutzt ToM+ also MQTT?
 
-\subsection{ToM+ und MQTT-Kommunikation}
+\subsection{ToM+ und die MQTT-Kommunikation}
 
-Da wir nun wissen, was MQTT ist, wollen wir uns ansehen, wie MQTT und das ToM+-System tatsächlich funktionieren.
-ToM+ gilt als Publisher, da es die aktualisierten Daten des Twizy sammelt und veröffentlicht.
-Die Smartphone-App fungiert hingegen als Subscriber, da sie darauf wartet,
-auf den Empfang jener Daten wartet, die der Twizy gerade veröffentlicht hat. Doch wer befindet sich dazwischen? Der Broker-Server.\\
+Da wir nun wissen, was MQTT ist, sehen wir uns an, wie MQTT und das ToM+-System tatsächlich zusammenarbeiten.
+ToM+ gilt als Publisher, weil es aktuelle Daten des Twizy sammelt und veröffentlicht.
+Die Telefon-App ist dagegen der Subscriber, weil sie darauf wartet, die
+Daten zu empfangen, die der Twizy gerade veröffentlicht hat. Und wer steht dazwischen? Der Broker-Server.\\
 
-Sofern Sie keinen selbst gehosteten Broker-Server (wie ich), oder bereits einen kennen, den Sie nutzen können, werde ich
-Ihnen im Abschnitt~\ref{sec:free_broker} erklären, wie Sie Ihren kostenlosen externen Broker-Server einrichten.
+Sofern Sie keinen eigenen Broker-Server betreiben (wie ich) oder bereits einen kennen,
+erkläre ich in Abschnitt~\ref{sec:free_broker}, wie Sie einen kostenlosen externen Broker-Server einrichten.
 
 
-Die Kombination von ToM+ mit dem MQTT-Protokoll kann also sehr leistungsstark sein und, wenn Sie sich für
-Hausautomation und IoT-Systeme interessieren, auch unendliche Möglichkeiten eröffnen. Zum Beispielkönnen Sie
-Ihren eigenen Abonnenten erstellen, der auf von ToM+ veröffentlichte Daten reagiert und entsprechende Aktionen ausführt.\\
+Die Kombination von ToM+ mit dem MQTT-Protokoll kann also sehr leistungsfähig sein, und wenn Sie
+Hausautomation und IoT-Systeme mögen, eröffnet sie unzählige Möglichkeiten. Sie können zum Beispiel
+Ihren eigenen Subscriber erstellen, der auf die von ToM+ veröffentlichten Daten reagiert.\\
 
-\subsection{Einrichtung eines kostenlosen MQTT-Brokers}
+\subsection{Einen kostenlosen MQTT-Broker einrichten}
 \label{sec:free_broker}
 
-\textit{Haftungsausschluss}: Nehmen Sie sich für diesen Vorgang ausreichend Zeit, da er für unerfahrene Nutzer
-etwas länger dauern kann, und achten Sie darauf, Ihre Konfigurationsparameter \textbf{zu notieren}.\\
+\textit{Hinweis}: Nehmen Sie sich für diesen Vorgang Zeit, denn ungeübte Benutzer brauchen dafür
+eventuell ein paar Minuten länger, und \textbf{notieren Sie sich unbedingt Ihre Konfigurationsparameter}.\\
 
-Wählen Sie zunächst Ihren MQTT-Broker-Anbieter aus; ich persönlich empfehle Maqiatto, da
-dieser kostenlos, intuitiv und benutzerfreundlich ist. Besuchen wir also die Tutorial-Seite auf der offiziellen Website:
-\url{https://www.maqiatto.com/examples}. Nun sollten Sie eine Seite sehen, die der hier gezeigten ähnelt:
+Wählen Sie zuerst Ihren MQTT-Broker-Anbieter. Ich persönlich empfehle Maqiatto, da
+er kostenlos, intuitiv und einfach zu bedienen ist. Öffnen wir also die Anleitungsseite der offiziellen Website:
+\url{https://www.maqiatto.com/examples}. Wir sollten jetzt eine Seite wie diese sehen:
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{figures/mqtt_step1.png}
-    \caption{Schritt 1: Klicken Sie auf die Schaltfläche „CREATE ACCOUNT“.}
+    \caption{Schritt 1: Auf die Schaltfläche „CREATE ACCOUNT“ klicken.}
 \end{figure}
 
-Wie in der offiziellen Anleitung beschrieben, benötigen Sie ein Konto, um Ihren MQTT-Broker
-einzurichten. Klicken Sie also auf die oben rechts eingekreiste Schaltfläche \textbf{„Create Account“} und erstellen Sie ein Konto.
-Sie werden auf diese Seite (\url{https://www.maqiatto.com/signup}) weitergeleitet, auf der Sie Ihre persönlichen Daten eingeben müssen.
+Wie die offizielle Anleitung sagt, brauchen Sie ein Konto, um Ihren MQTT-Broker
+anzulegen. Klicken wir also oben rechts auf die eingekreiste Schaltfläche \textbf{„Create Account“} und legen eines an.
+Sie werden zu dieser Seite weitergeleitet (\url{https://www.maqiatto.com/signup}), auf der Sie Ihre persönlichen Daten eingeben müssen.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{figures/mqtt_step2.png}
-    \caption{Schritt 2: Geben Sie Ihre persönlichen Daten ein.}
+    \caption{Schritt 2: Persönliche Daten eingeben.}
 \end{figure}
 
-Nachdem Sie alle Formularfelder ausgefüllt haben, klicken Sie auf die grüne Schaltfläche \textbf{„Signup“} und warten Sie, bis
-diese Seite (\url{https://www.maqiatto.com/configure}) mit einer Registrierungsbestätigung 
-Registrierungsmeldung erscheint, wie in der Abbildung unten dargestellt:
+Nachdem Sie alle Formularfelder ausgefüllt haben, klicken Sie auf die grüne Schaltfläche \textbf{„Signup“} und warten, bis
+diese Seite erscheint (\url{https://www.maqiatto.com/configure}), mit einer Meldung über die erfolgreiche
+Registrierung, wie im Bild hier unten:
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{figures/mqtt_step3.png}
-    \caption{Schritt 3: Fügen Sie IN/OUT-Themen hinzu.}\label{sec:free_broker_add_topics}
+    \caption{Schritt 3: IN/OUT-Topics hinzufügen.}\label{sec:free_broker_add_topics}
 \end{figure}
 
-Auf dieser Seite können Sie Ihre verfügbaren Themen verwalten (siehe Abschnitt~\ref{sec:brief_mqtt})
-und auch neue erstellen. Erstellen wir also unsere Themen „IN“ und „OUT“ für das Senden und 
-Empfangen von ToM-Daten. Wie wir sehen können, gibt es ein festes Präfix (Ihre E-Mail-Adresse), da für kostenlose
-Nutzer diese Einschränkung gilt, was jedoch überhaupt kein Problem darstellt.\\
+Auf dieser Seite können Sie Ihre verfügbaren Topics verwalten (siehe Abschnitt~\ref{sec:brief_mqtt})
+und auch neue anlegen. Legen wir also unser IN- und OUT-Topic zum Senden und
+Empfangen der ToM-Daten an. Wie Sie sehen, gibt es ein festes Präfix (Ihre E-Mail-Adresse), da kostenlose
+Konten diese Einschränkung haben, aber das ist überhaupt kein Problem.\\
 
-In das leere Textfeld hinter dem Symbol „/“ sollten Sie den Namen eingeben, den Sie Ihren Themen geben möchten. Wählen Sie diesen sorgfältig aus
-und achten Sie darauf, dass er eindeutig und für Sie leicht zu merken ist. Ich werde beispielsweise das
-Eingabethema \textbf{TOMin} und das Ausgabethema \textbf{TOMout} nennen, aber Sie können den Namen wählen, den Sie
-bevorzugen.\\
+In das leere Textfeld nach dem Zeichen „/“ tragen wir den Namen ein, den wir unseren Topics geben möchten. Wählen Sie ihn sorgfältig
+und achten Sie darauf, dass er eindeutig ist und Sie ihn sich leicht merken können. Ich nenne zum Beispiel das
+Eingangs-Topic \textbf{TOMin} und das Ausgangs-Topic \textbf{TOMout}, Sie können aber die Namen wählen, die Ihnen
+gefallen.\\
 
-Geben Sie für das erste Thema \textbf{TOMin} ein und klicken Sie wie oben beschrieben auf die blaue Schaltfläche \textbf{„+ Thema hinzufügen“}.
-Wenn der Vorgang erfolgreich abgeschlossen wurde, erscheint eine grüne Popup-Meldung mit dem Wortlaut
-\textbf{„Thema wurde für diesen Benutzer hinzugefügt“} und ein neuer Eintrag erscheint in der zuvor leeren Liste \textit{„Verfügbare
-Themen“}“, die zuvor leer war. Wiederholen Sie nun den Vorgang auch für das Thema \textbf{TOMout}
-und überprüfen Sie erneut, ob das Thema erfolgreich angelegt wurde. Vor diesem Vorgang war die Liste \textit{„Verfügbare
-Themen“} leer, doch nun sehen wir unsere beiden Themen in der Liste und können sie bei Bedarf löschen.
+Geben Sie für das erste Topic \textbf{TOMin} ein und klicken Sie wie oben auf die blaue Schaltfläche \textbf{„+ Add Topic“}.
+Wenn alles geklappt hat, erscheint eine grüne Meldung
+\textbf{„Topic was added for this user“}, und in der zuvor leeren Liste \textit{„Available
+Topics“} erscheint ein neuer Eintrag. Wiederholen Sie den Vorgang nun für das Topic \textbf{TOMout}
+und prüfen Sie erneut, ob es erfolgreich angelegt wurde. Vorher war die Liste \textit{„Available
+Topics“} leer, jetzt sehen wir unsere beiden Topics in der Liste und können sie bei Bedarf löschen.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{figures/mqtt_step4.png}
-    \caption{Schritt 4: Ändern Sie Ihr Broker-Passwort.}
+    \caption{Schritt 4: Broker-Passwort ändern.}
 \end{figure}
 
-\textit{Dieser Schritt wird empfohlen, ist jedoch optional}. Derzeit entspricht das Broker-Passwort dem 
-Ihres Maqiatto-Kontos und ist überhaupt nicht sicher. Wenn Sie es jedoch nicht 
-ändern möchten oder es Ihnen egal ist, können Sie diesen Schritt überspringen und mit dem nächsten fortfahren.\\
+\textit{Dieser Schritt wird empfohlen, ist aber optional}. Im Moment ist das Broker-Passwort dasselbe
+wie das Ihres Maqiatto-Kontos und damit überhaupt nicht sicher. Wenn Sie es aber nicht
+ändern möchten oder es Ihnen egal ist, können Sie diesen Schritt überspringen und zum nächsten gehen.\\
 
-Nehmen wir uns also etwas Zeit, um den Broker sicher zu machen und vor unerwünschtem Zugriff zu schützen.
-Der zweite Teil dieser Seite (\url{https://www.maqiatto.com/configure}) ermöglicht es Ihnen, Ihr Broker-Passwort zu ändern.
-Geben Sie einfach das neue Passwort in das Textfeld \textbf{„Neues MQTT-Passwort“} ein und
-klicken Sie anschließend auf die blaue Schaltfläche \textbf{„Passwort ändern“}.
+Nehmen wir uns also etwas Zeit, um den Broker sicher und vor unerwünschtem Zugriff geschützt zu machen.
+Im zweiten Teil dieser Seite (\url{https://www.maqiatto.com/configure}) können Sie Ihr Broker-Passwort ändern.
+Geben Sie einfach das neue Passwort in das Textfeld \textbf{„New MQTT Password“} ein und
+klicken Sie dann auf die blaue Schaltfläche \textbf{„Change Password“}.
 
 
-Wenn alles geklappt hat, erscheint eine grüne Popup-Meldung mit dem Text \textbf{„Das Broker-Benutzerpasswort wurde aktualisiert“}.
-Die Schaltfläche zum Ändern des Benutzernamens ist ausgegraut, da Sie Ihren Benutzernamen nur ändern können, wenn Sie Premium-Nutzer sind.
+Wenn alles klappt, erscheint eine grüne Meldung \textbf{„Broker user password was updated“}.
+Die Schaltfläche zum Ändern des Benutzernamens ist ausgegraut, weil Sie den Benutzernamen nur als Premium-Benutzer ändern können.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.7\textwidth]{figures/mqtt_step5.png}
-    \caption{Schritt 5: Notieren Sie sich die Portnummer.}
+    \caption{Schritt 5: Portnummer notieren.}
 \end{figure}
 
 Im letzten Abschnitt der Konfigurationsseite (\url{https://www.maqiatto.com/configure})
-befinden sich die Parameter unter \textbf{„Port-Verwaltung“}. Notieren Sie sich den MQTT-TCP-Port, 
-der in der Regel auf \textbf{1883} eingestellt ist (nur zur Sicherheit), da diesdie bekannte Standard-
-Portnummer für das MQTT-Protokoll im Internet ist. Nun ist der MQTT-Broker einsatzbereit
-und wir können mit dem nächsten Schritt fortfahren, nämlich der Konfiguration von ToM+ mit den Broker-Parametern.
+finden Sie die Parameter unter \textbf{„Port Management“}. Notieren Sie sich den MQTT-TCP-Port,
+der normalerweise \textbf{1883} ist (nur zur Sicherheit), denn das ist die bekannte Standard-Portnummer
+für das MQTT-Protokoll im Internet. Jetzt ist der MQTT-Broker einsatzbereit,
+und wir können zum nächsten Schritt übergehen: ToM+ mit den Broker-Parametern konfigurieren.
 
 \clearpage
 
 \subsection{ToM+ mit dem MQTT-Broker verbinden}
 \label{sec:mqtt_connection}
 
-Nachdem nun klar ist, was MQTT (Abschnitt~\ref{sec:brief_mqtt}) ist, und wir unseren
-eigenen Broker eingerichtet haben (Abschnitt~\ref{sec:free_broker}), wollen wir uns ansehen, an welcher Stelle auf dem Display wir
-ToM+ mit unserem soeben erstellten Broker verbinden können.
+Da nun klar ist, was MQTT ist (Abschnitt~\ref{sec:brief_mqtt}), und wir unseren
+eigenen Broker eingerichtet haben (Abschnitt~\ref{sec:free_broker}), sehen wir uns an, wo wir auf dem Display
+ToM+ mit unserem frisch erstellten Broker verbinden können.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{figures/mqtt_connect1.png}
-    \caption{Verbindungsparameter für den MQTT-Broker.}
+    \caption{Verbindungsparameter des MQTT-Brokers.}
 \end{figure}
 
 
-Wenn Sie auf das entsprechende Tabellenfeld tippen, öffnet ToM+ eine Tastaturseite, auf der Sie Ihre Daten eingeben können, genau wie bei den WLAN-Einstellungen.
-Um Sonderzeichen oder Zahlen einzugeben, drücken Sie die Taste \textbf{„1/3“} auf der Tastatur, um den Zeichensatz zu wechseln.
-Durch Drücken von \textbf{OK} bestätigen Sie die eingegebene Zeichenfolge und gelangen zurück zur MQTT-
-Einstellungsseite zurück. Weitere Informationen zur Tastaturseite finden Sie im Abschnitt~\ref{sec:keyboard_page}.
-Sollte der Wert für das Feld zu lang sein, wird der Text automatisch gescrollt.\\
+Wenn Sie auf das jeweilige Tabellenfeld tippen, öffnet ToM+ wie bei den WLAN-Einstellungen eine Tastaturseite, auf der Sie Ihre Daten eingeben können.
+Um Symbole oder Zahlen einzugeben, tippen Sie auf der Tastatur auf die Taste \textbf{„1/3“}, um den Zeichensatz zu wechseln.
+Mit \textbf{OK} bestätigen Sie die Eingabe und gelangen zurück zur Seite MQTT-Einstellungen.
+Mehr über die Tastaturseite erfahren Sie in Abschnitt~\ref{sec:keyboard_page}.
+Ist der Wert zu lang für das Feld, läuft der Text automatisch durch.\\
 
-Als Erstes müssen Sie Ihre \textbf{Broker-Adresse} angeben. Im gezeigten Beispiel
-ist diese auf \textit{„maqiatto.com“} eingestellt. Dies ist die Adresse des Broker-Servers, den wir soeben in Abschnitt~\ref{sec:free_broker} erstellt haben.
+Als Erstes geben Sie die \textbf{Broker-Adresse} an. Im gezeigten Beispiel
+ist sie \textit{„maqiatto.com“}. Das ist die Adresse des Broker-Servers, den wir gerade in Abschnitt~\ref{sec:free_broker} eingerichtet haben.
 
-Anschließend müssen Sie die \textbf{Portnummer} angeben, auf der der MQTT-Dienst läuft. Sofern
-Sie diese nicht manuell auf eine andere Nummer eingestellt haben, lautet der MQTT-Port immer \textit{1883}.
+Dann geben Sie die \textbf{Portnummer} an, auf der der MQTT-Dienst läuft. Sofern
+Sie ihn nicht von Hand geändert haben, ist der MQTT-Port immer \textit{1883}.
 
-Als Nächstes folgt das Feld \textbf{Benutzer}, in das Sie den Benutzernamen eingeben, den ToM+ zur Authentifizierung
-bei der Verbindung zum Broker. Da die Kombination aus Benutzername und Passwort für
-Sie einzigartig ist, verhindert dies, dass unerwünschte Benutzer Zugriff auf Ihren privaten Broker erhalten. In Ihrem Fall
-ist der Benutzer die E-Mail-Adresse Ihres Maqiatto-Kontos, geschrieben als \textit{youremail@example.com}.
+Als Nächstes folgt das Feld \textbf{Benutzer}: Das ist der Benutzername, mit dem sich ToM+
+beim Verbinden mit dem Broker anmeldet. Da das Paar aus Benutzername und Passwort nur
+Ihnen gehört, verhindert es, dass Unbefugte auf Ihren privaten Broker zugreifen. In Ihrem Fall
+ist der Benutzer die E-Mail-Adresse Ihres Maqiatto-Kontos, geschrieben wie \textit{youremail@example.com}.
 
-Anschließend müssen wir das \textbf{Passwort des Brokers} angeben, das sich von
-dem Ihres Maqiatto-Kontos unterscheiden kann, falls Sie es geändert haben, wie in Abschnitt~\ref{sec:free_broker} vorgeschlagen. 
+Danach geben wir das \textbf{Passwort des Brokers} an, das sich von dem
+Ihres Maqiatto-Kontos unterscheiden kann, wenn Sie es wie in Abschnitt~\ref{sec:free_broker} empfohlen geändert haben.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{figures/mqtt_connect2.png}
-    \caption{MQTT ToM+-Veröffentlichungsparameter.}
+    \caption{MQTT-Veröffentlichungsparameter von ToM+.}
 \end{figure}
 
 
-Nun konfigurieren wir unser \textbf{OUT-Thema}, in dem ToM+ die Twizy-Daten veröffentlichen wird. In Abschnitt~\ref{sec:free_broker}
-haben wir ein Out-Thema namens „TOMout“ erstellt, doch der vollständige Name des Themas muss 
-zusätzlich \textbf{Ihre E-Mail-Adresse als Präfix} enthalten, gefolgt von einem „/“-Symbol und dem Themennamen
-„TOMout“. Im Beispiel lautet die Einstellung \textit{„youremail@gmail.com/TOMout“}.
+Konfigurieren wir nun unser \textbf{OUT-Topic}, in dem ToM+ die Daten des Twizy veröffentlicht. In Abschnitt~\ref{sec:free_broker}
+haben wir ein OUT-Topic namens TOMout angelegt, aber der vollständige Name des Topics muss
+auch \textbf{Ihre E-Mail-Adresse als Präfix} enthalten, gefolgt vom Zeichen „/“ und dem Topic-Namen
+„TOMout“. Im Beispiel lautet er \textit{„youremail@gmail.com/TOMout“}.
 
-Nun ist das \textbf{IN-Thema} an der Reihe, über das ToM+ MQTT-Befehle empfangen wird.
-Wie beim OUT-Thema haben wir ein IN-Thema namens „TOMin“ erstellt, doch der vollständige Name
-des Themas muss ebenfalls \textbf{Ihre E-Mail-Adresse als Präfix} , gefolgt von einem „/“-Symbol
-und dem Themennamen „TOMin“. Im Beispiel ist dies auf \textit{„youremail@gmail.com/TOMin“} festgelegt.
+Jetzt ist das \textbf{IN-Topic} an der Reihe, über das ToM+ MQTT-Befehle empfängt.
+Wie beim OUT-Topic haben wir ein IN-Topic namens TOMin angelegt, aber der vollständige Name
+des Topics muss auch \textbf{Ihre E-Mail-Adresse als Präfix} enthalten, gefolgt vom Zeichen „/“
+und dem Topic-Namen „TOMin“. Im Beispiel lautet er \textit{„youremail@gmail.com/TOMin“}.
 
 Wenn ein MQTT-Publisher eine Nachricht an den Broker sendet, wird seine
-Verbindung anhand von Benutzername und Passwort authentifiziert, doch die Veröffentlichung erfolgt unter Verwendung eines Alias,
-den \textit{Sie frei wählen können}. Es ist wichtig, keine Leerzeichen in der \textbf{Client-ID} zu verwenden;
-erlaubt sind ausschließlich alphanumerische Zeichen und Symbole. Denken Sie daran, dass es
-ratsam ist, diese einfach und eindeutig zu gestalten, wie im Beispiel: \textit{„TwizOMeter“}. 
+Verbindung über Benutzername und Passwort authentifiziert, er veröffentlicht aber unter einem Alias,
+den \textit{Sie frei wählen können}. Wichtig: Die \textbf{Client ID} darf keine Leerzeichen enthalten,
+nur alphanumerische Zeichen und Symbole sind erlaubt. Denken Sie daran, dass es
+sinnvoll ist, sie einfach und eindeutig zu halten, wie im Beispiel: \textit{„TwizOMeter“}.
 
-Der letzte Parameter ist die \textbf{Veröffentlichungsfrequenz}, die die Zeit
-zwischen den einzelnen ToM+-Veröffentlichungen angibt. Sie wird in Millisekunden \textit{(ms)} angegeben und kann
-auf einen beliebigen Wert größer als 1000 ms (eine Sekunde) eingestellt werden. Der Standardwert beträgt \textit{5000 ms}
-(fünf Sekunden) und stellt einen guten Kompromiss zwischen Datenaktualität und Netzwerkauslastung dar.\\
+Der letzte Parameter ist die \textbf{Sendefrequenz}, also die Zeit
+zwischen zwei Veröffentlichungen von ToM+. Sie wird in Millisekunden \textit{(ms)} angegeben und kann
+auf einen beliebigen Wert über 1000ms (eine Sekunde) gesetzt werden. Der Standardwert ist \textit{5000 ms}
+(fünf Sekunden), ein guter Kompromiss zwischen aktuellen Daten und Netzwerkauslastung.\\
 
-Um \textbf{Ihre Änderungen zu speichern}, müssen Sie auf die Pfeiltaste unten rechts klicken. Wenn Sie dies nicht
-tun, gehen Ihre Änderungen verloren, sobald Sie die Seite verlassen. Nun ist ToM+ bereit, 
-Daten über das MQTT-Protokoll zu veröffentlichen und zu empfangen.\\
+Um \textbf{Ihre Änderungen zu speichern}, tippen Sie auf die Pfeiltaste unten rechts. Tun Sie
+das nicht, gehen Ihre Änderungen beim Verlassen der Seite verloren. Jetzt ist ToM+ bereit,
+Daten über das MQTT-Protokoll zu senden und zu empfangen.\\
 
 \subsection{MQTT-Funktionen aktivieren/deaktivieren}
 \label{sec:enable_disable_mqtt}
 
-Wenn Sie die Veröffentlichung von Daten über das MQTT-Protokoll vorübergehend oder dauerhaft deaktivieren möchten,
-drücken oder schieben Sie den linken Schieberegler mit der Bezeichnung \textbf{„PUBLISH“} in der Abbildung unten
-hier. Von diesem Zeitpunkt an veröffentlicht ToM+ keine Twizy-Daten mehr über MQTT, bis Sie die Funktion wieder aktivieren.
+Wenn Sie das Senden von Daten über MQTT vorübergehend oder dauerhaft
+deaktivieren möchten, tippen Sie auf den linken Schiebeschalter \textbf{„PUBLISH“} im Bild unten
+oder schieben Sie ihn. Ab dann sendet ToM+ keine Twizy-Daten mehr über MQTT, bis Sie es wieder aktivieren.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{figures/mqtt_connect3.png}
-    \caption{Untere MQTT-Schieberegler.}
+    \caption{Die MQTT-Schiebeschalter unten.}
 \end{figure}
 
-Der rechte Schieberegler unter \textbf{„SUBSCRIBE“} ermöglicht es ToM+, Befehle
-von externen Geräten zu empfangen, die unter dem angegebenen IN-Thema veröffentlicht werden. Dies ist nützlich, wenn Sie
-ein an den ToM+-Erweiterungsanschluss angeschlossenes Gerät über MQTT steuern möchten
-(z. B.~einen Smart Plug, um das Laden aus der Ferne ein- oder auszuschalten). Sie können diese Funktion jederzeit aktivieren oder deaktivieren, indem Sie die Schaltfläche drücken oder verschieben.\\
+Mit dem rechten Schiebeschalter unter \textbf{„SUBSCRIBE“} kann ToM+ Befehle
+von externen Geräten empfangen, die im angegebenen IN-Topic veröffentlicht werden. Das ist nützlich, wenn Sie
+über MQTT ein Gerät steuern möchten, das am Erweiterungsanschluss von ToM+ hängt
+(z.~B. eine smarte Steckdose, um das Laden aus der Ferne ein- oder auszuschalten). Sie können diese Funktion jederzeit durch Antippen oder Schieben des Schalters aktivieren oder deaktivieren.\\
 
-\subsection{Überprüfen der ToM+-MQTT-Verbindung}
+\subsection{Die MQTT-Verbindung von ToM+ prüfen}
 
-Neben den beiden Schiebeschaltflächen befindet sich eine kleine Beschriftung \textbf{„STATUS“}, die anzeigt,
-ob die MQTT-Verbindung funktioniert oder nicht. Wenn ToM+ mit dem angegebenen MQTT-Broker
-angegebenen Broker verbunden ist, wird der Text \textit{„CONNECTED“} angezeigt. Wenn ein Problem mit
-der Broker-Verbindung vorliegt oder das WLAN deaktiviert ist, wie wir in Abschnitt~\ref{sec:enable_disable_wifi} gesehen haben, funktioniert MQTT nicht
-und es erscheint die Meldung \textit{„DISCONNECTED“}, wie in der Abbildung unten dargestellt.
+Neben den beiden Schiebeschaltern zeigt ein kleines Feld \textbf{„STATUS“} an,
+ob die MQTT-Verbindung funktioniert oder nicht. Ist ToM+ mit dem angegebenen MQTT-Broker
+verbunden, sehen Sie den Text \textit{„CONNECTED“}. Gibt es ein Problem mit
+der Broker-Verbindung oder ist das WLAN deaktiviert, wie in Abschnitt~\ref{sec:enable_disable_wifi} gezeigt, funktioniert MQTT nicht
+richtig, und es erscheint die Meldung \textit{„DISCONNECTED“} wie im Bild unten.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{figures/mqtt_status.png}
-    \caption{MQTT-Statusfeld.}
+    \caption{Das MQTT-Statusfeld.}
 \end{figure}
 
-Übrigens können Sie den MQTT-Verbindungsstatus auch anhand der Status-Symbolleiste überprüfen (Abschnitt~\ref{sec:status_icon_bar}),
-wo das MQTT-Symbol violett ist, wenn die Verbindung besteht; andernfalls ist es ausgegraut.
+Den Status der MQTT-Verbindung sehen Sie übrigens auch in der Statusleiste (Abschnitt~\ref{sec:status_icon_bar}):
+Das MQTT-Symbol ist violett, wenn die Verbindung steht, andernfalls grau.
 
-Um \textbf{Ihre Änderungen zu speichern}, müssen Sie auf die Pfeiltaste unten rechts klicken. Wenn Sie dies nicht
-tun, gehen Ihre Änderungen verloren, sobald Sie die Seite verlassen.\\
+Um \textbf{Ihre Änderungen zu speichern}, tippen Sie auf die Pfeiltaste unten rechts. Tun Sie
+das nicht, gehen Ihre Änderungen beim Verlassen der Seite verloren.\\
 
 
 \section{Die Tastaturseite}
 \label{sec:keyboard_page}
 
-Wenn Sie auf eine Tabellenzelle auf der WLAN- oder MQTT-Einstellungsseite tippen, öffnet ToM+ eine Tastaturseite
-, auf der Sie Ihre Daten eingeben können. Die Tastaturseite ist sehr intuitiv und einfach zu bedienen.
-Sie können zwischen drei verschiedenen Zeichensätzen wechseln, indem Sie die Schaltfläche \textbf{„1/3“}
-in der unteren linken Ecke der Tastatur drücken.
+Wenn Sie auf der Seite WLAN- oder MQTT-Einstellungen auf eine Tabellenzelle tippen, öffnet ToM+ eine Tastaturseite,
+auf der Sie Ihre Daten eingeben können. Die Tastaturseite ist sehr intuitiv und einfach zu bedienen.
+Mit der Taste \textbf{„1/3“} unten links auf der Tastatur
+wechseln Sie zwischen drei verschiedenen Zeichensätzen.
 
 \begin{figure}[ht]
     \centering
 
-    \begin{subfigure}[t]{0,48\textwidth}
+    \begin{subfigure}[t]{0.48\textwidth}
         \centering
         \includegraphics[width=\linewidth]{figures/keyboard_page1.jpg}
         \caption{Erster Zeichensatz: Buchstaben.}
     \end{subfigure}
     \hfill
-    \begin{subfigure}[t]{0,48\textwidth}
+    \begin{subfigure}[t]{0.48\textwidth}
         \centering
         \includegraphics[width=\linewidth]{figures/keyboard_page1_caps.jpg}
         \caption{Erster Zeichensatz: Großbuchstaben.}
@@ -406,39 +406,39 @@ in der unteren linken Ecke der Tastatur drücken.
 
 Im \textbf{ersten Zeichensatz} können Sie Klein- oder Großbuchstaben eingeben, indem Sie
 die im ersten Bild gelb eingekreiste Umschalttaste drücken.
-Wenn Sie etwas eingeben, erscheint es im Textfeld oberhalb der Tastatur. 
-Wenn Sie ein Zeichen löschen möchten, drücken Sie einfach die Rücktaste.
+Was Sie eingeben, erscheint im Textfeld oberhalb der Tastatur.
+Um ein Zeichen zu löschen, drücken Sie einfach die Rücktaste.
 
 \clearpage
 
 \begin{figure}[ht]
     \centering
 
-    \begin{subfigure}[t]{0,48\textwidth}
+    \begin{subfigure}[t]{0.48\textwidth}
         \centering
         \includegraphics[width=\linewidth]{figures/keyboard_page2.jpg}
         \caption{Zweiter Zeichensatz: Symbole.}
     \end{subfigure}
     \hfill
-    \begin{subfigure}[t]{0,48\textwidth}
+    \begin{subfigure}[t]{0.48\textwidth}
         \centering
         \includegraphics[width=\linewidth]{figures/keyboard_page3.jpg}
         \caption{Dritter Zeichensatz: Zahlen und mehr.}
     \end{subfigure}
 \end{figure}
 
-Der \textbf{zweite Zeichensatz} ist für Symbole vorgesehen, der \textbf{dritte} für Zahlen und andere Sonderzeichen.
-Um zum dritten Zeichensatz zu wechseln, drücken Sie einfach die Taste \textbf{„2/3“} in der unteren linken Ecke der Tastatur.
-Befinden Sie sich im dritten Zeichensatz, können Sie durch Drücken der Taste \textbf{„3/3“} zum ersten Zeichensatz zurückkehren.
-Auf diesen beiden Seiten hat die Umschalttaste keine Funktion, da sie nicht benötigt wird.\\
+Der \textbf{zweite Zeichensatz} enthält Symbole, der \textbf{dritte} Zahlen und weitere Sonderzeichen.
+Um zum dritten Zeichensatz zu wechseln, drücken Sie einfach die Taste \textbf{„2/3“} unten links auf der Tastatur.
+Im dritten Zeichensatz gelangen Sie mit der Taste \textbf{„3/3“} zurück zum ersten.
+Auf diesen beiden Seiten hat die Umschalttaste keine Funktion, weil sie dort nicht gebraucht wird.\\
 
-Wenn Sie mit der Eingabe fertig sind, drücken Sie die Schaltfläche \textbf{OK}, um Ihre Eingabe zu bestätigen und
-zur vorherigen Seite mit den MQTT- oder WLAN-Einstellungen zurückzukehren, auf der das bearbeitete Feld aktualisiert wird.
+Wenn Sie mit der Eingabe fertig sind, bestätigen Sie mit der Taste \textbf{OK} und kehren
+zur vorigen Seite MQTT- oder WLAN-Einstellungen zurück, wo das bearbeitete Feld aktualisiert wird.
 
 \subsection{Die reine Zifferntastatur}
 
-In einigen Feldern, wie beispielsweise der MQTT-Veröffentlichungsfrequenz, sind nur Zahlen zulässig.
-In diesem Fall öffnet ToM+ eine Seite mit einer reinen Zifferntastatur, wie in der Abbildung unten dargestellt.
+In manchen Feldern, etwa bei der MQTT-Sendefrequenz, sind nur Zahlen erlaubt.
+In diesem Fall öffnet ToM+ eine reine Zifferntastatur, wie im Bild unten gezeigt.
 
 \begin{figure}[H]
     \centering
@@ -446,22 +446,22 @@ In diesem Fall öffnet ToM+ eine Seite mit einer reinen Zifferntastatur, wie in 
     \caption{Reine Zifferntastatur.}
 \end{figure}
 
-Wie Sie sehen können, entspricht das Layout dem dritten Zeichensatz der vollständigen Tastatur, ist jedoch auf Zahlen und einige Sonderzeichen beschränkt.
-Sie werden außerdem feststellen, dass die Schaltfläche zum Wechseln des Zeichensatzes nicht verfügbar ist, da sie in diesem Fall nicht benötigt wird.
-Die Rücktaste steht weiterhin zum Löschen von Zeichen zur Verfügung, und die \textbf{OK-Schaltfläche} bestätigt Ihre Eingabe und kehrt zur vorherigen Seite zurück.
+Wie Sie sehen, entspricht der Aufbau dem dritten Zeichensatz der vollständigen Tastatur, ist aber auf Zahlen und einige Sonderzeichen beschränkt.
+Sie sehen auch, dass die Taste zum Wechseln des Zeichensatzes nicht verfügbar ist, da sie hier nicht gebraucht wird.
+Die Rücktaste zum Löschen von Zeichen ist weiterhin vorhanden, und die \textbf{Taste OK} bestätigt Ihre Eingabe und kehrt zur vorigen Seite zurück.
 
 
 
 \section{Der Webserver}
 \label{sec:web_server}
 
-Der Webserver ist eine neue Funktion, die mit der zweiten Firmware-Version eingeführt wurde. 
-Er ermöglicht Ihnen den Fernzugriff auf Ihre ToM+-Einstellungen und -Daten von jedem Gerät mit einem
-Webbrowser aus, beispielsweise von Ihrem Smartphone, Tablet oder PC.~Dies ist besonders nützlich 
-für die Verwaltung von Standard- und \textbf{erweiterten Konfigurationen}, die auf dem ToM+-Display nicht verfügbar sind.
+Der Webserver ist eine neue Funktion, die mit der zweiten Firmware-Version eingeführt wurde.
+Mit ihm können Sie von jedem Gerät mit
+Webbrowser, etwa Smartphone, Tablet oder PC, aus der Ferne auf die Einstellungen und Daten Ihres ToM+ zugreifen.~Das ist besonders praktisch,
+um normale und \textbf{erweiterte Einstellungen} vorzunehmen, die auf dem ToM+-Display nicht verfügbar sind.
 
-Darüber hinaus können Sie den Webserver auch nutzen, um \textbf{WLAN und MQTT} viel einfacher einzurichten 
-als über das ToM+-Display, bei dem nur die Tastaturseite zur Verfügung steht (Abschnitt~\ref{sec:keyboard_page}).\\
+Außerdem können Sie \textbf{WLAN und MQTT} über den Webserver viel bequemer einrichten
+als auf dem ToM+-Display, wo nur die Tastaturseite zur Verfügung steht (Abschnitt~\ref{sec:keyboard_page}).\\
 
 \begin{figure}[H]
     \centering
@@ -472,275 +472,273 @@ als über das ToM+-Display, bei dem nur die Tastaturseite zur Verfügung steht (
 
 \subsection{Die Startseite}
 
-Auf der oben gezeigten Startseite sehen Sie zwölf Schaltflächen, über die Sie auf verschiedene Seiten des Webservers zugreifen können.
-Hier werde ich Ihnen einen kurzen Überblick über die auf den einzelnen Seiten verfügbaren Funktionen geben; in den folgenden Absätzen
-werden diese dann näher erläutert. In diesem Abschnitt dienen die Symbole lediglich als visuelle Hilfestellung:\\
+Auf der oben gezeigten Startseite sehen Sie zwölf Schaltflächen, die zu verschiedenen Seiten des Webservers führen.
+Hier gebe ich einen kurzen Überblick über die Funktionen jeder Seite; in den nächsten Absätzen
+werden sie dann alle genauer erklärt. In diesem Abschnitt dienen die Symbole nur zur Veranschaulichung:\\
 
 \iconbox{icons/BatteryInfo2.png}
-{Datenmonitor}{Hier können Sie Ihre Twizy-Daten in Echtzeit überwachen, übersichtlich in Tabellen dargestellt, genau wie auf den ToM+-Anzeigeseiten (Abschnitt~\ref{sec:web_data_monitor}).}
+{Data monitor}{Hier verfolgen Sie die Daten Ihres Twizy in Echtzeit, in Tabellen geordnet wie auf den Seiten des ToM+-Displays (Abschnitt~\ref{sec:web_data_monitor}).}
 
 \iconbox{icons/Street0Ok_v2.png}
-{Fahrtenverlauf}{Hier können Sie die Daten jeder aufgezeichneten Fahrt (1 bis 5) sowie die letzten zwanzig Fahrten einsehen, genau wie auf dem ToM+-Display (Abschnitt~\ref{sec:web_trip_history}).}
+{Trip history}{Hier sehen Sie die Daten jeder aufgezeichneten Fahrt (1 bis 5) und die letzten zwanzig Fahrten, wie auf dem ToM+-Display (Abschnitt~\ref{sec:web_trip_history}).}
 
 \iconbox{icons/Tray_WiFiOff.png}
-{Netzwerkeinstellungen}{Hier können Sie Ihre WLAN-Verbindungsprofile und MQTT-Broker-Parameter einrichten, genau wie auf dem ToM+-Display (Abschnitt~\ref{sec:web_network_settings}).}
+{Network settings}{Hier richten Sie Ihre WLAN-Verbindungsprofile und die Parameter des MQTT-Brokers ein, wie auf dem ToM+-Display (Abschnitt~\ref{sec:web_network_settings}).}
 
 \iconbox{icons/Pin1.png}
-{Erweiterungseinstellungen}{Hier können Sie die Pins des Erweiterungssteckers konfigurieren und das Verhalten der rechten Scheibenwischerhebel-Taste festlegen (Abschnitt~\ref{sec:web_expansion_settings}).}
+{Expansion settings}{Hier konfigurieren Sie die Pins des Erweiterungsanschlusses und wählen das Verhalten des Tasters am rechten Scheibenwischerhebel (Abschnitt~\ref{sec:web_expansion_settings}).}
 
 \iconbox{icons/Alarm.PNG}
-{Alarmauslöser}{Hier können Sie Alarme auf Basis von ToM+-Daten anzeigen oder einrichten und die Aktion auswählen, die bei Auslösung eines Alarms ausgeführt werden soll (Abschnitt~\ref{sec:web_alarm_triggers}).}
+{Alarm Triggers}{Hier sehen oder richten Sie Alarme auf Basis der ToM+-Daten ein und wählen die Aktion, die beim Auslösen eines Alarms ausgeführt wird (Abschnitt~\ref{sec:web_alarm_triggers}).}
 
 \iconbox{icons/Alarm.PNG}
-{Alarmprotokoll}{Hier können Sie den Verlauf der letzten 21 ausgelösten Alarme sowie deren Details wie Datum und Uhrzeit einsehen und löschen (Abschnitt~\ref{sec:web_alarms_log}).}
+{Alarms log}{Hier sehen und löschen Sie den Verlauf der letzten 21 ausgelösten Alarme mit ihren Details wie Datum und Uhrzeit (Abschnitt~\ref{sec:web_alarms_log}).}
 
 \iconbox{icons/Swap.png}
-{OTA-Update & Einstellungen}{Hier können Sie die ToM+-Firmware per OTA-Update aktualisieren sowie Ihre ToM+-Einstellungen sichern und wiederherstellen (Abschnitt~\ref{sec:web_ota_update}).}
+{OTA Update \& Prefs}{Hier aktualisieren Sie die ToM+-Firmware per OTA und sichern bzw. stellen Ihre ToM+-Einstellungen wieder her (Abschnitt~\ref{sec:web_ota_update}).}
 
 \iconbox{icons/Swap.png}
-{Erweiterte Informationen & Einstellungen}{Hier können Sie erweiterte Informationen zu Ihrer Twizy-Batterie einsehen und verschiedene Einstellungen konfigurieren (Abschnitt~\ref{sec:web_advanced_info}).}
+{Advanced Info \& Sets}{Hier sehen Sie erweiterte Informationen zur Batterie Ihres Twizy und konfigurieren verschiedene Einstellungen (Abschnitt~\ref{sec:web_advanced_info}).}
 
 \iconbox{icons/CEta.png}
-{Lade- Einstellungen & Protokoll}{Hier können Sie Ladeeinstellungen vornehmen, den Ladevorgang während des Ladens abbrechen sowie die letzten 15 Ladeprotokolle einsehen oder löschen (Abschnitt~\ref{sec:web_charging_prefs}).}
+{Charging Prefs \& Log}{Hier legen Sie Ladeeinstellungen fest, brechen einen Ladevorgang direkt ab und sehen oder löschen die letzten 15 Ladeprotokolle (Abschnitt~\ref{sec:web_charging_prefs}).}
 
 \iconbox{icons/Timer.PNG}
-{Uhrzeit & Datum}{Hier können Sie Uhrzeit und Datum Ihres ToM+ einstellen und die Zeitzone mithilfe von POSIX-TZ-Zeichenfolgen auswählen oder eine Synchronisierung über WLAN vornehmen (Abschnitt~\ref{sec:web_time_date}).}
+{Time \& Date}{Hier stellen Sie Uhrzeit und Datum Ihres ToM+ ein und wählen die Zeitzone per POSIX-TZ-String oder synchronisieren über WLAN (Abschnitt~\ref{sec:web_time_date}).}
 
 \iconbox{icons/Kmh.png}
-{BigToM / ToM+-Einstellungen}{Hier können Sie einige Parameter des Dashboards konfigurieren, wie beispielsweise den Maßstab des Leistungsbalkens oder die Einrichtung einer Geschwindigkeitsbegrenzung (Abschnitt~\ref{sec:web_btom_tom_sets}).}
+{BigToM / ToM+ Sets}{Hier konfigurieren Sie einige Dashboard-Parameter, etwa die Skala des Leistungsbalkens oder eine Geschwindigkeitsgrenze (Abschnitt~\ref{sec:web_btom_tom_sets}).}
 
 \iconbox{icons/Error.png}
-{Diagnose}{Hier können Sie DTC-/DF-Nummern sowie die Beschreibungen Ihrer Twizy-Fehler einsehen und die Protokolle bei Bedarf löschen (Abschnitt~\ref{sec:web_diagnostic}).}
+{Diagnostic}{Hier sehen Sie DTC/DF-Nummern und die Beschreibungen der Fehler Ihres Twizy und können die Protokolle bei Bedarf löschen (Abschnitt~\ref{sec:web_diagnostic}).}
 
 
 \subsection{Zugriff auf den Webserver}
 \label{sec:web_server_access}
 
-ToM+ bietet Ihnen zwei Möglichkeiten, eine Verbindung zur Webserver-Seite herzustellen, die beide
-in unterschiedlichen Situationen nützlich sind. Bevor wir beginnen, beachten Sie bitte, dass eine \textbf{IP-Adresse}
-im Grunde genommen der numerische Name Ihres Geräts in einem Netzwerk ist (z. B. \textit{192.168.1.100}).
+ToM+ bietet zwei Wege, sich mit seinem Webserver zu verbinden, und beide sind
+in unterschiedlichen Situationen nützlich. Vorab zur Erinnerung: Eine \textbf{IP-Adresse}
+ist im Grunde der numerische Name Ihres Geräts in einem Netzwerk (z. B. \textit{192.168.1.100}).
 
-\textbf{\textit{Für beide Methoden muss Ihr ToM+ mit einem Netzwerk verbunden sein.}}
-Stellen Sie daher sicher, dass Ihr ToM+ entweder über ein WLAN-Profil verfügt, das wie
-in Abschnitt~\ref{sec:add_wifi_profile} beschrieben konfiguriert ist, oder mit einem WLAN-Netzwerk ohne Passwort verbunden ist.
-Informationen dazu, wie Sie überprüfen können, ob Ihr ToM+ verbunden ist, lesen Sie bitte Abschnitt~\ref{sec:check_wifi_connection}.\\
+\textbf{\textit{Für beide Wege muss ToM+ mit einem Netzwerk verbunden sein.}}
+Prüfen Sie also, ob Ihr ToM+ entweder ein WLAN-Profil hat, das wie
+in Abschnitt~\ref{sec:add_wifi_profile} beschrieben eingerichtet ist, oder mit einem WLAN ohne Passwort verbunden ist.
+Wie Sie prüfen, ob Ihr ToM+ verbunden ist, lesen Sie in Abschnitt~\ref{sec:check_wifi_connection}.\\
 
-\textbf{Die erste und einfachere Einrichtungsmethode} besteht darin, den Hotspot Ihres Smartphones ohne Passwort zu verwenden, sodass sich das ToM+ verbindet,
-ohne dass ein WLAN-Profil konfiguriert werden muss. Rufen Sie anschließend – weiterhin über Ihr Smartphone – Chrome oder
-Safari (oder einen beliebigen Webbrowser) auf und geben Sie die IP-Adresse des ToM+ ein (siehe Abbildung~\ref{fig:wifi_bottom_line}).\\
+\textbf{Der erste und einfachere Weg} ist der Hotspot Ihres Telefons ohne Passwort, sodass sich ToM+ verbindet,
+ohne dass Sie ein WLAN-Profil einrichten müssen. Öffnen Sie dann, ebenfalls auf dem Telefon, Chrome oder
+Safari (oder einen anderen Browser) und geben Sie die IP-Adresse von ToM+ ein (angezeigt wie in Abbildung~\ref{fig:wifi_bottom_line}).\\
 
-\textbf{Die zweite Methode} funktioniert nur, wenn Sie sich in unmittelbarer Nähe des Twizy innerhalb der WLAN-Reichweite befinden.
-Sie können mit Ihrem Smartphone oder Laptop einen WLAN-Scan durchführen und dann nach dem Netzwerk
-\textit{„ToM+ AP“} oder \textit{„Twiz o'Meter AP“} oder nach dem Netzwerk \textit{„BigToM AP“}, je nach Ihrem Modell. 
-Anschließend sollten Sie sich mit dem \textbf{richtigen Passwort} mit diesem Netzwerk verbinden. Es ist zunächst 
-auf das Wort „pass“ gefolgt von der Seriennummer Ihres Geräts eingestellt (z. B. \textit{pass129777}).
-Die Seriennummer finden Sie auf der Einstellungsseite, wie in Abbildung~\ref{fig:settings_page} erläutert. 
-Sie können es anschließend ändern, wenn Sie möchten, es gibt jedoch kein System zur Passwortwiederherstellung (siehe Abschnitt~\ref{sec:web_change_password}).
-Sobald Sie mit dem ToM+ Access Point verbunden sind, geben Sie in einem beliebigen Browser dessen statische IP-Adresse ein, die \textbf{192.188.1.188} lautet.
+\textbf{Der zweite Weg} funktioniert nur, wenn Sie sich in WLAN-Reichweite des Twizy befinden.
+Lassen Sie Ihr Telefon oder Ihren Laptop nach WLAN-Netzwerken suchen und suchen Sie je nach Modell das Netzwerk
+\textit{„ToM+ AP“}, \textit{„Twiz o'Meter AP“} oder \textit{„BigToM AP“}.
+Verbinden Sie sich dann mit dem \textbf{richtigen Passwort} mit diesem Netzwerk. Anfangs
+ist es das Wort „pass“, gefolgt von der Seriennummer Ihres Geräts (z. B. \textit{pass129777}).
+Die Seriennummer finden Sie auf der Einstellungsseite, wie in Abbildung~\ref{fig:settings_page} gezeigt.
+Sie können das Passwort danach ändern, es gibt aber keine Möglichkeit, es wiederherzustellen (siehe Abschnitt~\ref{sec:web_change_password}).
+Sobald Sie mit dem Zugangspunkt von ToM+ verbunden sind, geben Sie in einem beliebigen Browser seine feste IP-Adresse ein: \textbf{192.188.1.188}.
 
 
-\subsection{Webserver-Passwort ändern}
+\subsection{Das Webserver-Passwort ändern}
 \label{sec:web_change_password}
 
-Um das Passwort für den Webserver zu ändern, rufen Sie die Seite mit den WLAN-Einstellungen auf (Abschnitt~\ref{sec:wifi_settings})
-und tippen Sie auf das Feld \textbf{„KEY 4“} . Dadurch wird die Tastaturseite geöffnet (Abschnitt~\ref{sec:keyboard_page}), auf der Sie Ihr neues Passwort eingeben können.
-Dieses Passwort wird somit sowohl für das Passwort des Access Points als auch für das vierte WLAN-Verbindungsprofil verwendet.
+Um das Passwort des Webservers zu ändern, öffnen Sie auf dem Display die Seite WLAN-Einstellungen (Abschnitt~\ref{sec:wifi_settings})
+und tippen auf das Feld \textbf{„KEY 4“}. Es öffnet sich die Tastaturseite (Abschnitt~\ref{sec:keyboard_page}), auf der Sie Ihr neues Passwort eingeben können.
+Dieses Passwort gilt dann sowohl für den Zugangspunkt als auch für das vierte WLAN-Verbindungsprofil.
 
-
-\subsection{Seite „Datenmonitor“}
+\subsection{Die Seite Data monitor}
 \label{sec:web_data_monitor}
 
-Wie in der Einleitung erwähnt, listet diese Seite alle verfügbaren ToM+-Daten auf, die in sieben
-verschiedene Tabellen gegliedert sind, von denen jede nur die in ihrer Kopfzeile angegebenen Daten enthält. Die
-Anordnung der Daten entspricht der in Abschnitt~\ref{sec:icon_list} verwendeten und kann nicht geändert werden.
+Wie in der Einleitung gesagt, listet diese Seite alle verfügbaren ToM+-Daten auf, verteilt auf sieben
+Tabellen, von denen jede nur die in ihrer Überschrift genannten Daten enthält. Die Aufteilung
+der Daten entspricht der in Abschnitt~\ref{sec:icon_list} und kann nicht geändert werden.
 
-Diese Werte werden \textbf{alle 10 Sekunden aktualisiert} und sind mit ihrer Maßeinheit verknüpft. Machen Sie sich keine machen Sie sich
-keine Sorgen
-um den Schutz Ihrer Daten, da diese in einer speziellen Paketstruktur übertragen werden, die
-schwer abzufangen oder zu knacken ist. Zudem nutzt der Webserver keine externen
-Dienste oder MQTT für die Überwachung, sodass Ihre Daten privat und sicher bleiben. Die Seite wird vollständig
-direkt von der Blackbox generiert und durchläuft keine weitere Verarbeitung.
+Diese Werte werden \textbf{alle 10 Sekunden aktualisiert} und mit ihrer Maßeinheit angezeigt. Um Ihre
+Privatsphäre müssen Sie sich keine Sorgen machen, denn Ihre Daten werden in einer besonderen Paketstruktur übertragen,
+die schwer abzufangen oder zu knacken ist. Außerdem nutzt der Webserver für die Anzeige keine externen
+Dienste und kein MQTT, sodass Ihre Daten privat und sicher bleiben. Die Seite wird vollständig
+direkt von der Black Box erzeugt und nicht weiterverarbeitet.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{figures/monitor_page1.png}
-    \caption{Datenüberwachungsseite – obere Tabellen.}
+    \caption{Seite Data monitor --- obere Tabellen.}
 \end{figure}
 
-Im zweiten Teil der Seite befinden sich die letzten drei Tabellen, die Dashboard-Daten,
-Daten zu den Erweiterungsanschlüssen sowie – in der letzten Tabelle – alle Informationen zu Batteriespannungen und -temperaturen enthalten.
-Klicken Sie auf die grüne Schaltfläche \textbf{„HOME“} grüne Schaltfläche, auf die der rote Pfeil zeigt, um zur Startseite zurückzukehren.
+Im zweiten Teil der Seite befinden sich die letzten drei Tabellen mit den Dashboard-Daten,
+den Daten des Erweiterungsanschlusses und schließlich allen Spannungen und Temperaturen der Batterie-Info.
+Mit der grünen Schaltfläche \textbf{„HOME“}, auf die der rote Pfeil zeigt, kehren Sie zur Startseite zurück.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{figures/monitor_page2.png}
-    \caption{Seite „Datenüberwachung“ --– untere Tabellen.}
+    \caption{Seite Data monitor --- untere Tabellen.}
 \end{figure}
 
 \clearpage
 
-\subsection{Seite „Fahrtenverlauf“}
+\subsection{Die Seite Trip history}
 \label{sec:web_trip_history}
 
-Hier werden die Werte der zuvor in Abschnitt \ref{sec:trip_page} besprochen wurde.
-Sie kann bis zu 5 verschiedene Datensätze speichern, und auch wenn die angezeigten Daten begrenzt sind,
-zeigt die Webseite des Webservers alle an. Die erste Tabelle zeigt Fahrten, die jeweils in fünf Zeilen gegliedert sind, und
-die Überschriften der einzelnen Datensätze sind in Abschnitt~\ref{sec:icon_list} aufgeführt.
+Diese Seite enthält die Werte der zuvor in Abschnitt~\ref{sec:trip_page} besprochenen Fahrtseite.
+Sie kann bis zu 5 verschiedene Datensätze speichern, und auch wenn das Display nur einen Teil der Daten zeigt,
+zeigt die Webserver-Seite sie alle. Die erste Tabelle zeigt die Fahrten in jeweils fünf Zeilen;
+die Überschriften der einzelnen Einträge sind in Abschnitt~\ref{sec:icon_list} aufgeführt.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{figures/trip_page1.png}
-    \caption{Seite „Reiseverlauf“ --- Reisedaten.}
+    \caption{Seite Trip history --- Fahrtdaten.}
 \end{figure}
 
-Die zweite Tabelle zeigt die letzten zwanzig Reisen (beginnend mit der jüngsten) mit denselben Überschriften wie die erste Tabelle.
-Sie können zur Startseite zurückkehren, indem Sie auf die grüne Schaltfläche \textbf{„HOME“} direkt unterhalb der zweiten Tabelle klicken.
+Die zweite Tabelle zeigt die letzten zwanzig Fahrten (die neueste zuerst) mit denselben Überschriften wie die erste Tabelle.
+Mit der grünen Schaltfläche \textbf{„HOME“} direkt unter der zweiten Tabelle kehren Sie zur Startseite zurück.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{figures/trip_page2.png}
-    \caption{Seite „Reiseverlauf“ --- Reiseverlauf.}
+    \caption{Seite Trip history --- Fahrtenverlauf.}
 \end{figure}
 
 
-\subsection{Seite „Netzwerkeinstellungen“}
+\subsection{Die Seite Network settings}
 \label{sec:web_network_settings}
 
-Auf dieser Seite können Sie WLAN-Profile und den MQTT-Broker konfigurieren, ohne sich mit
-der Bildschirmtastatur des ToM+ herumschlagen zu müssen. Die Seite ist in zwei Haupttabellen unterteilt, eine für 
-WLAN (Abschnitt~\ref{sec:wifi_settings}) und die andere für die MQTT-Einstellungen (Abschnitt~\ref{sec:MQTT}).\\
+Auf dieser Seite konfigurieren Sie WLAN-Profile und MQTT-Broker, ohne sich mit
+der Tastatur des ToM+-Displays abmühen zu müssen. Die Seite ist in zwei Haupttabellen gegliedert, eine für
+WLAN (Abschnitt~\ref{sec:wifi_settings}) und eine für die MQTT-Einstellungen (Abschnitt~\ref{sec:MQTT}).\\
 
-Wie Sie auf dem Bild sehen können, enthält die erste Tabelle alle vier Profile, die
-zuvor auf dem ToM+ eingerichtet wurden, oder, falls dies nicht der Fall ist, deren Standardwerte. Gleiches gilt für Passwörter, 
-die erst sichtbar werden, wenn Sie die Taste „O“ neben dem Passwort drücken, das Sie einsehen möchten. 
-Durch erneutes Drücken wird das Passwort wieder ausgeblendet. 
-Hier können Sie auch das WLAN-Passwort für den Access Point ändern (Abschnitt~\ref{sec:web_change_password}).
+Wie Sie im Bild sehen, enthält die erste alle vier Profile, die
+zuvor auf dem ToM+ eingerichtet wurden, oder andernfalls ihre Standardwerte. Dasselbe gilt für die Passwörter,
+die erst sichtbar werden, wenn Sie auf die Schaltfläche „O“ neben dem gewünschten Passwort klicken.
+Ein erneuter Klick verbirgt das Passwort wieder.
+Hier können Sie auch das WLAN-Passwort des Zugangspunkts ändern (Abschnitt~\ref{sec:web_change_password}).
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{figures/wifi_page1.png}
-    \caption{Seite „Netzwerkeinstellungen“ --- WLAN-Tabelle.}
+    \caption{Seite Network settings --- WLAN-Tabelle.}
 \end{figure}
 
-Die beiden Kontrollkästchen haben dieselbe Funktion wie die beiden Schieberegler auf der WLAN-Einstellungsseite von ToM+
-. Um zu erfahren, wozu sie dienen, lesen Sie bitte Abschnitt~\ref{sec:enable_disable_wifi}.
-Drücken Sie nach jeder Änderung die Schaltfläche \textbf{„SAVE“}, um Ihre Änderungen zu speichern; andernfalls gehen diese verloren, wenn Sie die Seite verlassen.
+Die beiden Kontrollkästchen haben dieselbe Funktion wie die beiden Schiebeschalter auf der Seite
+WLAN-Einstellungen von ToM+. Wofür sie dienen, lesen Sie in Abschnitt~\ref{sec:enable_disable_wifi}.
+Klicken Sie nach jeder Änderung auf die Schaltfläche \textbf{„SAVE“}, um zu speichern, sonst gehen die Änderungen beim Verlassen der Seite verloren.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{figures/wifi_page3.png}
-    \caption{Seite „Netzwerkeinstellungen“ – Tabelle zum WLAN-Status.}
+    \caption{Seite Network settings --- Tabelle WLAN-Status.}
 \end{figure}
 
-Wenn Ihr ToM+ mit einem Netzwerk verbunden ist, erscheint unterhalb der soeben
-besprochenen Tabelle eine kleine Tabelle, deren Zeilen drei wesentliche Informationen enthalten: die SSID, die IP-Adresse des ToM+
-und die MAC-Adresse. Diese Daten finden Sie ebenfalls auf dem ToM+-Display auf der
-Seite „WLAN-Einstellungen“, wie zuvor in Abbildung~\ref{fig:wifi_bottom_line} gezeigt.\\
+Ist Ihr ToM+ mit einem Netzwerk verbunden, erscheint unter der eben besprochenen Tabelle eine kleine Tabelle
+mit drei Hauptangaben: der SSID, der IP-Adresse von ToM+
+und der MAC-Adresse. Diese Daten finden Sie auch auf dem ToM+-Display, auf der
+Seite WLAN-Einstellungen, wie zuvor in Abbildung~\ref{fig:wifi_bottom_line} gezeigt.\\
 
-Die zweite Haupttabelle enthält hingegen die MQTT-Broker-Einstellungen, so wie sie
-zuvor auf dem ToM+-Display konfiguriert wurden – oder, falls dies nicht der Fall war, die Standardwerte (\textit{z. B. „broker.address“}).
-Sie können diese Werte ganz einfach manuell über diese Webserver-Seite ändern, was wesentlich
-bequemer ist als die Verwendung der Tastatur des ToM+-Displays. Sehen Sie sich in der Abbildung unten an,
-wie diese Tabelle nach der Konfiguration aussehen könnte.
+Die zweite Haupttabelle enthält dagegen die Einstellungen des MQTT-Brokers, so wie sie
+zuvor auf dem ToM+-Display eingerichtet wurden, oder andernfalls die Standardwerte (\textit{z. B. „broker.address“}).
+Sie können sie auf dieser Webserver-Seite ganz einfach von Hand ändern, was viel
+bequemer ist als mit der Tastatur des ToM+-Displays. Im Bild unten sehen Sie,
+wie diese Tabelle nach der Einrichtung aussehen kann.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{figures/wifi_page2.png}
-    \caption{Seite „Netzwerkeinstellungen“ --- MQTT-Tabelle.}
+    \caption{Seite Network settings --- MQTT-Tabelle.}
 \end{figure}
 
-Die beiden Kontrollkästchen haben dieselbe Funktion wie die beiden Schieberegler auf der ToM+-MQTT-
-Einstellungsseite. Um zu erfahren, wozu sie dienen, lesen Sie bitte Abschnitt~\ref{sec:enable_disable_mqtt}.
-Wenn Ihr ToM+ mit dem MQTT-Broker verbunden ist, enthält die wird in der Tabellenüberschrift der Text \textbf{„(VERBUNDEN!)“} angezeigt.\\
+Die beiden Kontrollkästchen haben dieselbe Funktion wie die beiden Schiebeschalter auf der Seite
+MQTT-Einstellungen von ToM+. Wofür sie dienen, lesen Sie in Abschnitt~\ref{sec:enable_disable_mqtt}.
+Ist Ihr ToM+ mit dem MQTT-Broker verbunden, steht in der Tabellenüberschrift der Text \textbf{„(CONNECTED!)“}.\\
 
-Drücken Sie nach jeder Änderung die Schaltfläche \textbf{„SPEICHERN“}, um Ihre Änderungen zu speichern; andernfalls gehen diese verloren, wenn Sie die Seite verlassen.
-Am Ende dieser Seite, im Bild durch einen roten Pfeil markiert, befindet sich die grüne Schaltfläche \textbf{„HOME“}, mit der Sie zur Startseite zurückkehren können.
+Klicken Sie nach jeder Änderung auf die Schaltfläche \textbf{„SAVE“}, um zu speichern, sonst gehen die Änderungen beim Verlassen der Seite verloren.
+Am Ende der Seite, im Bild mit einem roten Pfeil markiert, befindet sich die grüne Schaltfläche \textbf{„HOME“}, mit der Sie zur Startseite zurückkehren.
 
 
-\subsection{Seite „Erweiterungseinstellungen“}
+\subsection{Die Seite Expansion settings}
 \label{sec:web_expansion_settings}
 
-Diese Seite enthält die Konfiguration für PIN1 und PIN2 des Erweiterungssteckers sowie die Konfiguration für die rechte Scheibenwischerhebel-Taste.
-Dies kann sehr nützlich sein, wenn Sie gerne Anpassungen vornehmen und Ihrem ToM+ eine persönliche Note verleihen möchten.
-Die Pinbelegung des Erweiterungssteckers ist in Abbildung \ref{fig:expansion_pinout} dargestellt. 
-Da es sich um allgemeine Ein-/Ausgangspins handelt, können Sie den Modus jedes einzelnen Pins je nach Ihren Anforderungen auswählen.\\
+Diese Seite enthält die Konfiguration von PIN1 und PIN2 des Erweiterungsanschlusses sowie die Konfiguration des Tasters am rechten Scheibenwischerhebel.
+Sie ist sehr nützlich, wenn Sie gern Dinge anpassen und Ihrem ToM+ eine persönliche Note geben.
+Die Pinbelegung des Erweiterungsanschlusses zeigt Abbildung~\ref{fig:expansion_pinout}.
+Da es sich um universelle Ein-/Ausgangs-Pins handelt, können Sie den Modus jedes Pins nach Bedarf wählen.\\
 
-Wenn Sie den \textbf{„INPUT“}-Modus wählen, dann empfängt diese Leitung das
-im nächsten Feld angegebene Signal; dies kann bei der Einrichtung eines sehr spezifischen Alarms sehr nützlich sein, aber
-darauf werden wir später noch eingehen. Wählen Sie hingegen den \textbf{„OUTPUT“}-Modus, sendet ToM+
-das im nächsten Feld angegeben ist – dies kann HIGH (5 V) oder LOW
-(0 V) sein –, wenn ein Alarm ausgelöst wird. Wie bereits erwähnt, wird dies jedoch in Abschnitt \ref{sec:web_alarm_triggers} näher erläutert.\\
+Wählen Sie den Modus \textbf{„INPUT“}, lauscht die Leitung auf das im nächsten Feld
+angegebene Signal; das ist sehr nützlich, um einen ganz bestimmten Alarm einzurichten,
+aber dazu später mehr. Wählen Sie dagegen den Modus \textbf{„OUTPUT“}, sendet ToM+
+beim Auslösen eines Alarms das im nächsten Feld angegebene Signal, HIGH (5V) oder LOW
+(0V). Wie gesagt, wird das in Abschnitt~\ref{sec:web_alarm_triggers} genauer erklärt.\\
 
-Seit den neuesten Firmware-Versionen wurden den Erweiterungs-PINs neben den Modi „INPUT“ und „OUTPUT“ weitere neue Modi hinzugefügt. Sehen wir uns diese genauer an:\\
+Seit den neuesten Firmware-Versionen gibt es für die Erweiterungs-Pins neben INPUT und OUTPUT weitere Modi. Sehen wir sie uns an:\\
 
 \begin{itemize}
-    \item \textbf{IR CONTROLLER}: In diesem Modus kann das ToM+ über eine Infrarot-Fernbedienung gesteuert werden.
-    \item \textbf{KEY+ CONTROLLER}: In diesem Modus können Sie Ihr ToM+ über eine drahtlose Drehfernbedienung steuern. Für diese beiden ersten Modi wird eine zusätzliche Konfigurationstabelle angezeigt.
-    \item \textbf{SERIAL TX}: Ermöglicht die Konfiguration einer seriellen TX-Leitung (noch nicht implementiert).
-    \item \textbf{SERIAL RX}: Hiermit können Sie eine serielle Empfangsleitung konfigurieren (noch nicht implementiert).
-    \item \textbf{CTRL-TASTE}: In diesem Modus können Sie die rechte Schalthebel-Taste als Steuertaste für Ihre ToM+-Gesten verwenden.
+    \item \textbf{IR CONTROLLER}: In diesem Modus lässt sich ToM+ mit einer Infrarot-Fernbedienung steuern.
+    \item \textbf{KEY+ CONTROLLER}: In diesem Modus steuern Sie ToM+ mit einer kabellosen Dreh-Fernbedienung. Bei diesen beiden Modi erscheint eine zusätzliche Konfigurationstabelle.
+    \item \textbf{SERIAL TX}: Konfiguriert eine serielle TX-Leitung (noch nicht umgesetzt).
+    \item \textbf{SERIAL RX}: Konfiguriert eine serielle RX-Leitung (noch nicht umgesetzt).
+    \item \textbf{CTRL BUTTON}: In diesem Modus nutzen Sie den Taster am rechten Scheibenwischerhebel zur Gestensteuerung von ToM+.
 \end{itemize}
 
-\subsubsection{Standard-OUTPUT-Modus}
+\subsubsection{Standardmodus OUTPUT}
 
-Sowohl im \textbf{„OUTPUT“}- als auch im \textbf{„INPUT“}-Modus müssen Sie zunächst zwischen
-\textit{„Active High“} und \textit{„Active Low“} wählen. Wenn ein Alarm ausgelöst wird, wird ein LOW-/HIGH-Signal
-an den als Alarmausgang ausgewählten Pin (entweder Pin 1 oder Pin 2) gesendet.
+Sowohl im Modus \textbf{„OUTPUT“} als auch im Modus \textbf{„INPUT“} wählen Sie zuerst zwischen
+\textit{„Active High“} und \textit{„Active Low“}. Wenn ein Alarm ausgelöst wird, wird ein LOW/HIGH-Signal
+an den als Alarmausgang gewählten PIN (PIN1 oder PIN2) gesendet.
 
-Wenn Sie \textit{„Active High“} auswählen, ist das gesendete Signal HIGH (5 V) und wird normalerweise auf LOW (0 V) gehalten.
+Wählen Sie \textit{„Active High“}, wird ein HIGH-Signal (5V) gesendet; normalerweise liegt der Pin auf LOW (0V).
 
-Wenn Sie \textit{„Active Low“} auswählen, ist das gesendete Signal LOW (0 V) und wird normalerweise auf HIGH (5 V) gehalten.
+Wählen Sie \textit{„Active Low“}, wird ein LOW-Signal (0V) gesendet; normalerweise liegt der Pin auf HIGH (5V).
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{figures/expansion_page1.png}
-    \caption{Seite „Erweiterungseinstellungen“ – Tabelle „PIN1“.}
+    \caption{Seite Expansion settings --- Tabelle PIN1.}
 \end{figure}
 
-Wie Sie in der Abbildung unten sehen können, können Sie bei Auswahl des Modus \textbf{„OUTPUT“} Modus wählen, können Sie auch
-den \textit{„Ausgangstyp“} auswählen. Dies ist nützlich, wenn Sie über ein sehr spezifisches Ausgabegerät verfügen, das
-eine zusätzliche Verwaltung erfordert, die über das standardmäßige HIGH/LOW-Signal hinausgeht. Dazu
-können Sie aus einer Liste bereits verwalteter Ausgabegeräte wählen, die in der obigen Abbildung hervorgehoben sind.\\
+Wie Sie im Bild sehen, können Sie beim Modus \textbf{„OUTPUT“} auch den
+\textit{„Output Type“} wählen. Das ist nützlich, wenn Sie ein ganz spezielles Ausgabegerät haben, das
+mehr als das normale HIGH/LOW-Signal braucht. Dazu
+wählen Sie aus einer Liste bereits unterstützter Ausgabegeräte, im Bild oben hervorgehoben.\\
 
-Drücken Sie nach jeder Änderung die Schaltfläche \textbf{„SAVE“}, um Ihre Änderungen zu speichern; andernfalls gehen diese verloren, wenn Sie die Seite verlassen.
-Falls Sie eine Idee für ein neues Ausgabegerät haben, das für die Community nützlich sein könnte, können Sie sich gerne an mich wenden.\\
+Klicken Sie nach jeder Änderung auf die Schaltfläche \textbf{„SAVE“}, um zu speichern, sonst gehen die Änderungen beim Verlassen der Seite verloren.
+Wenn Sie eine Idee für ein neues Ausgabegerät haben, das für die Community nützlich sein kann, melden Sie sich gern bei mir.\\
 
 \begin{itemize}
-    \item \textit{„Normal“}: Dies ist der Standard-OUTPUT-Modus, der auf HIGH/LOW-Signale beschränkt ist.
-    \item \textit{„Ladegerät-Zusatzlüfter“}: Hiermit können Sie einen Zusatzlüfter steuern. 
-    Sie müssen einen Alarm für die Ladegerätstemperatur mit einem Schwellenwert einstellen. Wird dieser dann während des Ladevorgangs 
-    ausgelöst, beginnt der Lüfter mit der Kühlung des Ladegeräts und stoppt erst, wenn die Temperatur
-    mit einer festen Hysterese unter den gewählten Schwellenwert fällt (bei Bedarf auch nach Beendigung des Ladevorgangs).
-    \item \textit{„Reku-Bremslicht“}: Hiermit können Sie eine Relaisplatine anschließen, die
-    das Bremslicht steuert, um es im Regenerationsmodus einzuschalten. Dies ist besonders
-    nützlich, wenn Ihr Twizy so getunt ist, dass die Regenerationsleistung erhöht ist.
-    \item \textit{„Zusatzladegerät“}: Hiermit können Sie ein Zusatzladegerät mit einer
-    Alarmfunktion bei SOC oder Batteriespannung steuern. Sie können eine Relaisplatine anschließen, die ein
-    Zusatzladegerät bei Bedarf ein- oder ausschaltet. Es schaltet sich nur im Lademodus mit einer geringen festen Verzögerung ein.
-    \item \textit{„Motorlüfter“}: Hiermit können Sie einen Motorlüfter über einen Alarm bei Erreichen einer bestimmten Motortemperatur steuern.
-    Die Funktionsweise entspricht der des Ladegerät-Lüfters, mit dem Unterschied, dass dieser nur während der Fahrt in Betrieb ist.
+    \item \textit{„Normal“}: Der normale OUTPUT-Modus, beschränkt auf HIGH/LOW-Signale.
+    \item \textit{„Charger auxilliary fan“}: Damit steuern Sie einen Zusatzlüfter.
+    Sie müssen einen Alarm für die Ladegerättemperatur mit einem Schwellwert einrichten. Wird er dann beim Laden
+    ausgelöst, kühlt der Lüfter das Ladegerät und schaltet erst ab, wenn die Temperatur
+    mit einer festen Hysterese unter den gewählten Schwellwert gefallen ist (bei Bedarf auch nach Ende des Ladevorgangs).
+    \item \textit{„Reku break light“}: Damit können Sie eine Relaisplatine anschließen, die
+    das Bremslicht steuert, um es bei Rekuperation einzuschalten. Das ist besonders
+    nützlich, wenn Ihr Twizy auf eine höhere Rekuperationsleistung getunt ist.
+    \item \textit{„Auxilliary charger“}: Damit steuern Sie ein zusätzliches Ladegerät über einen
+    Alarm auf SOC oder Batteriespannung. Sie können eine Relaisplatine anschließen, die ein
+    zusätzliches Ladegerät bei Bedarf ein- oder ausschaltet. Es schaltet sich nur im Lademodus ein, mit einer kleinen festen Verzögerung.
+    \item \textit{„Motor fan“}: Damit steuern Sie einen Motorlüfter über einen Alarm auf die Motortemperatur.
+    Er funktioniert wie der Ladegerätlüfter, mit dem Unterschied, dass er nur während der Fahrt arbeitet.
 \end{itemize}
 
-\subsubsection{Standard-INPUT-Modus}
+\subsubsection{Standardmodus INPUT}
 
-Wie Sie in der Abbildung unten sehen können, werden bei Auswahl des \textbf{„INPUT“}-Modus keine zusätzlichen Tabellen angezeigt.
-Dieser Modus stützt sich in hohem Maße auf die Alarmkonfiguration und Auslöser, beachten Sie daher bitte Abschnitt~\ref{sec:web_alarm_triggers}.
-In der zweiten Tabelle haben wir den Modus \textbf{„INPUT“} ausgewählt; dieser funktioniert auf dieselbe Weise, ist jedoch für PIN2 des Erweiterungssteckers vorgesehen.
+Wie Sie im Bild unten sehen, erscheinen beim Modus \textbf{„INPUT“} keine zusätzlichen Tabellen.
+Dieser Modus beruht stark auf der Konfiguration und dem Auslösen von Alarmen; lesen Sie dazu bitte Abschnitt~\ref{sec:web_alarm_triggers}.
+In der zweiten Tabelle haben wir den Modus \textbf{„INPUT“} gewählt; sie funktioniert genauso, gilt aber für PIN2 des Erweiterungsanschlusses.
 
-Drücken Sie nach jeder Änderung die Schaltfläche \textbf{„SAVE“}, um Ihre Änderungen zu speichern, da diese sonst beim Verlassen der Seite verloren gehen.
+Klicken Sie nach jeder Änderung auf die Schaltfläche \textbf{„SAVE“}, um zu speichern, sonst gehen die Änderungen beim Verlassen der Seite verloren.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{figures/expansion_page3.png}
-    \caption{Seite „Erweiterungseinstellungen“ --- Tabelle PIN2.}
+    \caption{Seite Expansion settings --- Tabelle PIN2.}
 \end{figure}
 
-\subsubsection{IR-CONTROLLER-Modus}
+\subsubsection{Modus IR CONTROLLER}
 
-Zunächst benötigen Sie einen IR-Empfänger (entweder einen Sensor oder ein Modul wie das auf dem ersten Bild),
-der an einen der Pins der Erweiterungskarte angeschlossen wird.
-Dieser Modus ist für die Verwendung mit einer gängigen IR-Fernbedienung vorgesehen, doch ich persönlich empfehle
-die auf dem zweiten Bild gezeigte Fernbedienung unten, die speziell für die Anbringung am Lenkrad konzipiert wurde.
+Zuerst brauchen Sie einen IR-Empfänger (einen Sensor oder ein Modul wie im ersten Bild),
+der an einen der Pins des Erweiterungsanschlusses angeschlossen wird.
+Dieser Modus ist für eine beliebige IR-Fernbedienung gedacht; ich persönlich empfehle
+die im zweiten Bild unten, die eigens für die Montage am Lenkrad entwickelt wurde.
 
 \begin{figure}[ht]
     \centering
@@ -751,366 +749,366 @@ die auf dem zweiten Bild gezeigte Fernbedienung unten, die speziell für die Anb
         \caption{IR-Empfängermodul.}
     \end{subfigure}
     \hfill
-    \begin{subfigure}[t]{0,48\textwidth}
+    \begin{subfigure}[t]{0.48\textwidth}
         \centering
         \includegraphics[width=\linewidth]{figures/ir_controller_photo.jpg}
-        \caption{IR-Steuerungsfernbedienung für das Lenkrad.}
+        \caption{IR-Fernbedienung für das Lenkrad.}
     \end{subfigure}
 \end{figure}
 
-Wenn Sie den Modus \textbf{„IR CONTROLLER“} für die Tabelle „PIN1“ oder „PIN2“ auswählen, denken Sie bitte daran,
-die Schaltfläche \textbf{„SAVE“} zu betätigen, um Ihre Änderungen zu speichern. Sobald Sie gespeichert haben, wird die Seite
-neu geladen und eine zusätzliche Tabelle erscheint darunter; Sie können dies in der Abbildung unten sehen.
+Wenn Sie in der Tabelle PIN1 oder PIN2 den Modus \textbf{„IR CONTROLLER“} wählen, denken Sie daran,
+mit der Schaltfläche \textbf{„SAVE“} zu speichern. Nach dem Speichern wird die Seite
+neu geladen, und darunter erscheint eine zusätzliche Tabelle, wie im Bild unten.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{figures/ir_settings.png}
-    \caption{Seite „Erweiterte Einstellungen“ --- Tabelle „IR-Einstellungen“.}
+    \caption{Seite Expansion settings --- Tabelle IR-Einstellungen.}
 \end{figure}
 
-Diese Tabelle hilft Ihnen dabei, jede Taste der IR-Fernbedienung mit dem entsprechenden IR-Code zu koppeln.
-Im oberen Teil der Tabelle befindet sich ein kleiner Textbereich, den Sie als \textbf{IR-Code-Empfänger-Modus}
-verwenden können,“, um nach dem Anschließen des IR-Empfängers die IR-Codes Ihrer Fernbedienung in Echtzeit zu testen.\\
+Mit dieser Tabelle ordnen Sie jeder Taste der IR-Fernbedienung den passenden IR-Code zu.
+Oben in der Tabelle gibt es ein kleines Textfeld, das Sie als \textbf{Monitor für empfangene
+IR-Codes} nutzen können, um nach dem Anschließen des IR-Empfängers die Codes Ihrer Fernbedienung in Echtzeit zu testen.\\
 
-Auf diese Weise können Sie die anderen Felder entsprechend ausfüllen. Das letzte Feld ist besonders wichtig
-und enthält im Grunde den Code, den die Fernbedienung sendet, wenn Sie eine Taste gedrückt halten.
-Vergessen Sie anschließend nicht, auf die Schaltfläche \textbf{„SAVE“} zu drücken, um Ihre Änderungen zu speichern; andernfalls gehen diese verloren, wenn Sie die Seite verlassen.
-Zu guter Letzt befindet sich daneben eine nützliche Schaltfläche \textbf{„Default“}, mit der Sie Ihre Änderungen bei Bedarf ganz einfach rückgängig machen können.
+So können Sie die übrigen Felder entsprechend ausfüllen. Das letzte ist besonders wichtig:
+Es ist im Grunde der Code, den die Fernbedienung sendet, solange Sie eine Taste gedrückt halten.
+Denken Sie danach daran, mit der Schaltfläche \textbf{„SAVE“} zu speichern, sonst gehen die Änderungen beim Verlassen der Seite verloren.
+Daneben gibt es außerdem eine praktische Schaltfläche \textbf{„Default“}, mit der Sie Ihre Änderungen bei Bedarf einfach rückgängig machen.
 
-\subsubsection{KEY+ CONTROLLER-Modus}
+\subsubsection{Modus KEY+ CONTROLLER}
 
-Dieser Modus ist dem soeben besprochenen sehr ähnlich, ist jedoch für die Verwendung mit
-einem anderen Controller-Typ vorgesehen (dem auf dem Bild unten gezeigten). Es handelt sich um einen kabellosen 
-Drehregler für Car-Audio-Systeme, der je nachdem,
-wie schnell oder langsam Sie den äußeren Ring drehen, unterschiedliche Aktionen ausführt. Und natürlich
-verfügt er im inneren Bereich auch über einige weitere Tasten.\\
+Dieser Modus ähnelt dem eben besprochenen sehr, ist aber für einen
+anderen Fernbedienungstyp gedacht (den im Bild unten). Es ist ein kabelloser
+Drehregler für Autoradios, der je nachdem, wie schnell oder langsam Sie den äußeren Ring drehen,
+unterschiedliche Aktionen ausführt. Und natürlich
+hat er im inneren Teil noch einige weitere Tasten.\\
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.4\textwidth]{figures/keyp_controller.jpg}
-    \caption{Drahtloser Bluetooth-Drehregler.}
+    \caption{Kabelloser Bluetooth-Drehregler.}
 \end{figure}
 
-Wenn Sie den Modus \textbf{„KEY+ CONTROLLER“} entweder für die PIN1- oder die PIN2-Tabelle auswählen, denken Sie bitte daran,
-die die Schaltfläche \textbf{„SAVE“} zu drücken, um Ihre Änderungen zu speichern. Sobald Sie gespeichert haben, wird die Seite
-neu geladen und eine zusätzliche Tabelle erscheint darunter; Sie können dies in der Abbildung unten sehen.
+Wenn Sie in der Tabelle PIN1 oder PIN2 den Modus \textbf{„KEY+ CONTROLLER“} wählen, denken Sie daran,
+mit der Schaltfläche \textbf{„SAVE“} zu speichern. Nach dem Speichern wird die Seite
+neu geladen, und darunter erscheint eine zusätzliche Tabelle, wie im Bild unten.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{figures/keyp_settings.png}
-    \caption{Seite „Erweiterungseinstellungen“ – Tabelle mit KEY+-Einstellungen.}
+    \caption{Seite Expansion settings --- Tabelle KEY+-Einstellungen.}
 \end{figure}
 
-Dies funktioniert genauso wie die IR-Einstellungstabelle. Der Hauptunterschied besteht darin, was ToM+
-vom Erweiterungsanschluss ausliest: Es handelt sich nicht mehr um einen IR-Code, sondern um eine Spannung.
+Sie funktioniert wie die Tabelle der IR-Einstellungen. Der Hauptunterschied ist, was ToM+
+am Erweiterungsanschluss liest: kein IR-Code mehr, sondern eine Spannung.
 
-In der obigen Abbildung sind die Standardwerte dargestellt, die von \textit{0} bis \textit{3,3 V}
-, die ohne Dezimalpunkt angegeben sind. Beispielsweise bedeutet \textit{018} \textit{0,18 V}
-und \textit{157} entspricht \textit{1,57 V} und so weiter.
-ToM+ weist bei den Eingabewerten eine Toleranz von \textit{0,05 V} auf, um Spannungsschwankungen zu vermeiden.\\
+Im Bild oben sind die Standardwerte zu sehen, von \textit{0} bis \textit{3.3V},
+geschrieben ohne Dezimalpunkt. Zum Beispiel bedeutet \textit{018} \textit{0.18V}
+und \textit{157} \textit{1.57V} und so weiter.
+ToM+ hat bei den Eingangswerten eine Toleranz von \textit{0.05V}, um Spannungsschwankungen auszugleichen.\\
 
-Denken Sie anschließend daran, auf die Schaltfläche \textbf{„SAVE“} zu klicken, um Ihre Änderungen zu speichern; andernfalls gehen diese verloren, wenn
-Sie die Seite verlassen. Schließlich befindet sich daneben eine nützliche Schaltfläche \textbf{„Standard“} befindet sich direkt daneben, mit der Sie Ihre
-Änderungen bei Bedarf ganz einfach rückgängig machen können.
+Denken Sie danach daran, mit der Schaltfläche \textbf{„SAVE“} zu speichern, sonst gehen die Änderungen beim Verlassen
+der Seite verloren. Daneben gibt es außerdem eine praktische Schaltfläche \textbf{„Default“}, mit der Sie Ihre
+Änderungen bei Bedarf einfach rückgängig machen.
 
-\subsubsection{CTRL-TASTE-Modus}
+\subsubsection{Modus CTRL BUTTON}
 \label{sec:web_wiper_stalk}
 
-Diese letzte Tabelle enthält die Konfiguration, die erforderlich ist, damit die bereitgestellte rechte \textbf{Scheibenwischerhebel-Taste} (Abbildung~\ref{fig:wiper_stalk_button}) funktioniert.
-Mit dieser Taste können Sie durch die gesamte ToM+-Benutzeroberfläche navigieren, ohne den Touchscreen zu verwenden, und zwar mit
-diesen drei Hauptfunktionen: \textit{„Elemente durchblättern“}, \textit{„Seite wechseln“}, \textit{„Auswählen/Abwählen“}.
-Um dies zu erreichen, gibt es drei Arten von \textbf{Tastenbetätigungen}: \textit{„Kurz“}, \textit{„Mittel“}, \textit{„Lang“}.\\
+Diese letzte Tabelle enthält die Konfiguration, die der mitgelieferte \textbf{Taster am rechten Scheibenwischerhebel} (Abbildung~\ref{fig:wiper_stalk_button}) braucht.
+Mit diesem Taster können Sie durch die gesamte Oberfläche von ToM+ navigieren, ohne den Touchscreen zu benutzen, mit
+diesen drei Haupt\textbf{aktionen}: \textit{„Browse items“}, \textit{„Change page“}, \textit{„Select-deselect“}.
+Dafür gibt es drei Arten von \textbf{Tastendruck}: \textit{„Short“}, \textit{„Medium“}, \textit{„Long“}.\\
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{figures/expansion_page2.png}
-    \caption{Seite „Erweiterte Einstellungen“ --- Tabelle der Schalter am Scheibenwischerhebel.}
+    \caption{Seite Expansion settings --- Tabelle Scheibenwischer-Taster.}
 \end{figure}
 
-Im ersten Teil dieser Tabelle können Sie diese Aktionen also entsprechend Ihren bevorzugten Gesten neu anordnen.\\
+Im ersten Teil dieser Tabelle können Sie diese Aktionen also den Gesten zuordnen, die Ihnen am liebsten sind.\\
 
 \begin{itemize}
-    \item \textit{„Elemente durchsuchen“}: Hiermit wird ein kleiner weißer Marker neben die aktuell ausgewählten Daten verschoben.
-    \item \textit{„Seite wechseln“}: Hiermit können Sie durch die in der Rotation vorhandenen Seiten blättern.
-    \item \textit{„Auswählen/Auswahl aufheben“}: Hiermit wird das Antippen der ausgewählten Daten simuliert (z. B. wechselt es vom Hintergrund in den Vordergrund).\\
+    \item \textit{„Browse items“}: Bewegt eine kleine weiße Markierung neben den aktuell gewählten Wert.
+    \item \textit{„Change page“}: Wechselt durch die Seiten, die in der Rotation enthalten sind.
+    \item \textit{„Select-deselect“}: Simuliert ein Antippen des gewählten Wertes (z.~B. Wechsel vom Hintergrund in den Vordergrund).\\
 \end{itemize}
 
-Im zweiten Teil der Tabelle können Sie die \textbf{Seiten auswählen, die Sie überspringen möchten}, wenn
-Sie durch die verfügbaren Seiten blättern und dabei die Geste \textit{„Seite wechseln“} wiederholen. Wenn ich beispielsweise
-wenn ich die Info-Batterieseite beim Durchblättern mit der Schaltfläche nicht überwachen möchte, markiere ich sie einfach
-und sie wird aus der Rotation entfernt.\\
+Im zweiten Teil der Tabelle wählen Sie die \textbf{Seiten, die übersprungen werden sollen}, wenn
+Sie mit der Geste \textit{„Change page“} durch die verfügbaren Seiten blättern. Wenn ich zum Beispiel
+die Seite Batterie-Info beim Blättern mit dem Taster nicht sehen möchte, wähle ich
+sie einfach ab, und sie wird aus der Rotation entfernt.\\
 
-Drücken Sie nach jeder Änderung die \textbf{„SPEICHERN“}-Schaltfläche, um Ihre Änderungen zu speichern; andernfalls gehen diese verloren, wenn Sie die Seite verlassen.
-Am Ende dieser Seite, im Bild durch einen roten Pfeil markiert, befindet sich die grüne \textbf{„HOME“}-Schaltfläche, mit der Sie zur Startseite zurückkehren können.
+Klicken Sie nach jeder Änderung auf die Schaltfläche \textbf{„SAVE“}, um zu speichern, sonst gehen die Änderungen beim Verlassen der Seite verloren.
+Am Ende der Seite, im Bild mit einem roten Pfeil markiert, befindet sich die grüne Schaltfläche \textbf{„HOME“}, mit der Sie zur Startseite zurückkehren.
 
 \clearpage
 
-\subsection{Seite „Alarmauslöser“}
+\subsection{Die Seite Alarm triggers}
 \label{sec:web_alarm_triggers}
 
-Wenn in ToM+ etwas passiert und Sie darüber benachrichtigt werden möchten, können Sie
-auf dieser Seite festlegen, wie und wann Sie benachrichtigt werden möchten. Sie können bis zu \textbf{zehn
-Alarme} gleichzeitig aktiv haben, und ToM+ überprüft ständig den Status jeder Bedingung.
-In der Abbildung ist die erste Tabelle dargestellt, in der Sie die derzeit aktiven Alarme sehen können.
+Wenn auf ToM+ etwas passiert und Sie darüber informiert werden möchten, können Sie
+auf dieser Seite festlegen, wie und wann Sie benachrichtigt werden. Es können bis zu \textbf{zehn
+Alarme} gleichzeitig aktiv sein, und TOM+ prüft ständig den Zustand jeder Bedingung.
+Das Bild zeigt die erste Tabelle mit den derzeit aktiven Alarmen.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{figures/alarm_page1.png}
-    \caption{Alarmseite --- Tabelle mit der Liste der bestehenden Alarme.}
+    \caption{Alarmseite --- Tabelle der vorhandenen Alarme.}
 \end{figure}
 
-Die Überschriften der Tabellen entsprechen praktisch den Elementen der Bedingung, auf die ToM+ achtet.\\
+Die Spaltenüberschriften sind praktisch die Bestandteile der Bedingung, auf die ToM+ achtet.\\
 
 \begin{itemize}
-    \item \textbf{ITEM}: Hierbei handelt es sich um die zu überprüfenden Daten, die aus der Liste in Abschnitt~\ref{sec:icon_list} ausgewählt werden.
-    \item \textbf{CONDITION}: Dies ist das Vergleichszeichen, das beim Abgleich der Werte verwendet wird.
-    \item \textbf{VALUE}: Hierbei handelt es sich um einen vorzeichenbehafteten ganzzahligen Wert, der als zweiter Term des Vergleichs verwendet wird.
-    \item \textbf{ACTION}: Dies ist die Aktion, die ausgeführt wird, wenn der Alarm ausgelöst wird. Siehe die nächste Tabelle.
-    \item \textbf{SEND-MQTT}: Dies ist ein binäres Feld; wenn es angekreuzt ist, wird eine Nachricht zum MQTT-Thema veröffentlicht.
-    \item \textbf{COMMAND}: Dies ist eine optionale Zeichenkette, die als zusätzlicher Befehl gesendet werden soll.
+    \item \textbf{ITEM}: Der zu prüfende Wert, ausgewählt aus der Liste in Abschnitt~\ref{sec:icon_list}.
+    \item \textbf{CONDITION}: Der Vergleichsoperator, mit dem die Werte verglichen werden.
+    \item \textbf{VALUE}: Eine vorzeichenbehaftete Ganzzahl, die als zweiter Term des Vergleichs dient.
+    \item \textbf{ACTION}: Die Aktion, die beim Auslösen des Alarms ausgeführt wird. Siehe nächste Tabelle.
+    \item \textbf{SEND-MQTT}: Ein Ja/Nein-Feld; ist es angekreuzt, wird eine Nachricht auf dem MQTT-Topic veröffentlicht.
+    \item \textbf{COMMAND}: Eine optionale Zeichenkette, die als zusätzlicher Befehl gesendet wird.
 \end{itemize}
 \  \\
-Der erste Alarmauslöser überprüft den Batterieverbrauch und aktiviert den PIN2-Pin der 
-Erweiterungsplatine, sofern dieser größer als 35 A ist. In diesem konkreten Beispiel wird damit
-das hintere Bremslicht eingeschaltet, wenn die Regeneration ausreicht, um den Twizy abzubremsen.\\
+Der erste Alarm prüft die Stromaufnahme der Batterie und aktiviert PIN2 des
+Erweiterungsanschlusses, wenn sie über 35A liegt. In diesem Beispiel wird damit
+das hintere Bremslicht eingeschaltet, wenn die Rekuperation stark genug ist, um den Twizy abzubremsen.\\
 
-Der zweite Alarmauslöser überprüft den Ladezustand (SOC) der Batterie und zeigt auf dem Display ein einfaches Popup-Fenster an,
-das darauf hinweist, dass der Ladezustand der Batterie unter 30\%. Durch Aktivieren des Feldes \textit{„Seite wechseln“}
-habe ich eine weitere Option hinzugefügt, die ToM+ anweist, eine MQTT-Nachricht zu senden, wenn dieser Alarm ausgelöst wird.\\
+Der zweite Alarm prüft den SOC der Batterie und zeigt auf dem Display ein einfaches Pop-up,
+das meldet, dass der Ladestand unter 30\% liegt. Durch Ankreuzen des Feldes \textit{„Change page“}
+habe ich eine weitere Option hinzugefügt, die ToM+ beim Auslösen dieses Alarms eine MQTT-Nachricht senden lässt.\\
 
-Der dritte Alarmauslöser überprüft den Ladezustand (SOC) der Batterie und sobald der Ladevorgang abgeschlossen ist,
-z. B. bei 97\%, führt er dieselben Schritte wie zuvor aus, führt jedoch zusätzlich einen Befehl aus. Der
-Befehl \textit{cmd/charge/Power 0} deaktiviert einen Tasmota-WLAN-Schalter, der den
-Twizy-Stecker mit der Wandsteckdose verbindet.
+Der dritte Alarm prüft den SOC der Batterie und macht, sobald die Ladung abgeschlossen ist,
+z.~B. bei 97\%, dasselbe wie zuvor, führt aber zusätzlich einen Befehl aus. Der
+Befehl \textit{cmd/charge/Power 0} schaltet eine Tasmota-WLAN-Steckdose aus, die den
+Stecker des Twizy mit der Wandsteckdose verbindet.
 
-Die Funktion der Spalte \textbf{„COMMAND“} ist also sehr nützlich und ermöglicht es Ihnen, 
-Ihr ToM+ in Ihr IoT-Haus zu integrieren. Detaillierte Konfigurationen finden Sie im Anhang~\ref{apx:tasmota} für detaillierte Konfigurationen.\\
+Die Spalte \textbf{„COMMAND“} ist also wirklich nützlich und ermöglicht es, Ihren
+ToM+ in Ihr IoT-Zuhause einzubinden. Ausführliche Konfigurationen finden Sie im Anhang~\ref{apx:tasmota}.\\
 
-Wenn Sie einen bestimmten Alarm entfernen möchten, müssen Sie lediglich auf die Schaltfläche \textbf{„Entfernen“} in der letzten Spalte klicken.\\
+Wenn Sie einen bestimmten Alarm entfernen möchten, klicken Sie einfach auf die Schaltfläche \textbf{„Remove“} in seiner letzten Spalte.\\
 
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{figures/alarm_page2.png}
-    \caption{Alarmseite --- Tabelle für neue Alarme hinzufügen.}
+    \caption{Alarmseite --- Tabelle zum Hinzufügen eines Alarms.}
 \end{figure}
 
-In der zweiten Tabelle können Sie der soeben besprochenen Liste einen neuen Alarm hinzufügen.
-Zunächst müssen Sie den \textbf{PUNKT} aus allen verfügbaren Daten auswählen, die in Abschnitt \ref{sec:icon_list} aufgeführt sind.
-In diesem Auswahlfeld sind die Einträge so angeordnet wie in der soeben zitierten Liste.
-Wählen Sie anschließend die \textbf{BEDINGUNG}, d. h. den Vergleichsoperator, aus den Optionen \textit{„kleiner“}, \textit{„größer“} oder \textit{„gleich“}.
-Als Nächstes ist der Referenzwert \textbf{VALUE} an der Reihe, eine vorzeichenbehaftete Ganzzahl, die den rechten Term des Vergleichs darstellt.\\
+In der zweiten Tabelle können Sie der eben besprochenen Liste einen neuen Alarm hinzufügen.
+Zuerst wählen Sie das \textbf{ITEM} aus allen verfügbaren Daten, die in Abschnitt~\ref{sec:icon_list} aufgeführt sind.
+In diesem Auswahlfeld sind die Einträge wie in der genannten Liste geordnet.
+Dann wählen Sie die \textbf{CONDITION}, d.~h. den Vergleichsoperator, zwischen \textit{„lower“}, \textit{„greater“} oder \textit{„equal“}.
+Als Nächstes folgt der Referenzwert \textbf{VALUE}, eine vorzeichenbehaftete Ganzzahl als rechter Term des Vergleichs.\\
 
-Nehmen wir uns etwas Zeit, um alle möglichen \textbf{ACTION}s zu erläutern.\\
+Nehmen wir uns etwas Zeit, um alle möglichen \textbf{ACTION}s zu erklären.\\
 
 \begin{itemize}
-    \item \textit{Pop-up}: Ein gelbes Pop-up, das den Wert des Elements anzeigt, erscheint in der Mitte des Bildschirms. Um es auszublenden, tippen Sie einfach einmal darauf. Ein Beispiel für ein Pop-up sehen Sie im ersten Bild unten.
-    \item \textit{Pop-up 10 Sek.}: Ein gelbes Pop-up, das den Wert des Elements anzeigt, bleibt zehn Sekunden lang auf dem Bildschirm.
-    \item \textit{still}: Es finden keine sichtbaren Aktionen statt: Diese Option wird üblicherweise verwendet, um ausschließlich MQTT-Nachrichten zu versenden.
-    \item \textit{Symbol x leuchtet}: Das Symbol x (\textit{wobei x 2, 3, 4 oder 5 sein kann}) leuchtet auf. Siehe Abbildung~\ref{fig:alarm_icons2} für Alarmsymbole.
-    \item \textit{Symbol x blinkt}: Das Symbol x (\textit{wobei x 2, 3, 4 oder 5 sein kann}) beginnt zu blinken.
-    \item \textit{pin1 active}: PIN1 der Erweiterungsplatine wird aktiviert (LOW oder HIGH, je nach dem in den Erweiterungseinstellungen in Abschnitt~\ref{sec:web_alarm_triggers}).
-    \item \textit{Pin 2 aktiv}: Pin 2 der Erweiterungsplatine wird aktiviert. In diesem Beispiel wurde Pin 2 auf den INPUT-Modus eingestellt, daher ist er ausgegraut, da er keine OUTPUT-Aktion darstellen kann.
+    \item \textit{pop-up}: In der Bildschirmmitte erscheint ein gelbes Pop-up mit dem Wert des Eintrags. Ein Antippen blendet es aus. Ein Beispiel sehen Sie im ersten Bild unten.
+    \item \textit{pop-up 10 sec}: Ein gelbes Pop-up mit dem Wert des Eintrags bleibt zehn Sekunden lang auf dem Bildschirm.
+    \item \textit{silent}: Es passiert nichts Sichtbares: Wird meist verwendet, um nur MQTT-Nachrichten zu senden.
+    \item \textit{icon x fix}: Symbol x (\textit{wobei x 2,3,4 oder 5 sein kann}) leuchtet auf. Die Alarmsymbole sehen Sie in Abbildung~\ref{fig:alarm_icons2}.
+    \item \textit{icon x blink}: Symbol x (\textit{wobei x 2,3,4 oder 5 sein kann}) beginnt zu blinken.
+    \item \textit{pin1 active}: PIN1 des Erweiterungsanschlusses wird aktiviert (LOW oder HIGH, je nach dem auf der Seite Expansion settings gewählten Pegel, siehe Abschnitt~\ref{sec:web_alarm_triggers}).
+    \item \textit{pin2 active}: PIN2 des Erweiterungsanschlusses wird aktiviert. In diesem Beispiel war PIN2 auf INPUT gestellt und ist deshalb ausgegraut, da er keine OUTPUT-Aktion ausführen kann.
 \end{itemize}
 \  \\
 \begin{figure}[ht]
     \centering
 
-    \begin{subfigure}[t]{0,48\textwidth}
+    \begin{subfigure}[t]{0.48\textwidth}
         \centering
         \includegraphics[width=\linewidth]{figures/pop-up.PNG}
-        \caption{Popup: Batterietemperatur > 89 °C.}
+        \caption{Pop-up: Batterietemperatur > 89°C.}
     \end{subfigure}
     \hfill
-    \begin{subfigure}[t]{0,48\textwidth}
+    \begin{subfigure}[t]{0.48\textwidth}
         \centering
         \includegraphics[width=\linewidth]{figures/alarm_icons.png}
-        \caption{Alarmsymbole (2, 3, 4 und 5).}\label{fig:alarm_icons2}
+        \caption{Alarmsymbole (2,3,4 und 5).}\label{fig:alarm_icons2}
     \end{subfigure}
 \end{figure}
 
-Das nächste Feld ist das binäre Flag \textbf{SEND MQTT}: Ist es aktiviert, veröffentlicht ToM+ eine MQTT-
-Meldung auf dem konfigurierten MQTT-Out-Thema (z. B. TOMout, siehe Abschnitt~\ref{sec:mqtt_connection})
-, wenn der Alarm ausgelöst wird, und zwar als zusätzliche Benachrichtigung. Zu guter Letzt gibt es noch das Textfeld \textbf{AUX CMD},
-das einen zusätzlichen Befehl enthält, der über MQTT an andere IoT-Geräte gesendet werden soll.
-Detaillierte Konfigurationsbeispiele für einen Tasmota-Schalter finden Sie im Anhang~\ref{apx:tasmota}.\\
+Das nächste Feld ist das Ja/Nein-Flag \textbf{SEND MQTT}: Ist es aktiviert, veröffentlicht ToM+ beim Auslösen des Alarms
+als zusätzliche Benachrichtigung eine MQTT-Nachricht auf dem konfigurierten MQTT-Out-Topic (z. B. TOMout, siehe Abschnitt~\ref{sec:mqtt_connection}).
+Zu guter Letzt gibt es das Textfeld \textbf{AUX CMD}
+für einen zusätzlichen Befehl, der per MQTT an andere IoT-Geräte gesendet wird.
+Als Beispiel finden Sie im Anhang~\ref{apx:tasmota} die ausführliche Konfiguration einer Tasmota-Steckdose.\\
 
-Abschließend können Sie Ihren Alarm hinzufügen, indem Sie auf die Schaltfläche \textbf{„Zur Liste hinzufügen“} klicken. Die Seite
-wird automatisch neu geladen, und der Alarmauslöser wird der Liste in der ersten Tabelle hinzugefügt.
+Schließlich fügen Sie Ihren Alarm mit der Schaltfläche \textbf{„Add to list“} hinzu. Die Seite
+wird automatisch neu geladen und der Alarm an die Liste in der ersten Tabelle angehängt.
 
-Klicken Sie auf die grüne Schaltfläche \textbf{„HOME“} am Ende der Seite, um zur Startseite zurückzukehren.
+Mit der grünen Schaltfläche \textbf{„HOME“} am Ende der Seite kehren Sie zur Startseite zurück.
 
 
-\subsection{Alarmprotokollseite}
+\subsection{Die Seite Alarms log}
 \label{sec:web_alarms_log}
 
-Diese Seite speichert die letzten 21 Alarmauslöser und erfüllt dieselbe Funktion wie die Protokollseite
-von ToM, wie in Abschnitt~\ref{sec:alarm_log} gezeigt. Sie können zudem alle 
-unerwünschten Einträge einsehen und entfernen, indem Sie die Schaltfläche \textbf{„Entfernen“} neben dem Eintrag betätigen, den Sie
+Diese Seite speichert die letzten 21 ausgelösten Alarme und erfüllt dieselbe Funktion wie die Protokollseite
+von ToM, siehe Abschnitt~\ref{sec:alarm_log}. Sie können unerwünschte Einträge auch einsehen und
+entfernen, indem Sie auf die Schaltfläche \textbf{„Remove“} neben dem Eintrag klicken, den Sie
 dauerhaft löschen möchten (auch auf dem ToM+-Display).\\
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.6\textwidth]{figures/alarm_log1.png}
-    \caption{Tabelle auf der Alarmprotokollseite.}
+    \caption{Tabelle der Seite Alarms log.}
 \end{figure}
 
-Die Tabelle enthält natürlich die Felder \textbf{ITEM} und \textbf{VALUE}, die den Alarm ausgelöst haben.
-Es gibt jedoch zusätzliche Felder mit Datum und Uhrzeit des Auslösungszeitpunkts.
-Drücken Sie anschließend wie gewohnt die grüne Taste \textbf{„HOME“} am Ende der Seite, um zur Startseite zurückzukehren.
+Die Tabelle enthält natürlich das \textbf{ITEM} und den \textbf{VALUE}, die den Alarm ausgelöst haben.
+Dazu kommen Felder mit Datum und Uhrzeit der Auslösung.
+Wie üblich kehren Sie mit der grünen Schaltfläche \textbf{„HOME“} am Ende der Seite zur Startseite zurück.
 
 
-\subsection{Seite „OTA-Update & Einstellungen“}
+\subsection{Die Seite OTA Update \& Preferences}
 \label{sec:web_ota_update}
 
-Auf dieser Seite können Sie \textbf{die Firmware} direkt über die Weboberfläche aktualisieren, ohne sich
-wie bei den älteren Versionen mit dem Flash-Tool herumschlagen zu müssen. Diese neue Funktion spart Zeit
-und ist wesentlich benutzerfreundlicher. Stellen Sie daher sicher, dass stets die neueste Firmware-Version
-installiert ist, um Zugriff auf die neuesten Funktionen und Verbesserungen zu haben!
+Auf dieser Seite können Sie direkt über die Weboberfläche \textbf{die Firmware aktualisieren}, ohne sich
+wie bei älteren Versionen mit dem Flash-Tool abmühen zu müssen. Diese neue Funktion spart Zeit
+und ist viel benutzerfreundlicher. Achten Sie also darauf, immer die neueste Firmware-Version
+installiert zu haben, um Zugang zu den neuesten Funktionen und Verbesserungen zu haben!
 
-\subsubsection{OTA-Update}
+\subsubsection{OTA Update}
 
-Die erste Tabelle enthält einige Informationen zur Blackbox-Firmware: Lassen Sie uns
-diese Werte näher. Der Eintrag \textbf{ESP fw} ist wahrscheinlich der wichtigste Punkt in der Tabelle, da
-er Ihnen die Version angibt, die derzeit auf der ESP-Hauptplatine installiert und geladen ist.
+Die erste Tabelle gibt Ihnen einige Informationen über die Firmware der Black Box; sehen wir uns
+diese Werte an. \textbf{ESP fw} ist wohl der wichtigste Eintrag der Tabelle, denn
+er gibt die Version an, die derzeit auf der ESP-Hauptplatine installiert und geladen ist.
 
-Ein weiteres nützliches Feld ist die \textbf{S/N}, die für „Seriennummer“ steht und die Sie
-sowie in Abbildung~\ref{fig:settings_page} zu sehen ist. Die nächste Zeile ist etwas
-technischer und steht in engem Zusammenhang mit dem OTA-Update-Mechanismus (Over-The-Air).
-\textbf{Aktuelle Partition} und \textbf{Nächste Partition} beziehen sich auf die Adressen der Partitionen, auf denen die
-Firmware derzeit gespeichert ist und auf denen sie während des Updates gespeichert wird.\\
+Ein weiteres nützliches Feld ist \textbf{S/N}, die Seriennummer, die Sie auch
+auf ToM+ finden, wie in Abbildung~\ref{fig:settings_page} gezeigt. Die nächste Zeile ist etwas
+technischer und hängt eng mit dem OTA-Update-Mechanismus (Over-The-Air) zusammen.
+\textbf{Current ptn} und \textbf{Next ptn} bezeichnen die Partitionsadressen, unter denen die
+Firmware derzeit gespeichert ist und unter denen sie während des Updates gespeichert wird.\\
 
-Manchmal werden Firmware-Patches, wie z. B. Fehlerbehebungen oder kleinere Anpassungen, veröffentlicht, ohne dass
-sich die Versionsnummer ändert (z. B. 2.4). In diesen Fällen kann es hilfreich sein zu wissen, welche
-konkrete Binärdatei installiert ist; daher enthalten die nächsten beiden Felder deren vollständigen Namen.
-Wie Sie sehen können, gibt es zwei Haupt-Firmware-Partitionen, \textbf{Ota0} und \textbf{Ota1},
+Manchmal werden Firmware-Patches, etwa Fehlerbehebungen oder Kleinigkeiten, veröffentlicht, ohne
+die Versionsnummer zu ändern (z. B. 2.4). In diesen Fällen ist es nützlich zu wissen, welche
+Binärdatei genau installiert ist; die nächsten zwei Felder enthalten daher ihren vollständigen Namen.
+Wie Sie sehen, gibt es zwei Haupt-Firmware-Partitionen, \textbf{Ota0} und \textbf{Ota1},
 sodass Sie zwei verschiedene Versionen installiert haben und bei Bedarf zwischen ihnen wechseln können.
-Hier lautet der vollständige Name für beide \textit{ESP32\_Fw24\_70\_4error12}.
+Hier lautet der vollständige Name bei beiden \textit{ESP32\_Fw24\_70\_4error12}.
 
-Das letzte Feld enthält den vollständigen Namen der Firmware der \textbf{Special-Partition}, bei der
-es sich um einen zusätzlichen Speicherbereich handelt, der zur Aufbewahrung von Software von Drittanbietern dient (z. B.~die Twizy-cfg-Tuning-Software).
-Weitere Informationen zum Tuning Ihres Twizy mithilfe von Twizy-cfg auf ToM+ finden Sie im Anhang~\ref{apx:tuning}.
+Das letzte Feld ist der vollständige Name der Firmware in der \textbf{Special partition}, einem
+zusätzlichen Speicher für Software von Drittanbietern (z.~B. die Tuning-Software Twizy-cfg).
+Mehr zum Tuning Ihres Twizy mit Twizy-cfg auf ToM+ finden Sie im Anhang~\ref{apx:tuning}.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{figures/ota_page3.png}
-    \caption{OTA-Update-Seite --- Tabelle mit Updates und Informationen.}
+    \caption{Seite OTA Update --- Tabelle Update und Info.}
 \end{figure}
 
-Im zweiten Teil dieser Tabelle können Sie die Firmware aktualisieren oder eine Software von Drittanbietern
-laden. Laden Sie zunächst die Binärdatei (mit der Erweiterung .bin) herunter, , die Sie 
-auf dem ToM+ installieren möchten. Klicken Sie anschließend auf die Schaltfläche \textbf{„Durchsuchen\ldots“} und navigieren Sie durch die Ordner Ihres Geräts,
-bis Sie die gewünschte Datei gefunden haben.
+Mit dem zweiten Teil dieser Tabelle können Sie die Firmware aktualisieren oder Software von Drittanbietern
+laden. Laden Sie zuerst die Binärdatei (mit der Endung .bin) herunter, die Sie
+auf ToM+ installieren möchten. Klicken Sie dann auf die Schaltfläche \textbf{„Browse\ldots“} und navigieren Sie durch die Ordner
+Ihres Geräts, bis Sie die gewünschte Datei finden.
 
-Handelt es sich um ein \textit{Standard-ToM+-Update}, klicken Sie auf die Schaltfläche \textbf{„UPDATE“}. Um
-den Status des Updates zu überprüfen, erscheint am unteren Rand der Tabelle ein orangefarbener Fortschrittsbalken mit
-der prozentualen Anzeige. Sobald dieser 100\% erreicht hat, wird ToM+ schließlich neu gestartet, um die Änderungen zu übernehmen.
+Handelt es sich um ein \textit{normales ToM+-Update}, klicken Sie auf die Schaltfläche \textbf{„UPDATE“}. Den
+Fortschritt zeigt ein orangefarbener Balken am unteren Rand der Tabelle mit
+Prozentangabe. Bei 100\% startet ToM+ schließlich neu, um die Änderungen zu übernehmen.
 
-Handelt es sich um \textit{Software von Drittanbietern}, stellen Sie bitte sicher, dass die Option \textit{„Update auf spezielle Partition“}
-und klicken Sie erst danach auf die Schaltfläche \textbf{„UPDATE“}. Sobald das Update
-abgeschlossen ist, startet ToM+ neu und lädt die Firmware der speziellen Partition.\\
+Handelt es sich um \textit{Software von Drittanbietern}, kreuzen Sie unbedingt die Option \textit{„Update to special partition“}
+an und klicken Sie erst danach auf die Schaltfläche \textbf{„UPDATE“}. Sobald das Update
+abgeschlossen ist, startet ToM+ neu und lädt die Firmware der Special partition.\\
 
-In der Tabelle \textbf{„BOOT OPTIONS“} hingegen können Sie, sobald Sie die gewünschten Firmwares geladen haben,
-bei Bedarf zwischen diesen wechseln. Nehmen wir an, ich verwende die ToM+ 2.4-Firmware und möchte einige
-Einstellungen mit der Drittanbieter-Software Twizy-cfg vornehmen; ich habe beide bereits in die richtigen
-Partitionen geladen. Um dies zu erreichen, drücken Sie die Schaltfläche \textit{„Reboot from special partition“}
-und warten Sie, bis ToM+ neu gestartet ist; befolgen Sie anschließend die Anweisungen im Anhang~\ref{apx:tuning}.\\
+In der Tabelle \textbf{„BOOT OPTIONS“} können Sie dagegen, sobald die gewünschten Firmwares geladen sind, bei Bedarf
+zwischen ihnen wechseln. Angenommen, ich nutze die ToM+-Firmware 2.4 und möchte etwas
+mit der Drittanbieter-Software Twizy-cfg tunen; beide sind bereits in den richtigen
+Partitionen geladen. Dazu klicke ich auf die Schaltfläche \textit{„Reboot from special partition“}
+und warte, bis ToM+ neu gestartet ist; mehr dazu im Anhang~\ref{apx:tuning}.\\
 
-Die Schaltflächen \textit{„Reboot from Ota0 partition“} und \textit{„Reboot from Ota1 partition“}
-dienen zum Wechseln zwischen den ToM+-Firmware-Versionen. Nehmen wir an, ich verwende die ToM+-Firmware 2.4
-, möchte aber aus irgendeinem Grund zur vorherigen Version 2.3 zurückkehren. Drücken Sie dazu
-die entsprechende Schaltfläche, um entweder von der Ota1- oder der Ota0-Partition neu zu starten. ToM+ wird sofort neu gestartet
-und die Verbindung zur Weboberfläche wird unterbrochen.
+Mit den Schaltflächen \textit{„Reboot from Ota0 partition“} und \textit{„Reboot from Ota1 partition“}
+wechseln Sie zwischen ToM+-Firmware-Versionen. Angenommen, ich nutze die ToM+-Firmware 2.4,
+möchte aber aus irgendeinem Grund zur vorherigen Version 2.3 zurück. Dazu klicke ich
+auf die entsprechende Schaltfläche, um von Ota1 oder Ota0 zu starten. ToM+ startet sofort neu,
+und die Verbindung zur Weboberfläche wird getrennt.
 
 \begin{figure}[H]
-    \Zentrierung
+    \centering
     \includegraphics[width=1\textwidth]{figures/ota_boot.png}
-    \caption{OTA-Update-Seite --- Tabelle mit Boot-Optionen.}
+    \caption{Seite OTA Update --- Tabelle Boot options.}
 \end{figure}
 
-Weiter geht es mit der Tabelle \textbf{„LCD-FIRMWARE-UPDATE“}, die es ermöglicht,
-auch OTA-Updates für das LCD-Display durchzuführen. Das bedeutet, dass Sie sich nicht mehr mit
-der microSD-Karte und der kleinen Öffnung am Display herumschlagen müssen.\\
+Weiter geht es mit der Tabelle \textbf{„LCD FIRMWARE UPDATE“}, mit der Sie auch
+für das LCD-Display OTA-Updates durchführen können. Kein Hantieren mehr mit
+der microSD-Karte und dem kleinen Loch im Display.\\
 
-\textbf{WARNUNG:} Wie in der Tabelle angegeben, dürfen Sie diese Webseite während des Updates \textbf{NICHT} schließen:
-Es wird empfohlen, Ihren Bildschirmschoner zu deaktivieren, um einen Fehlschlag des Updates zu vermeiden.
+\textbf{ACHTUNG:} Wie in der Tabelle steht, dürfen Sie diese Webseite während des Updates \textbf{NICHT}
+schließen: Deaktivieren Sie am besten Ihren Bildschirmschoner, damit das Update nicht fehlschlägt.
 Der Vorgang kann je nach Firmware-Version einige Minuten dauern, bis zu 10 Minuten.\\
 
-Dies ähnelt dem Blackbox-OTA-Update. Laden Sie also zunächst die Datei (mit der Endung .tft) herunter, die Sie 
-auf dem ToM+ installieren möchten. Klicken Sie anschließend auf die Schaltfläche \textbf{„Durchsuchen\ldots“} und navigieren Sie durch die Ordner Ihres Geräts,
-bis Sie die gewünschte Datei gefunden haben.
+Das ähnelt dem OTA-Update der Black Box. Laden Sie also zuerst die Datei (mit der Endung .tft) herunter, die Sie
+auf ToM+ installieren möchten. Klicken Sie dann auf die Schaltfläche \textbf{„Browse\ldots“} und navigieren Sie durch die Ordner
+Ihres Geräts, bis Sie die gewünschte Datei finden.
 
-Wenn Sie gerade dabei sind,{das Hauptdisplay aktualisieren}, klicken Sie auf die Schaltfläche \textbf{„UPDATE LCD“}.
-Um den Status des Updates zu überprüfen, zeigt der blaue Fortschrittsbalken unter dem Haftungsausschlussfeld an,
-welche Datenblöcke bereits auf das LCD kopiert wurden.~Nach Abschluss des Vorgangs wird das Display neu gestartet (nicht die Blackbox).
+Wenn Sie \textit{das Hauptdisplay aktualisieren}, klicken Sie auf die Schaltfläche \textbf{„UPDATE LCD“}.
+Den Fortschritt zeigt der blaue Balken unter dem Hinweiskasten anhand
+der auf das LCD kopierten Blöcke.~Am Ende startet das Display neu (nicht die Black Box).
 
-Wenn Sie \textit{das Zweitdisplay aktualisieren}, stellen Sie sicher, dass die Option \textit{„Update AUX LCD“}
-aktiviert ist, und erst danach die Schaltfläche \textbf{„UPDATE LCD“} zu drücken. Sobald das Update
-abgeschlossen ist, wird das LCD-Display neu gestartet und lädt die gewünschte Firmware.
+Wenn Sie \textit{das Zweitdisplay aktualisieren}, kreuzen Sie unbedingt die Option \textit{„Update AUX LCD“}
+an und klicken Sie erst danach auf die Schaltfläche \textbf{„UPDATE LCD“}. Sobald das Update
+abgeschlossen ist, startet das LCD-Display neu und lädt die gewünschte Firmware.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{figures/ota_lcd.png}
-    \caption{OTA-Update-Seite --- Tabelle zur LCD-Firmware-Aktualisierung.}
+    \caption{Seite OTA Update --- Tabelle LCD-Firmware-Update.}
 \end{figure}
 
 
-\subsubsection{Einstellungen und Hardware-Upgrade}
+\subsubsection{Einstellungen und HW-Upgrade}
 
-Im nächsten Abschnitt der Webseite können Sie Einstellungen verwalten, darunter WLAN- und MQTT-
-Konfigurationen, die Anordnung der Symbole auf den ToM+-Seiten und vieles mehr. Es ist daher stets ratsam
-, vor dem Update eine \textbf{Sicherung zu erstellen}, um zu vermeiden, dass Sie Ihre Passwörter erneut eingeben müssen, falls ein Update
-fehlschlägt. Klicken Sie dazu auf die Schaltfläche \textbf{„BACKUP“}, woraufhin eine Datei namens
-\textit{prefs.ToM} auf Ihr Gerät heruntergeladen. Manchmal öffnet sich ein Popup-Fenster, um
-Sie darauf hinzuweisen, dass diese Datei eine ungewöhnliche Dateiendung hat; klicken Sie in diesem Fall auf die Schaltfläche \textit{Behalten} und laden Sie sie trotzdem herunter.\\
+Im nächsten Abschnitt der Webseite verwalten Sie die Einstellungen, darunter die WLAN- und MQTT-Konfiguration,
+die Anordnung der Symbole auf den ToM+-Seiten und mehr. Es ist daher immer ratsam,
+\textbf{vor einem Update eine Sicherung} anzulegen, damit Sie Ihre Passwörter nicht erneut eingeben müssen, wenn ein Update
+schiefgeht. Klicken Sie dazu auf die Schaltfläche \textbf{„BACKUP“}; eine Datei namens
+\textit{prefs.ToM} wird auf Ihr Gerät heruntergeladen. Manchmal öffnet sich ein Pop-up, das
+warnt, dass diese Datei eine ungewöhnliche Endung hat; klicken Sie auf \textit{Keep} und laden Sie sie trotzdem herunter.\\
 
-Der umgekehrte Vorgang ist ebenfalls einfach. Tippen Sie auf die Schaltfläche \textbf{„Durchsuchen\ldots“} und navigieren Sie durch die Ordner Ihres Geräts,
-bis Sie die Einstellungsdatei \textit{prefs.ToM} finden. Um die Änderungen zu übernehmen,
-tippen Sie auf die Schaltfläche \textbf{„WIEDERHERSTELLEN“}; Sie werden zur Bestätigung auf die Startseite weitergeleitet.
+Der umgekehrte Vorgang ist ebenso einfach. Klicken Sie auf die Schaltfläche \textbf{„Browse\ldots“} und navigieren Sie durch die Ordner
+Ihres Geräts, bis Sie die Einstellungsdatei \textit{prefs.ToM} finden. Um die Änderungen zu übernehmen,
+klicken Sie auf die Schaltfläche \textbf{„RESTORE“}; zur Bestätigung werden Sie auf die Startseite weitergeleitet.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{figures/prefs_page.png}
-    \caption{OTA-Update-Seite – Tabelle zur Sicherung der Einstellungen.}
+    \caption{Seite OTA Update --- Tabelle Einstellungssicherung.}
 \end{figure}
 
-Die folgende Tabelle richtet sich speziell an Nutzer älterer ToM-Versionen, die nun
-das Passwort erhalten haben, um ihr Gerät auf ToM+ zu aktualisieren, ohne die Blackbox zu wechseln. Sollte dies
-auf Sie zutreffen, geben Sie bitte das Passwort in das Textfeld ein und klicken Sie auf die Schaltfläche \textbf{„UPGRADE“}.
-Ab sofort ist Ihr ToM endlich auf ToM+ aktualisiert – viel Spaß damit!
+Die nächste Tabelle ist speziell für Nutzer älterer ToM-Versionen gedacht, die
+das Passwort erhalten haben, um ihr Gerät ohne Austausch der Black Box auf ToM+ aufzurüsten. Wenn das
+bei Ihnen der Fall ist, geben Sie das Passwort in das Textfeld ein und klicken Sie auf die Schaltfläche \textbf{„UPGRADE“}.
+Ab jetzt ist Ihr ToM endlich ein ToM+, viel Spaß!
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{figures/hw_upgrade.png}
-    \caption{Seite „OTA-Update“ --- Tabelle „Hardware-Upgrade“.}
+    \caption{Seite OTA Update --- Tabelle Hardware-Upgrade.}
 \end{figure}
 
-Drücken Sie die grüne Schaltfläche \textbf{„HOME“} am Ende der Tabelle, um zur Startseite zurückzukehren.
+Mit der grünen Schaltfläche \textbf{„HOME“} am Ende der Tabelle kehren Sie zur Startseite zurück.
 
 \clearpage
 
-\subsection{Seite „Erweiterte Informationen & Einstellungen“}
+\subsection{Die Seite Advanced Info \& Settings}
 \label{sec:web_advanced_info}
 
-Diese Seite dient verschiedenen erweiterten Einstellungen, die aus Platzgründen nicht auf den in Abschnitt~\ref{sec:settings_page} beschriebenen Einstellungsseiten des ToM+-Displays
-verfügbar sind.\\
+Diese Seite ist für verschiedene erweiterte Einstellungen gedacht, die aus Platzgründen nicht auf den
+Einstellungsseiten des ToM+-Displays (Abschnitt~\ref{sec:settings_page}) verfügbar sind.\\
 
-Das erste Kontrollkästchen, \textbf{„Automatische Dimmung deaktivieren“}, können Sie aktivieren, wenn Sie nicht möchten, dass das ToM+
-LCD-Display die Helligkeit anpasst, wenn die Lichtstrahlen eingeschaltet werden.
-Andernfalls können Sie den in Prozent angegebenen Wert \textbf{„Helligkeitsdämpfung (\%)“} (bis zu 100\%)
-anpassen und den Faktor für die Helligkeitsreduzierung bei Aktivierung der Lichtstrahlen selbst festlegen.
+Das erste Flag, \textbf{„Disable Auto-dimming“}, können Sie ankreuzen, wenn Sie nicht möchten, dass das
+LCD-Display von ToM+ beim Einschalten des Lichts die Helligkeit anpasst.
+Andernfalls können Sie mit \textbf{„Dimming brightness (\%)“} in Prozent (bis 100\%)
+selbst festlegen, wie stark die Helligkeit bei eingeschaltetem Licht reduziert wird.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{figures/adv_sett_page1.png}
-    \caption{Seite „Erweiterte Informationen“ --- Tabelle „Erweiterte Einstellungen“.}
+    \caption{Seite Advanced Info --- Tabelle erweiterte Einstellungen.}
 \end{figure}
 
 Als Nächstes folgt der Unterabschnitt \textbf{Warnmeldungen beim Ausschalten}, in dem Sie
-die Hinweise (\textit{Lichtstrahl} und \textit{Handbremse}) sowie Informationen (\textit{Systemfehler} und \textit{Ladegrenzen})
-auswählen können, die im Popup-Fenster beim Herunterfahren von ToM+ angezeigt werden. Es sieht so aus wie in der Abbildung unten dargestellt
-und informiert Sie beispielsweise darüber, wenn Sie vergessen haben, die Handbremse anzuziehen.
-Die letzten beiden Kontrollkästchen sind für zukünftige Anwendungen vorgesehen und noch nicht implementiert.
+die Erinnerungen (\textit{Licht} und \textit{Handbremse}) und Informationen (\textit{Systemfehler} und \textit{Ladegrenzen})
+auswählen, die im Abschalt-Pop-up von ToM+ erscheinen. Es sieht aus wie im Bild unten
+und weist Sie zum Beispiel darauf hin, wenn Sie vergessen haben, die Handbremse anzuziehen.
+Die letzten beiden Kontrollkästchen sind für künftige Funktionen vorgesehen und noch nicht umgesetzt.
 
 \begin{figure}[H]
     \centering
@@ -1118,319 +1116,319 @@ Die letzten beiden Kontrollkästchen sind für zukünftige Anwendungen vorgesehe
     \caption{Warnmeldung beim Ausschalten.}
 \end{figure}
 
-Außerdem gibt es die Option \textbf{„Sekundäre Schriftfarbe“} mit einem Farbwähler, mit dem Sie
-die sekundäre Schriftfarbe auf dem ToM+-Display ändern können.
+Dann gibt es \textbf{„Secondary font colour“} mit einer Farbauswahl, mit der Sie
+die sekundäre Schriftfarbe auf dem ToM+-Display ändern.
 
-Eine weitere verfügbare Option ist \textbf{„Vorzeichen des aktuellen Werts umkehren“}. Wenn diese Option aktiviert ist, werden
-die Stromverbrauchswerte grundsätzlich als vorzeichenbehaftete Ganzzahlen anstelle ihrer absoluten Werte angezeigt.\\
+Ein weiteres Flag ist \textbf{„Invert current value sign“}. Ist es angekreuzt, zeigt es
+die Stromaufnahme als vorzeichenbehaftete Ganzzahl statt als Absolutwert an.\\
 
-Die kleine Untergruppe unten ist der \textbf{Cheatzy}-Kompatibilität mit ToM+ gewidmet.
-Sie können Ihren \textbf{„Cheating-Faktor“} festlegen, der mit 10 multipliziert wird: Aus 2,0 werden beispielsweise 20.
-Sie können außerdem über das Kontrollkästchen \textbf{„Cheat auch beim Laden/Reku“} festlegen, ob Cheatzy beim Laden oder während des regenerativen Bremsens aktiviert sein soll.
-Diese Einstellungen sind nur sinnvoll, wenn Cheatzy 
-angeschlossen und eingeschaltet ist; andernfalls können sie Ihre Stromwerte falsch verfälschen.\\
+Die kleine Gruppe darunter betrifft die Kompatibilität von ToM+ mit dem \textbf{Cheatzy}.
+Sie können Ihren \textbf{„Cheating factor“} mal 10 eingeben: Aus 2.0 wird zum Beispiel 20.
+Mit dem Flag \textbf{„Cheat also Charge/Reku“} legen Sie außerdem fest, ob der Cheatzy auch beim Laden
+oder bei der Rekuperation aktiv ist. Diese Einstellungen sind nur sinnvoll, wenn der Cheatzy
+angeschlossen und eingeschaltet ist, sonst können sie Ihre Stromwerte verfälschen.\\
 
-Darüber hinaus gibt es ein weiteres Flag: \textbf{„Schwelle für den Wärmeschutz erhöhen“}, mit dem
-die Überhitzungssicherheitsschwelle für ToM+ in wärmeren Jahreszeiten um 15 °C angehoben wird.
+Dann gibt es ein weiteres Flag: \textbf{„Increase thermal protection threshold“}, mit dem
+Sie die Überhitzungsschwelle von ToM+ in warmen Jahreszeiten um 15°C anheben.
 
-Die nächsten beiden Werte sind zusätzliche Konfigurationen für die von ToM+ berechnete \textbf{Restreichweite in km},
-basierend auf aktuellen Verbrauchsmessungen. Hier können Sie einstellen, wie oft die Messung
-erfolgt (Standard: einmal pro Minute) unter \textbf{„Abtastintervall für verbleibende KM (min)“} und
-wie stark die letzte Messung die Gesamtberechnung beeinflusst (Standard: 10\%) unter
-\textbf{„Gewichtung der verbleibenden KM-Messung (\%)“}.\\
+Die nächsten zwei Werte sind zusätzliche Einstellungen für die von ToM+ berechneten \textbf{Rest-KM},
+die auf der Abtastung des jüngsten Verbrauchs beruhen. Hier stellen Sie ein, wie oft
+abgetastet wird (Standard: einmal pro Minute), nämlich unter \textbf{„Remaining KM sampling time (min)“}, und
+wie stark der letzte Messwert in die Gesamtberechnung eingeht (Standard: 10\%), nämlich unter
+\textbf{„Remaining KM sample weight (\%)“}.\\
 
-Zuletzt gibt es noch die Option \textbf{„Meilen in Kilometer“}, die hilfreich ist, wenn Ihr BigToM
-aus einem meilenbasierten Armaturenbrett stammt, Sie jedoch km/h als Maßeinheit verwenden möchten. Wenn diese Option aktiviert ist,
-führt ToM+ diese Umrechnung für Sie durch.
+Zuletzt gibt es das Flag \textbf{„Miles to Kilometers“}, das hilft, wenn Ihr BigToM
+aus einem Meilen-Tacho gebaut wurde, Sie aber km/h als Maßeinheit wünschen. Ist es aktiviert,
+übernimmt ToM+ die Umrechnung für Sie.
 
-Bitte denken Sie daran, \textbf{Ihre Änderungen zu speichern}, indem Sie auf die Schaltfläche \textbf{„SPEICHERN“}
-am Ende dieser Tabelle klicken. Wenn Sie dies nicht tun, gehen Ihre Änderungen verloren, sobald Sie die Seite verlassen.
+Denken Sie daran, \textbf{Ihre Änderungen zu speichern}, indem Sie auf die Schaltfläche \textbf{„SAVE“}
+am Ende dieser Tabelle klicken. Andernfalls gehen Ihre Änderungen beim Verlassen der Seite verloren.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.9\textwidth]{figures/adv_info.png}
-    \caption{Seite „Erweiterte Informationen“ --- Tabelle „Erweiterte Informationen“.}
+    \caption{Seite Advanced Info --- Tabelle erweiterte Informationen.}
 \end{figure}
 
-Die obige Tabelle enthält Daten zu Ihrer Batterie, wie beispielsweise die gespeicherte Kapazität, den \textbf{SOH},
-die \textbf{Batterie-Reichweite}, den Gesamtverbrauch in kWh sowie Angaben zu Ladevorgängen, wie beispielsweise die Anzahl der
-\textit{Gesamt-}, \textit{Voll-} und \textit{Teil-}Ladevorgänge und die \textbf{maximal akzeptierte Ladeleistung}.\\
+Die Tabelle oben enthält Daten über Ihre Batterie, etwa die gespeicherte Kapazität, den \textbf{SOH},
+die \textbf{Laufleistung der Batterie} und die insgesamt verbrauchten kWh, sowie über die Ladungen, etwa die Anzahl der
+\textit{gesamten}, \textit{vollen} und \textit{teilweisen} Ladungen und die \textbf{maximal akzeptierte Ladeleistung}.\\
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{figures/item_scroll.png}
-    \caption{Seite „Erweiterte Informationen“ – Scroll-Tabelle mit Elementen.}
+    \caption{Seite Advanced Info --- Tabelle Werte-Rotation.}
 \end{figure}
 
-Diese letzte Tabelle ist eine wirklich besondere Funktion, die vor einigen Updates eingeführt wurde und es
-Ihnen ermöglicht, dynamisch wechselnde Elemente auf Seiten Ihrer Wahl anzuzeigen. Sie kann auf die
-die Seiten \textit{Batterie}, \textit{Motor}, \textit{Gyroskop}, \textit{Fahrt} und \textit{Ladevorgang}
-anwenden, und Sie können über das Feld \textbf{„Seite“} auswählen.
+Diese letzte Tabelle ist eine ganz besondere Funktion, die vor einigen Updates eingeführt wurde und
+dynamisch wechselnde Werte auf Seiten Ihrer Wahl ermöglicht. Sie lässt sich auf die Seiten
+\textit{Batterie}, \textit{Motor}, \textit{Gyroskop}, \textit{Fahrt} und \textit{Laden}
+anwenden; welche, wählen Sie im Feld \textbf{„Page“}.
 
-Anschließend können Sie festlegen, an welcher Position die Datenelemente Ihrer
-Wahl gescrollt werden sollen. Verwenden Sie dazu das Feld \textbf{„Position“} und wählen Sie aus der Liste die
-von Ihnen bevorzugte Option aus; das Layout entnehmen Sie bitte Abbildung~\ref{fig:icon_arrangement}.\\
+Dann wählen Sie, an welcher Position die Werte Ihrer Wahl
+wechseln sollen. Nutzen Sie dazu das Feld \textbf{„Position“} und wählen Sie aus der Liste die
+gewünschte; die Anordnung entnehmen Sie Abbildung~\ref{fig:icon_arrangement}.\\
 
-Das Feld \textbf{„Freq“} gibt die Scrollfrequenz an, d. h. im Grunde genommen, wie lange jedes Datenelement
-an dieser Position verbleibt, bevor zum nächsten gewechselt wird. Wie Sie vielleicht bemerken, wird
-in Klammern angegeben, dass der Wert mit \textit{5 Sekunden} multipliziert wird. Dies
-bedeutet, dass die Eingabe des Werts \textit{1} zu eine Frequenz von \textit{5 Sekunden},
-der Wert \textit{2} führt zu einer Frequenz von \textit{10 Sekunden} und so weiter.
+Das Feld \textbf{„Freq“} ist die Wechselfrequenz, also wie lange jeder Wert
+an dieser Position bleibt, bevor zum nächsten gewechselt wird. Wie Sie sehen,
+steht in Klammern, dass der Wert mit \textit{5 Sekunden} multipliziert wird. Das
+heißt, der Wert \textit{1} ergibt eine Frequenz von \textit{5 Sekunden},
+der Wert \textit{2} eine von \textit{10 Sekunden} und so weiter.
 
-Der wichtigste Schritt ist die Auswahl der zu scrollenden Elemente; Sie können bis zu
-zehn Datenwerte auswählen. In den \textbf{„Scrolling items“} geben Sie die Liste der
-gewünschten Elementnummern (z. B. 59 oder 48) ein, jeweils eine pro Feld, wobei Sie sich auf die Nummern in
-Klammern in der Liste des Abschnitts~\ref{sec:item_numbers} beziehen.\\
+Am wichtigsten ist die Auswahl der Werte, die wechseln sollen; Sie können bis zu
+zehn Werte wählen. Tragen Sie in die Textfelder \textbf{„Scrolling items“} die Nummern der
+gewünschten Werte ein (z. B. 59 oder 48), je eine pro Feld, gemäß den Nummern in
+Klammern in der Liste von Abschnitt~\ref{sec:item_numbers}.\\
 
-Denken Sie stets daran, Ihre Änderungen durch Klicken auf die Schaltfläche \textbf{„SAVE“} am Ende dieser
-Tabelle zu speichern. Wenn Sie dies nicht tun, gehen Ihre Änderungen verloren, sobald Sie die Seite verlassen.
+Denken Sie immer daran, Ihre Änderungen mit der Schaltfläche \textbf{„SAVE“} am Ende dieser
+Tabelle zu speichern. Andernfalls gehen Ihre Änderungen beim Verlassen der Seite verloren.
 
-Wenn Sie die Bildlauffunktion für eine bestimmte Seite und Position \textbf{deaktivieren} möchten,
-wählen Sie diese Felder aus und geben Sie anschließend \textit{0} in das Textfeld \textbf{„Freq“} ein. Drücken Sie unmittelbar danach
-auf \textbf{„SAVE“} – die Bildlaufleiste wird deaktiviert und es gelten wieder die Standardwerte.
+Wenn Sie die Rotation für eine bestimmte Seite und Position \textbf{deaktivieren} möchten,
+wählen Sie diese Felder aus und geben Sie dann \textit{0} in das Textfeld \textbf{„Freq“} ein. Klicken Sie gleich danach
+auf \textbf{„SAVE“}; die Rotation wird deaktiviert und die Standardwerte kehren zurück.
 
-Klicken Sie auf die grüne Schaltfläche \textbf{„HOME“} am Ende der Tabelle, um zur Startseite zurückzukehren.
+Mit der grünen Schaltfläche \textbf{„HOME“} am Ende der Tabelle kehren Sie zur Startseite zurück.
 
 
 
-\subsection{Ladeeinstellungen & Protokoll}
+\subsection{Charging Preferences \& Log}
 \label{sec:web_charging_prefs}
 
-Diese Seite ist in zwei Haupttabellen unterteilt: Die erste dient zur Steuerung des Ladevorgangs,
-während die zweite eine Liste der letzten 15 Ladevorgänge mit einigen zusätzlichen Daten enthält.
+Diese Seite ist in zwei Haupttabellen gegliedert: Mit der ersten steuern Sie den
+Ladevorgang, die zweite enthält eine Liste der letzten 15 Ladevorgänge mit einigen zusätzlichen Daten.
 
 \subsubsection{Ladeeinstellungen}
 
-Beginnend mit den nützlichsten Funktionen gibt es ein Feld \textbf{„Ladestatus“}, das Informationen über
-den aktuellen Status des Fahrzeugs enthält, darunter \textit{220-V-Netzanschluss} und \textit{Ladevorgang}
-mit den entsprechenden Ein- und Aus-Markierungen.
+Beginnen wir mit den nützlichsten: Das Feld \textbf{„Charging status“} enthält Informationen über
+den aktuellen Zustand des Fahrzeugs, darunter \textit{220V-Netz} und \textit{Ladevorgang}
+mit ihren ON- und OFF-Anzeigen.
 
-Direkt darunter befindet sich das Feld \textbf{„Ladeleistungsbegrenzung“}, in dem Sie auswählen können, wie
-viel Leistung Ihr Twizy beim Laden verbrauchen darf, und zwar im Bereich von $0.4 kW$  bis $2.3 kW$ mit
-7 Stufen zur Auswahl (wählen Sie \textit{0, um die Leistungsbegrenzung zu deaktivieren}).
+Direkt darunter befindet sich das Feld \textbf{„Charge power limit“}, in dem Sie wählen, wie
+viel Leistung Ihr Twizy beim Laden nutzen darf, von $0.4 kW$  bis $2.3 kW$ in
+7 Stufen (wählen Sie \textit{0, um die Leistungsbegrenzung zu deaktivieren}).
 
-In der oberen rechten Ecke befindet sich die Schaltfläche \textbf{„LADEVORGANG ABBRECHEN“}-Schaltfläche, die den Ladevorgang sofort
-ordnungsgemäß beendet, genau wie die Schaltfläche auf dem ToM+-Display auf der Einstellungsseite,
+Oben rechts befindet sich die Schaltfläche \textbf{„ABORT CHARGING“}, die den Ladevorgang sofort
+sauber beendet, genau wie die auf der Einstellungsseite des ToM+-Displays,
 die wir in Abschnitt~\ref{sec:settings_page} besprochen haben.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{figures/charging_process.png}
-    \caption{Seite „Ladeeinstellungen“ – Tabelle zur Steuerung des Ladevorgangs.}
+    \caption{Seite Charging Preferences --- Tabelle Ladesteuerung.}
 \end{figure}
 
-Direkt daneben befindet sich das Feld \textbf{„Ladevorgang bei SOC \% beenden“}, das den Ladezustand
-in Prozent angibt, bei dem ToM+ automatisch das Signal zum Abbruch des Ladevorgangs sendet.
-Zu Ihrer Information: Die Begrenzung der maximalen Ladereichweite (95 % oder weniger) verlangsamt den SOH-Verfall der Batterie.
+Gleich danach folgt das Feld \textbf{„Stop charge at SOC \%“}, also der Ladestand
+in Prozent, bei dem ToM+ automatisch das Signal zum Abbruch des Ladevorgangs sendet.
+Gut zu wissen: Eine Begrenzung der maximalen Ladung (95\% oder weniger) verlangsamt den Rückgang des SOH der Batterie.
 
-Weiter geht es mit dem nächsten Feld: Hier finden wir das Feld \textbf{„Vollaufladung nach“}, das
-in engem Zusammenhang mit dem zuletzt besprochenen Feld steht. Im Grunde wird der Ladevorgang bei
-dem ausgewählten SOC einmal alle \textit{X} Ladezyklen (\textit{beispielsweise 10}, wie in der Abbildung) nicht unterbrochen.
-Bitte beachten Sie, dass eine gelegentliche 100\%-Ladung hilfreich ist, um die Spannungen der Batteriezellen wieder auszugleichen.
+Weiter geht es mit dem Feld \textbf{„Full charge after“}, das eng mit dem
+vorigen zusammenhängt. Im Grunde wird damit einmal alle \textit{X} Ladungen nicht beim gewählten SOC
+gestoppt (\textit{zum Beispiel 10} wie im Bild).
+Denken Sie daran, dass eine 100\%-Ladung ab und zu hilft, die Zellspannungen der Batterie auszugleichen.
 
-Ein weiteres damit zusammenhängendes Feld ist das \textbf{„Maximale Ladung einmalig (nächstes/aktuelles)“}, das
-wie eine Schaltfläche funktioniert und ToM+ anweist, eine vollständige Ladung durchzuführen, ohne dass der gewählte Ladezustand (SOC) den Vorgang stoppt. Dies
-überschreibt das vorherige Feld und wird \textbf{nach dem Klicken auf „SPEICHERN“} auf den
-aktuellen Ladevorgang angewendet, falls dieser bereits läuft, oder andernfalls auf den nächsten.\\
-
-
-Nun gibt es ein Sicherheitsfeld, die \textbf{„Maximale Ladegerätetemperatur“}, in dem Sie
-einen Schwellenwert (ganzzahliger Wert in °C) festlegen können, bei dessen Überschreitung – mit einer benutzerdefinierten
-Hysterese – ToM+ das zuvor festgelegte Leistungsbegrenzungsniveau langsam senkt. Es wird so lange
-gesenkt, bei Bedarf um zwei Stufen, bis sich die Temperatur wieder normalisiert hat und sich damit auch die Leistungsbegrenzung normalisiert.
-
-Die vorgenannte Toleranz ist im entsprechenden Feld \textbf{„Temp margin“} anpassbar, in das
-Sie einen ganzzahligen Wert (in °C) eingeben können, der zur maximalen
-Ladetemperatur addiert wird, um den Schwellenwert zu unterschreiten, bevor die Ladeleistung reduziert wird.
-
-Ein weiteres zugehöriges Feld ist das \textbf{„Abbruch-Temperatur“}, das den letzten Sicherheitsschwellenwert
-für die Ladegerätetemperatur enthält; wird dieser überschritten, bricht M+ den Ladevorgang sofort ab.\\
+Ein weiteres verwandtes Feld ist das Flag \textbf{„Max charge once (next/current)“}, das
+wie eine Taste funktioniert und ToM+ anweist, voll zu laden, ohne beim gewählten SOC zu stoppen. Es
+hat Vorrang vor dem vorigen Feld und gilt \textbf{nach dem Klick auf „SAVE“} für den
+laufenden Ladevorgang, falls einer läuft, sonst für den nächsten.\\
 
 
-Als Nächstes folgen drei MQTT-Steuerungsfelder, die durch ihre fortlaufende Nummer gekennzeichnet sind.
-Durch Aktivieren eines dieser Kontrollkästchen können Sie den links davon stehenden Parameter
-über das MQTT-Protokoll aus der Ferne zu konfigurieren. Dazu müssen Sie, nachdem Sie das entsprechende Feld aktiviert und
-\textbf{auf „SAVE“ geklickt} haben, lediglich eine MQTT-Nachricht zu dem Thema veröffentlichen,
-das zwischen den Klammern angegeben ist (z. B. \textit{001} oder \textit{002}) an Ihren Broker
+Nun folgt ein Sicherheitsfeld, \textbf{„Charger max temperature“}, in dem Sie
+einen Schwellwert (Ganzzahl in °C) festlegen. Wird er um eine vom Benutzer festgelegte Hysterese
+überschritten, senkt ToM+ schrittweise die zuvor gesehene Stufe der Leistungsbegrenzung. Es senkt
+sie weiter, bei Bedarf um zwei Stufen, bis die Temperatur wieder normal ist; dann normalisiert sich auch die Leistungsbegrenzung.
+
+Diese Marge stellen Sie im Feld \textbf{„Temp margin“} ein, in das
+Sie eine Ganzzahl (in °C) eingeben, die zur maximalen
+Ladegerättemperatur addiert wird, um die Schwelle vor der Leistungsreduzierung zu lockern.
+
+Ein weiteres verwandtes Feld ist \textbf{„Abort temperature“}, die letzte Sicherheitsschwelle
+für die Ladegerättemperatur; wird sie überschritten, bricht ToM+ den Ladevorgang sofort ab.\\
+
+
+Dann folgen drei MQTT-Steuerfelder, unterschieden durch ihre fortlaufende Nummer.
+Durch Ankreuzen eines dieser Flags können Sie den Parameter links davon
+per MQTT-Protokoll fernsteuern. Dazu müssen Sie nach dem Aktivieren des entsprechenden Feldes und
+\textbf{dem Klick auf „SAVE“} nur eine MQTT-Nachricht auf dem in Klammern angegebenen
+Topic (z. B. \textit{001} oder \textit{002}) an Ihren Broker senden
 (konfiguriert in Abschnitt~\ref{sec:mqtt_connection}).
 
-Wenn Sie die \textbf{MQTT-Steuerung (001)} aktivieren, können Sie den Ladevorgang starten und stoppen,
-indem Sie entweder \textit{0} oder \textit{1} auf dem MQTT-Thema \textit{001} veröffentlichen.
-Das Gleiche gilt für die \textbf{MQTT-Steuerung (002)}: Veröffentlichen Sie auf \textit{002} einen Wert zwischen
-\textit{0} und \textit{7} sowie bei der \textbf{MQTT-Steuerung (003)} unter dem Thema \textit{003} mit einem Wert
+Wenn Sie \textbf{MQTT control (001)} aktivieren, können Sie den Ladevorgang starten und stoppen,
+indem Sie \textit{0} oder \textit{1} auf dem MQTT-Topic \textit{001} veröffentlichen.
+Genauso funktioniert \textbf{MQTT control (002)} mit einem Wert zwischen
+\textit{0} und \textit{7} auf \textit{002} und \textbf{MQTT control (003)} auf \textit{003} mit einem Wert
 zwischen \textit{0} und \textit{100}.\\
 
-Zu guter Letzt gibt es noch das Feld \textbf{„Aux Cmd“}, das für „Auxiliary
-Command“ steht und sich genauso verhält wie das bereits auf der Seite zum Alarmauslöser in
-Abschnitt~\ref{sec:web_alarm_triggers} besprochen haben. Es wird gesendet, wenn der Ladevorgang abgeschlossen ist oder
-wenn der Ladevorgang bei dem angegebenen SOC stoppt.\\
+Zu guter Letzt gibt es das Feld \textbf{„Aux Cmd“}, kurz für zusätzlichen
+Befehl, das sich wie das auf der Seite Alarm triggers in
+Abschnitt~\ref{sec:web_alarm_triggers} besprochene verhält. Es wird gesendet, wenn der Ladevorgang abgeschlossen ist oder
+wenn die Ladung beim festgelegten SOC stoppt.\\
 
 
-Drücken Sie nach jeder Änderung die Schaltfläche \textbf{„SAVE“}, um \textit{Ihre Änderungen zu speichern}; andernfalls gehen diese verloren, wenn Sie die Seite verlassen.
+Klicken Sie nach jeder Änderung auf die Schaltfläche \textbf{„SAVE“}, um \textit{Ihre Änderungen zu speichern}, sonst gehen sie beim Verlassen der Seite verloren.
 
 \subsubsection{Ladeverlauf}
 
-Die Tabelle „Ladeverlauf“ enthält die letzten fünfzehn Ladevorgänge zusammen mit einigen
-nützlichen Werten zur Ergänzung. Wie Sie sehen können, sind dort das Datum und die Uhrzeit sowie
-der Wert \textbf{ODO-Kilometer} zum Zeitpunkt des Ladevorgangs angegeben. Daneben finden Sie die
-Dauer des Ladevorgangs und die \textbf{Durchschnittsleistung} sowie die \textbf{geladenen kWh}.
-Schließlich sind noch der \textit{Anfangs-SOC} und der \textit{end SOC}, also den prozentualen Ladezustand zu Beginn und am Ende.\\
+Die Tabelle des Ladeverlaufs enthält die letzten fünfzehn Ladevorgänge mit einigen
+nützlichen Zusatzwerten. Wie Sie sehen, gibt es Datum und Uhrzeit sowie
+den Kilometerstand \textbf{ODO Kilometers} zu Beginn des Ladevorgangs. Daneben steht, wie
+lange das Laden gedauert hat, die \textbf{durchschnittliche Leistung} und die \textbf{geladenen kWh}.
+Schließlich gibt es \textit{init SOC} und \textit{end SOC}, also den Anfangs- und End-Ladestand in Prozent.\\
 
 
-Die letzte Spalte enthält einige zusätzliche \textbf{Anmerkungen} zum Ladezustand, wie beispielsweise
-die Art des Ladeabbruchs (entweder Erreichen des Stop-SOC oder manuelles Abbrechen) oder ob der Ladevorgang noch andauert.
+Die letzte Spalte enthält zusätzliche \textbf{Notizen} zum Ladestatus, etwa
+wie der Vorgang beendet wurde (Stopp-SOC erreicht oder manuell abgebrochen) oder ob er noch läuft.
 
-Falls Sie möchten, können Sie einige Datensätze auch manuell löschen, indem Sie auf die Schaltfläche \textit{X}
-am Ende des gewünschten Datensatzes klicken. Es ist möglich, alle Datensätze auf einmal zu löschen, indem Sie
-auf die Schaltfläche \textbf{„VERLAUF LÖSCHEN“} im unteren Bereich der Tabelle.
+Bei Bedarf können Sie Einträge auch von Hand löschen, indem Sie auf die Schaltfläche \textit{X}
+am Ende des gewünschten Eintrags klicken. Alle auf einmal löschen Sie mit
+der Schaltfläche \textbf{„CLEAR HISTORY“} im unteren Teil der Tabelle.
 
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.95\textwidth]{figures/charging_history.png}
-    \caption{Seite „Ladeeinstellungen“ – Tabelle „Ladeverlauf“.}
+    \caption{Seite Charging Preferences --- Tabelle Ladeverlauf.}
 \end{figure}
 
-Drücken Sie die grüne Schaltfläche \textbf{„HOME“} unterhalb der letzten Tabelle, um zur Startseite zurückzukehren.
+Mit der grünen Schaltfläche \textbf{„HOME“} unter der letzten Tabelle kehren Sie zur Startseite zurück.
 
 \clearpage
 
-\subsection{Seite „Uhrzeit & Datum“}
+\subsection{Die Seite Time \& Date}
 \label{sec:web_time_date}
 
-Mit Ihrem ToM+ können Sie das aktuelle Datum und die aktuelle Uhrzeit abrufen, aber wie stellen Sie diese ein?
-Diese Seite wurde genau zu diesem Zweck erstellt und enthält eine einzige Tabelle, die in der Abbildung unten dargestellt ist.
+Auf Ihrem ToM+ können Sie das aktuelle Datum und die Uhrzeit sehen, aber wie stellt man sie ein?
+Genau dafür ist diese Seite da; sie enthält eine einzige Tabelle, die im Bild unten zu sehen ist.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{figures/time_page.png}
-    \caption{Tabelle „Aktuelle Uhrzeit & Datum“.}
+    \caption{Tabelle Current Time \& Date.}
 \end{figure}
 
-Die ersten fünf Felder sind selbsterklärend und intuitiv – passen Sie einfach Datum und Uhrzeit
-entsprechend Ihrer Zeitzone an. Über das Kontrollkästchen \textbf{„DST“} steht für „Daylight Saving Time“ (Sommerzeit) und
-ermöglicht es Ihnen, die 1-Stunden-Verschiebung je nach aktueller Jahreszeit zu aktivieren oder zu deaktivieren.
+Die ersten fünf Felder sind selbsterklärend: Stellen Sie einfach Datum und Uhrzeit
+Ihrer Zeitzone ein. Mit dem Kontrollkästchen \textbf{„DST“} (Daylight Saving Time, Sommerzeit)
+schalten Sie je nach Jahreszeit die Verschiebung um 1 Stunde ein oder aus.
 
-Wenn Sie Ihre Änderungen bestätigen und auf ToM+ anwenden möchten, klicken Sie einfach auf die Schaltfläche \textbf{„SET“}
-– die Änderungen werden dann übernommen.\\
+Um Ihre Änderungen zu bestätigen und auf ToM+ zu übernehmen, klicken Sie einfach auf die Schaltfläche \textbf{„SET“},
+und sie werden aktualisiert.\\
 
-Als Nächstes haben wir ein sehr nützliches Feld, das Kontrollkästchen \textbf{„Uhr mit WLAN“},
-das nützlich ist, wenn Sie bereits eine WLAN-Verbindung konfiguriert haben, wie in
-Abschnitt~\ref{sec:add_wifi_profile} beschrieben. Schalten Sie diese Option einfach ein und überlassen Sie ToM+ die Arbeit.
+Als Nächstes gibt es ein sehr nützliches Feld, das Flag \textbf{„Synchronize clock with WiFi“},
+praktisch, wenn Sie bereits eine WLAN-Verbindung eingerichtet haben, wie in
+Abschnitt~\ref{sec:add_wifi_profile} beschrieben. Schalten Sie es einfach ein und überlassen Sie ToM+ die Arbeit.
 
-Direkt darunter befindet sich ein eher technischer Wert zur Datums- und Zeitangabe, der ToM+ mitteilt, welche
-Zeitzone (\textbf{TZ}) mithilfe einer als \textbf{„POSIX“} bezeichneten Zeichenkette mit. Dies umfasst auch, wann die
-1-stündige Sommerzeitverschiebung angewendet wird. In den meisten mitteleuropäischen Ländern lautet die Zeichenkette wie folgt:
-\textit{CET-1CEST,M3.5.0/2,M10.5.0/3}; suchen Sie im Internet nach dem POSIX-TZ-String Ihres Landes, falls Sie sich nicht sicher sind.\\
+Direkt darunter steht ein eher technischer Wert, der ToM+ Ihre
+aktuelle Zeitzone (\textbf{TZ}) über eine sogenannte \textbf{„POSIX“}-Zeichenkette mitteilt. Sie legt auch fest, wann die
+Sommerzeitverschiebung von 1 Stunde gilt. In den meisten mitteleuropäischen Ländern lautet die Zeichenkette
+\textit{CET-1CEST,M3.5.0/2,M10.5.0/3}; suchen Sie im Zweifel online nach der POSIX-TZ-Zeichenkette Ihres Landes.\\
 
 
-Denken Sie wie immer daran, Ihre Änderungen durch Klicken auf die Schaltfläche \textbf{„SAVE“} am
-Ende der Tabelle zu speichern; andernfalls gehen sie verloren, wenn Sie die Seite verlassen.
+Denken Sie wie immer daran, Ihre Änderungen mit der Schaltfläche \textbf{„SAVE“} am
+Ende der Tabelle zu speichern, sonst gehen sie beim Verlassen der Seite verloren.
 
-Klicken Sie auf die grüne Schaltfläche \textbf{„HOME“} unterhalb der Tabelle, um zur Startseite zurückzukehren.
+Mit der grünen Schaltfläche \textbf{„HOME“} unter der Tabelle kehren Sie zur Startseite zurück.
 
 \clearpage
 
-\subsection{Einstellungsseite für BigToM / ToM+}
+\subsection{Die Seite BigToM / ToM+ Settings}
 \label{sec:web_btom_tom_sets}
 
-Auf dieser Seite können Sie einige Parameter Ihres BigToM oder ToM+ anpassen, da diese
-Seite hauptsächlich Konfigurationen für die \textbf{Dashboard-Seite} enthält, die nur auf diesen
-beiden Geräten verfügbar sind.
+Auf dieser Seite können Sie einige Parameter Ihres BigToM oder ToM+ anpassen, denn diese
+Seite enthält hauptsächlich Einstellungen für die \textbf{Tachoseite}, die nur auf diesen
+beiden Geräten verfügbar ist.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{figures/btom_page.png}
-    \caption{Einstellungstabelle für BigToM \textbackslash ToM+.}
+    \caption{Tabelle BigToM \textbackslash ToM+ Settings.}
 \end{figure}
 
-Wenn Sie Ihr Armaturenbrett durch ein BigToM-Armaturenbrett ersetzen, müssen Sie möglicherweise
-einige Kilometer zum neuen ODO-Wert des Armaturenbretts addieren oder abziehen, um Ihren ursprünglichen Wert zu erhalten. Das liegt daran,
-dass diese Werte auf der Hauptplatine des Armaturenbretts gespeichert sind. Der erste Parameter ist daher das Feld \textbf{„ODO
-kms offset“}, mit dem diese Kilometer-Differenz ausgeglichen wird.
+Wenn Sie Ihren Tacho durch einen BigToM ersetzen, müssen Sie eventuell einige Kilometer
+zum ODO des neuen Tachos addieren oder davon abziehen, um Ihren ursprünglichen Stand zu erhalten. Denn
+diese werden in der Platine des Tachos gespeichert. Der erste Parameter ist daher das Feld \textbf{„ODO
+kms offset“}, mit dem Sie diese Kilometerdifferenz ausgleichen.
 
-Wie Sie vielleicht wissen, werden die Geschwindigkeitsanzeigen im Armaturenbrett aus $3 km/h$ Sicherheitsgründen absichtlich
-erhöht. Wenn Sie Ihre tatsächliche Geschwindigkeit sehen möchten, aktivieren Sie einfach das Flag \textbf{„Real 
-speed (nicht ODO)“} in der zweiten Zeile der Tabelle.\\
+Wie Sie vielleicht wissen, zeigen Tachos aus Sicherheitsgründen absichtlich $3 km/h$ mehr an.
+Wenn Sie Ihre tatsächliche Geschwindigkeit sehen möchten, aktivieren Sie einfach das Flag \textbf{„Real
+speed (not ODO)“} in der zweiten Zeile der Tabelle.\\
 
-Werfen wir nun einen Blick auf das Flag \textbf{„Touchscreen während der Fahrt sperren“}. Ist dieses aktiv,
-wird der Touchscreen während der Fahrt deaktiviert (d. h.~Geschwindigkeit $>0$) aus Sicherheitsgründen deaktiviert.
+Sehen wir uns nun das Flag \textbf{„Lock touch while driving“} an. Ist es aktiv,
+wird der Touchscreen aus Sicherheitsgründen während der Fahrt (d.~h. Geschwindigkeit $>0$) deaktiviert.
 
-Als Nächstes haben wir das Kontrollkästchen \textbf{„Begrüßungsanimation überspringen“}, das Sie aktivieren können, wenn Sie
-es leid sind, die Begrüßungsanimation zu sehen, wenn Sie vom Armaturenbrett zu einer anderen Seite wechseln.\\
-
-
-Dann gibt es einen Abschnitt, der der in Abbildung~\ref{fig:dashboard_layout}
-oben im Dashboard-Layout dargestellt ist. Hier können Sie mithilfe des Auswahlfelds \textbf{„Power-Bar-Element“}
-auswählen, welcher Wert angezeigt und zum Ausfüllen der Power-Bar verwendet werden soll. Es stehen drei
-Daten zur Auswahl: \textit{Motordrehmoment}, \textit{Batterie-Ampere} oder \textit{Batterie-kW}.
-
-Die beiden Felder \textbf{„Skala des oberen/unteren Bereichs in %“} dienen dazu, den Bereich der
-Leistungsleiste anzupassen, und geben den Prozentsatz des Maximal- bzw. Minimalwerts der ausgewählten Datenangabe an.
-Im Beispielbild habe ich für den maximalen Bereich \textit{30\%} eingegeben.\\
+Als Nächstes gibt es das Flag \textbf{Skip welcome animation}, das Sie aktivieren können, wenn Sie
+die Begrüßungsanimation beim Wechsel vom Tacho zu einer anderen Seite leid sind.\\
 
 
-Im nächsten Abschnitt können wir eine weitere nützliche Funktion aktivieren, die in Abbildung~\ref{fig:dashboard_layout}
-ebenfalls direkt unterhalb der Geschwindigkeitsanzeige dargestellt ist. Dies wird durch Aktivieren des Kontrollkästchens \textbf{„Geschwindigkeitswarnleiste aktivieren
-“} erreicht, das über drei anpassbare Schwellenwerte verfügt, von denen jeder
-einer Farbe von \textit{grün} über \textit{gelb} bis hin zu \textit{rot} entspricht.
+Dann gibt es einen Abschnitt für den Leistungsbalken, der in Abbildung~\ref{fig:dashboard_layout}
+oben im Tacho-Layout zu sehen ist. Hier wählen Sie im Auswahlfeld \textbf{„Power bar item“},
+welcher Wert angezeigt und zum Füllen des Leistungsbalkens verwendet wird. Es stehen drei
+Werte zur Verfügung: \textit{Motordrehmoment}, \textit{Batteriestrom} oder \textit{Batterie-kW}.
 
-Die folgenden drei Felder, \textbf{„Geschwindigkeitswarnung: untere/mittlere/obere Grenze“}, sind dazu vorgesehen,
-mit den jeweiligen Schwellenwerten in $km/h$ ausgefüllt zu werden, damit die Geschwindigkeitsleiste
-in der entsprechenden Farbe leuchtet. Im Beispiel wird der Balken gelb, sobald $50 km/h$ überschritten wird,
-und anschließend rot, sobald $70 km/h$ überschritten wird. Wie Sie vielleicht bemerken, wollte ich nicht, dass der
-grüne Balken angezeigt wird, daher habe ich den Schwellenwert für \textit{niedrig} auf denselben Wert wie den für 
-\textit{mittel} gesetzt.\\
+Mit den beiden Feldern \textbf{„Up/Down section scale \%“} darunter stellen Sie den Bereich des
+Leistungsbalkens ein; sie stehen für den Prozentsatz des Höchst-/Mindestwerts des gewählten Wertes.
+Im Beispielbild habe ich für den Höchstbereich \textit{30\%} eingetragen.\\
 
 
-Vorletztes ist das Flag \textbf{„3D-Layout für die Ladeseite“} – standardmäßig aktiviert –,
-das anstelle der üblichen ToM-Ladeseite 3D-Details anzeigt.
+Im nächsten Abschnitt können Sie eine weitere coole Funktion aktivieren, die ebenfalls in Abbildung~\ref{fig:dashboard_layout}
+zu sehen ist, direkt unter der Geschwindigkeitsanzeige. Dazu aktivieren Sie das Flag \textbf{„Enable
+alert speed bar“}, das drei einstellbare Schwellen hat, jede mit einer
+Farbe von \textit{Grün} über \textit{Gelb} bis \textit{Rot}.
 
-Und schließlich gibt es noch die zuletzt hinzugefügte Funktion namens \textbf{Twin ToM}
-genannt und für Besitzer des ursprünglichen ToM konzipiert, bevor ToM+ auf den Markt kam. Damit können Sie
-das kleinere Display zusammen mit der neuen Aufsteckversion nutzen, um
-zwei Seiten gleichzeitig zu überwachen. Damit dies jedoch funktioniert, müssen Sie das Flag in der letzten Zeile
-, nämlich die Option \textbf{„Zusatzdisplay aktivieren“}.
-
-Anschließend können Sie über das Auswahlfeld \textbf{„Startseite“} eine bestimmte Seite auswählen, die
-beim Einschalten auf dem Zusatzdisplay angezeigt werden soll, oder einfach \textit{Zuletzt angezeigt} wählen.\\
+In die folgenden drei Felder, \textbf{„Speed alert low/medium/high limit“},
+tragen Sie die jeweilige Schwellgeschwindigkeit in $km/h$ ein, ab der der Geschwindigkeitsbalken
+in der entsprechenden Farbe leuchtet. Im Beispiel wird der Balken gelb, wenn
+$50 km/h$ überschritten werden, und rot ab $70 km/h$. Wie Sie sehen, wollte ich den
+grünen Balken nicht anzeigen, daher habe ich die Schwelle \textit{low} gleich der
+Schwelle \textit{medium} gesetzt.\\
 
 
-Denken Sie wie immer daran, Ihre Änderungen durch Klicken auf die Schaltfläche \textbf{„SAVE“} am
-Ende der Tabelle zu speichern, da sie sonst beim Verlassen der Seite verloren gehen.
+Als Vorletztes gibt es das standardmäßig aktivierte Flag \textbf{„3D layout for charging page“},
+das 3D-Details statt der normalen ToM-Ladeseite zeigt.
 
-Klicken Sie auf die grüne Schaltfläche \textbf{„HOME“} unterhalb der Tabelle, um zur Startseite zurückzukehren.
+Und schließlich gibt es die neueste Funktion, den \textbf{Twin ToM},
+gedacht für Besitzer des ursprünglichen ToM, bevor es ToM+ gab. Damit können Sie
+das kleinere Display zusammen mit der neuen Clip-on-Version verwenden, um
+zwei Seiten gleichzeitig zu überwachen. Damit das funktioniert, müssen Sie aber das Flag in der letzten Zeile
+aktivieren, nämlich \textbf{„Enable auxiliary display“}.
+
+Dann können Sie im Auswahlfeld \textbf{„Start page“} eine bestimmte Seite wählen, die
+beim Einschalten auf dem Zusatzdisplay erscheint, oder einfach \textit{Last shown} wählen.\\
+
+
+Denken Sie wie immer daran, Ihre Änderungen mit der Schaltfläche \textbf{„SAVE“} am
+Ende der Tabelle zu speichern, sonst gehen sie beim Verlassen der Seite verloren.
+
+Mit der grünen Schaltfläche \textbf{„HOME“} unter der Tabelle kehren Sie zur Startseite zurück.
 
 \clearpage
 
-\subsection{Diagnoseseite}
+\subsection{Die Seite Diagnostic}
 \label{sec:web_diagnostic}
 
-Diese Seite besteht aus nur einer Tabelle und ermöglicht es Ihnen, weitere Informationen
-zu den letzten 10 Fehlern einzusehen, die in Ihrem Twizy aufgetreten sind – ähnlich wie auf dem ToM+-Display
-, die in Abschnitt~\ref{sec:error_page} erläutert wurde.
+Diese Seite besteht aus einer einzigen Tabelle und zeigt Ihnen weitere Informationen
+über die letzten 10 Fehler Ihres Twizy, ähnlich der Seite des ToM+-Displays,
+die in Abschnitt~\ref{sec:error_page} besprochen wurde.
 
-Die angezeigten Werte sind die \textbf{„DTC-Nummer“} und, sofern verfügbar, die \textbf{„DF-Nummer“},
-die eindeutige Kennungen für Twizy-Fehler darstellen, sodass Sie online danach suchen können.
-Als Nächstes folgt der Fehler-\textbf{„Status“}, beispielsweise \textit{SAVED}, wenn der Fehler bereits aufgetreten ist,
-oder \textit{PRESENT}, wenn er gerade erst aufgetreten ist.
+Angezeigt werden die \textbf{„DTC Number“} und, falls verfügbar, die \textbf{„DF Number“},
+eindeutige Kennungen für Twizy-Fehler, nach denen Sie online suchen können.
+Als Nächstes folgt der \textbf{„Status“} des Fehlers, etwa \textit{SAVED}, wenn er bereits aufgetreten ist,
+oder \textit{PRESENT}, wenn er gerade auftritt.
 
-Um \textit{DF-Nummern zu aktivieren}, lesen Sie bitte Abschnitt~\ref{sec:add_wifi_profile}.
+Wie Sie die \textit{DF-Nummern aktivieren}, lesen Sie in Abschnitt~\ref{sec:add_wifi_profile}.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{figures/error_page.png}
-    \caption{Diagnoseseite --- Fehlerlistentabelle.}
+    \caption{Seite Diagnostic --- Tabelle Fehlerliste.}
 \end{figure}
 
-Neben diesen Werten sind die nächsten vier Werte die Referenzwerte \textbf{„ODO“},
-\textbf{„SOC“}, \textbf{„Geschwindigkeit“} und \textbf{„12-V-Batteriespannung“}, sofern der
-entsprechende Fehler aufgetreten ist.
+Neben diesen Werten zeigen die nächsten vier Werte \textbf{„ODO“},
+\textbf{„SOC“}, \textbf{„speed“} und \textbf{„12V Battery voltage“} zum Zeitpunkt,
+als der jeweilige Fehler auftrat.
 
-Für jeden Fehlerdatensatz gibt es, sofern vorhanden, ein Feld \textbf{„Beschreibung“}.\\
+Zu jedem Fehlereintrag gibt es, falls verfügbar, ein Feld \textbf{„Description“} mit einer Fehlerbeschreibung.\\
 
 
-Wenn Sie Twizy-Fehler, auch schwerwiegende, löschen möchten, können Sie auf die untenstehende
-Schaltfläche \textbf{„FEHLER LÖSCHEN“} klicken, wodurch alle Fehler auf einmal gelöscht werden.
+Wenn Sie die Fehler des Twizy löschen möchten, auch schwerwiegende, klicken Sie auf die Schaltfläche
+\textbf{„DELETE ERRORS“} darunter, die alle auf einmal löscht.
 
-Klicken Sie auf die grüne Schaltfläche \textbf{„HOME“} unterhalb der Tabelle, um zur Startseite zurückzukehren.
+Mit der grünen Schaltfläche \textbf{„HOME“} unter der Tabelle kehren Sie zur Startseite zurück.

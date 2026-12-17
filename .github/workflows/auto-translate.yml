@@ -129,6 +129,15 @@ jobs:
         run: |
           FILES="${{ steps.changed.outputs.files }}"
 
+          # Senza chiave API non si traduce, ma il resto (Markdown, PDF,
+          # release) va avanti con le traduzioni già presenti nel repository.
+          if [ "$TRANSLATOR" = "deepl" ]; then KEY="$DEEPL_API_KEY"; KEY_NAME=DEEPL_API_KEY
+          else KEY="$ANTHROPIC_API_KEY"; KEY_NAME=ANTHROPIC_API_KEY; fi
+          if [ -n "$FILES" ] && [ -z "$KEY" ]; then
+            echo "::warning::$KEY_NAME non impostata: traduzione saltata ($FILES). DE/FR restano quelli già nel repository."
+            exit 0
+          fi
+
           if [ "$FILES" = "ALL" ]; then
             echo "Translating all chapters..."
             python scripts/translate_chapters.py

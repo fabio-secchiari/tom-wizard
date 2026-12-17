@@ -12,7 +12,7 @@ Fabio Java
 
 # Preface {#preface .unnumbered}
 
-*This is ToM+ official user manual hand-written by me (Fabio Java) in English, without using any AI tool, neither in this guide nor in the code that makes ToM+ work. Other languages other than English have been automatically translated using* [DeepL](https://www.deepl.com/en/translator).\
+*This is ToM+ official user manual hand-written by me (Fabio Java) in English, without using any AI tool, neither in this guide nor in the code that makes ToM+ work. Other languages have been translated automatically, either with an AI language model (LLM) or with* [DeepL](https://www.deepl.com/en/translator).\
 *In an era of automated content generation, this manual stands apart and you can be confident that all provided features and user interface are human-written. This is what makes this project unique among any alternatives: knowing exactly what the code does is the key to consciously develop new features, fix bugs and guarantee support to other ToM+ owners if needed.*\
 *ToM+ is costantly evolving with the help of its large community born out from the* [German Twizy forum](https://www.twizy-forum.de/twiz-o-meter). *If you would like to have a ToM+ unit, email me at* **info.twizometer@gmail.com**. *If you would like to suggest a new feature, report a bug or even a typo in this manual, please email me or open a pull request on* [Codeberg](https://codeberg.org/fabio-java/ToM-Wizard).\
 *If you own a standard ToM or a BigToM, you can refer to this user manual as well, since the features are basically the same, except for standard ToM where the dashboard page and 3D charging pages are missing.*\
@@ -304,7 +304,7 @@ Shows the list of last trips and their details.
 :::
 
 ::: tcolorbox
-![image](icons/Gyroscope.png){height="8mm"} **Gyroscope page**\
+![image](icons/Gyroscope.PNG){height="8mm"} **Gyroscope page**\
 Shows main values about the gyroscope and miscellaneous.
 :::
 
@@ -429,12 +429,12 @@ The binary state of the expansion port PIN2.
 ### Gyroscope group
 
 ::: tcolorbox
-![image](icons/InclDX.PNG){height="8mm"} **(62) Gyroscope right X-axis (°)**\
+![image](icons/InclDx.PNG){height="8mm"} **(62) Gyroscope right X-axis (°)**\
 The current right angle of the gyroscope along the X-axis.
 :::
 
 ::: tcolorbox
-![image](icons/InclSX.PNG){height="8mm"} **(62) Gyroscope left X-axis (°)**\
+![image](icons/InclSx.PNG){height="8mm"} **(62) Gyroscope left X-axis (°)**\
 The current left angle of the gyroscope along the X-axis.
 :::
 
@@ -528,7 +528,7 @@ The remaining distance calculated by the original dashboard.
 :::
 
 ::: tcolorbox
-![image](icons/KmRCalc.png){height="8mm"} **(51) Calculated kilometers left ($km$)**\
+![image](icons/KmRCalc.PNG){height="8mm"} **(51) Calculated kilometers left ($km$)**\
 The km left calculated by the ToM+ with customizable weighted average.
 :::
 
@@ -1023,7 +1023,7 @@ Change page to the WiFi settings. (Section [4.1](#sec:wifi_settings){reference-
 :::
 
 ::: tcolorbox
-![image](icons/MQTTBianco.PNG){height="8mm"} **MQTT settings page**\
+![image](icons/MQTTbianco.PNG){height="8mm"} **MQTT settings page**\
 Change page to the MQTT settings. (Section [4.2](#sec:MQTT){reference-type="ref" reference="sec:MQTT"})
 :::
 

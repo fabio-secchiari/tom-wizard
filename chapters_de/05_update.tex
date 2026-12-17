@@ -1,23 +1,43 @@
-\chapter{Wie du deine ToM+-Firmware aktualisierst}
+\chapter{So aktualisieren Sie die Firmware Ihres ToM+}
 \label{sec:update_procedure}
 
 \section{Voraussetzungen vor dem Update}
 
-ToM+ entwickelt sich ständig weiter, da ich fast täglich Vorschläge erhalte, um bestimmte Funktionen zu verbessern oder sogar neue, coole Features hinzuzufügen. Ich versuche, alle Ratschläge der Besitzer zu berücksichtigen, und diese Tipps und Ideen führen zu Firmware-Updates. Wenn du beim Fahren Fehler oder ungewöhnliches Verhalten bemerkst, melde diese bitte an mich, damit sie in Firmware-Patches behoben werden können. Wie ich eingangs erwähnt habe, wird ToM+ kontinuierlich verbessert – bleib also auf dem Laufenden\ldots
+ToM+ entwickelt sich ständig weiter, denn fast jeden Tag bekomme ich Vorschläge, um
+Funktionen zu verbessern oder sogar coole neue hinzuzufügen. Ich versuche, alle Ratschläge
+jedes Besitzers zu berücksichtigen, und diese Tipps und Ideen fließen in Firmware-Updates ein.
+Wenn Sie beim Testen des Geräts während der Fahrt Fehler oder Seltsames bemerken, melden Sie es
+mir bitte; daraus entstehen Firmware-Patches. Wie anfangs gesagt,
+wird ToM+ ständig verbessert, also bleiben Sie dran\ldots
 
 \subsection{Warum sollte ich aktualisieren?}
 
-Nun, ein neues Update bedeutet neue Funktionen und Fehlerbehebungen. Warum solltest du also die alte Firmware-Version behalten, wenn du ganz einfach die neueste stabile Version installieren kannst? Es gibt also keinen Grund, dein ToM+ veraltet zu lassen, da das Software-Upgrade \textbf{für immer kostenlos} ist und dir beim Ausprobieren neuer Funktionen viel Freude und Spaß bringt. Letztendlich rate ich dir persönlich dazu, dein ToM+ auf dem neuesten Stand und sicherer zu halten.\\
+Nun, ein neues Update bedeutet neue Funktionen und Fehlerbehebungen. Warum sollten Sie also die alte
+Firmware-Version behalten, wenn Sie ganz einfach die neueste stabile installieren können? Es gibt also keinen
+Grund, Ihren ToM+ veraltet zu lassen, denn das Software-Upgrade ist \textbf{für immer kostenlos}
+und bereitet viel Freude und Spaß beim Ausprobieren neuer Funktionen. Kurz gesagt: Ich persönlich
+rate Ihnen, Ihren ToM+ aktuell und damit sicherer zu halten.\\
 
-Alle älteren Firmware-Versionen sind weiterhin im Twizy-Forum im ToM-Bereich (\url{https://www.twizy-forum.de/twiz-o-meter}) unter den Themen \textit{„[Twiz o'meter] Update auf Firmware x.x“} verfügbar. Tatsächlich erlaubt ToM+ bei Bedarf auch Downgrades.
+Alle älteren Firmware-Versionen sind weiterhin im Twizy-Forum im ToM-Bereich verfügbar
+(\url{https://www.twizy-forum.de/twiz-o-meter}), in den Themen \textit{„[Twiz o'meter] Update to
+firmware x.x“}. ToM+ erlaubt nämlich bei Bedarf auch Downgrades.
 
 \subsection{Was brauche ich für das Update?}
 
-In den folgenden Abschnitten wird eine alternative Methode zum Aktualisieren beschrieben, die im Vergleich zur bereits in Abschnitt~\ref{sec:web_ota_update} besprochenen OTA-Methode deutlich zeitaufwendiger ist. Ich persönlich \textbf{empfehle die OTA-Methode}, da sie sicherer und einfacher durchzuführen ist, wenn man sich nicht besonders gut mit IT und Embedded Systems auskennt.\\
+In den nächsten Abschnitten wird eine alternative Update-Methode beschrieben, die viel
+zeitaufwendiger ist als die bereits in Abschnitt~\ref{sec:web_ota_update} besprochene OTA-Methode.
+Ich persönlich \textbf{empfehle die OTA-Methode}, weil sie sicherer und einfacher ist, wenn Sie sich
+nicht wirklich mit IT und eingebetteten Systemen auskennen.\\
 
-Wenn du dennoch davon überzeugt bist, die ToM+-Firmware mit der zweiten Methode zu aktualisieren, benötigst du ein paar Dinge, um das Update erfolgreich abzuschließen. Allererst benötigst du einen Computer; sowohl Desktop-PCs als auch Laptops sind für diese Aufgabe bestens geeignet.
+Wenn Sie die Firmware von ToM+ trotzdem mit der zweiten Methode aktualisieren möchten, brauchen Sie
+ein paar Dinge, damit das Update gelingt. Zuallererst
+brauchen Sie einen Computer; sowohl Desktop-PCs als auch Laptops eignen sich gut dafür.
 
-Später werden wir sehen, wie du ToM+ mit dem Computer verbindest, um die neuen Update-Dateien darauf zu übertragen. Das zweite, was du besorgen musst, ist ein Micro-USB-Kabel – dasselbe, das gewöhnlich für aufladbare Geräte und ältere Smartphones verwendet wird. Zudem benötigst du eine microSD-Karte mit einer Speicherkapazität zwischen 8 und 32 GB.~Beispiele sind auf den Fotos unten zu sehen. Und natürlich benötigst du dein ToM+!
+Später sehen wir, wie man ToM+ mit dem Computer verbindet, um die neuen
+Update-Dateien zu übertragen. Als Zweites brauchen Sie ein Micro-USB-Kabel, also
+das Kabel, das meist für aufladbare Geräte und ältere Smartphones verwendet wird. Außerdem
+brauchen Sie eine microSD-Karte mit einer Speicherkapazität zwischen 8 und 32 GB.~Beispiele
+sehen Sie auf den Fotos unten. Und natürlich brauchen Sie Ihren ToM+!
 
 \begin{figure}[H]
     \centering
@@ -29,7 +49,11 @@ Später werden wir sehen, wie du ToM+ mit dem Computer verbindest, um die neuen 
 \subsection{Wie sehen die Update-Dateien aus?}
 \label{sec:update_files}
 
-Bevor du die Firmware aktualisierst, musst du natürlich die ZIP-Datei der gewünschten Version aus dem Twizy-Forum (wieder unter \url{https://www.twizy-forum.de/twiz-o-meter}) herunterladen.~Wahrscheinlich musst du dich im Forum registrieren, um Firmware-Dateien und Bilder zu sehen und herunterzuladen. Es ist eine wirklich tolle und aktive Community, daher empfehle ich ohnehin, Mitglied zu werden. Nach dem Entpacken der Dateien in den Ordner solltest du Folgendes erhalten:
+Vor dem Firmware-Update müssen Sie natürlich aus dem Twizy-Forum
+(wieder \url{https://www.twizy-forum.de/twiz-o-meter}) das ZIP der gewünschten Version herunterladen.~Sie
+müssen sich wahrscheinlich im Forum registrieren, um Firmware-Dateien und
+Bilder sehen und herunterladen zu können. Es ist eine wirklich tolle und aktive Community, ich empfehle also ohnehin, Mitglied zu werden.
+Nach dem Entpacken der Dateien in den Ordner sollten Sie Folgendes erhalten:
 
 \begin{figure}[H]
     \centering
@@ -37,63 +61,102 @@ Bevor du die Firmware aktualisierst, musst du natürlich die ZIP-Datei der gewü
     \caption{Dateiliste des Firmware-Release-Ordners.}
 \end{figure}
 
-Zuerst bemerken wir eine Textdatei namens \textit{changeLog23.txt}, mit der die hinzugefügten Funktionen und behobenen Fehler der neuesten Firmware-Version nachverfolgt werden. Lies sie durch, wenn du neugierig bist, was es Neues gibt, oder wenn du zusätzliche Hilfe beim Update-Vorgang benötigst.\\
+Zuerst sehen wir eine Textdatei, \textit{changeLog23.txt}, in der
+die neuen Funktionen und behobenen Fehler der neuesten Firmware-Version festgehalten sind. Lesen Sie sie, wenn Sie
+wissen möchten, was neu ist, oder wenn Sie zusätzliche Hilfe beim Update brauchen.\\
 
-Als Nächstes gibt es zwei Ordner, die das \textbf{LCD-Display-Firmware}-Update im \textit{.tft}-Format enthalten. \textbf{Wähle die Version}, die für dein Gerät gemacht ist: den ersten Ordner, wenn du ein ToM+ oder ein BigToM hast (was ein größeres Display bedeutet), oder den anderen, wenn du ein traditionelles ToM hast oder das Twin ToM (kleinerer Bildschirm) aktualisieren möchtest. Dies ist ein entscheidender Schritt, da neue Icons und Grafiken sonst nicht zu deiner Displaygröße passen.\\
+Als Nächstes gibt es zwei Ordner mit dem Update der \textbf{LCD-Display-Firmware} im Format \textit{.tft}.
+\textbf{Wählen Sie die Version} für Ihr Gerät: den ersten Ordner, wenn Sie einen ToM+ oder einen
+BigToM haben (also ein größeres Display), den anderen, wenn Sie einen klassischen ToM haben oder
+den Twin ToM (kleineres Display) aktualisieren möchten. Dieser Schritt ist
+entscheidend, sonst passen die neuen Symbole und Grafiken nicht zur Größe Ihres Displays.\\
 
-Die letzte Datei ist die Binärdatei \textit{ESP32\_Fw23.bin} für das \textbf{Blackbox-Update}. Stelle sicher, dass du alle diese Dateien hast, da du sie in den nächsten Schritten benötigst.
+Die letzte ist die Binärdatei \textit{ESP32\_Fw23.bin} für das \textbf{Update der Black Box}.
+Achten Sie darauf, alle diese Dateien zu haben, denn Sie brauchen sie in den nächsten Schritten.
 
 \subsection{Was sollte ich vor dem Update wissen?}
 
-Bereiten wir nun unser ToM+ auf das Update vor, indem wir den \textbf{Schalter an der Blackbox auf OFF stellen}. Stelle sicher, dass er ausgeschaltet ist (\textit{d.\,h. Symbol 0 auf dem Schalter}), da du andernfalls schwerwiegende Probleme am ToM+ verursachen wirst.
+Bereiten wir nun unseren ToM+ auf das Update vor, indem wir an der
+Black Box \textbf{den Schalter auf OFF stellen}. Achten Sie darauf, ihn auszuschalten (\textit{d. h. Symbol 0 am Schalter}), sonst
+verursachen Sie mit Sicherheit ernste Probleme an ToM+.
 
-Wenn dein Twizy also noch mit eingestecktem Schlüssel eingeschaltet ist, schalte ihn einfach komplett aus und ziehe den Zündschlüssel ab. Nach diesen einfachen Schritten bist du bereit für den Update-Vorgang. Denke jedoch daran, den in der Anleitung beschriebenen Schritten strikt zu folgen. Gehe nicht nach Gefühl vor, da du sonst riskierst, dein Gerät dauerhaft zu unbrauchbar zu machen.\\
+Wenn Ihr Twizy also noch mit steckendem Schlüssel eingeschaltet ist, schalten Sie ihn einfach ganz aus
+und ziehen Sie den Zündschlüssel ab. Nach diesen einfachen Schritten sind Sie bereit für den Update-Vorgang,
+aber denken Sie daran, die in der Anleitung beschriebenen Schritte genau zu befolgen. Gehen Sie
+nicht nach Gefühl vor, sonst riskieren Sie, Ihr Gerät dauerhaft unbrauchbar zu machen.\\
 
-Der Aktualisierungsvorgang ist recht einfach, und du musst sowohl die LCD-Firmware als auch die der Blackbox in genau dieser Reihenfolge aktualisieren. Wie das geht, sehen wir im nächsten Abschnitt.
+Das Upgrade ist recht einfach: Sie müssen sowohl die LCD-Firmware
+als auch die der Black Box aktualisieren, und zwar in genau dieser Reihenfolge. Wie das geht, sehen wir im nächsten Abschnitt.
 
 
 
-\section{Aktualisieren der LCD-Firmware}
+\section{Update der LCD-Firmware}
 
-Das LCD-Display ist eines der wesentlichen Bauteile von ToM+, wie in den ersten beiden Kapiteln besprochen wurde, und muss aus diesem Grund ebenfalls aktualisiert werden. Neue Firmware bedeutet neue Icons und andere Layouts. Um die neuen Daten aufzuspielen, ist es unerlässlich, eine kleine \textbf{microSD-Karte} zu verwenden. Der SD-Kartensteckplatz des ToM+ befindet sich unter dem Display. Daher musst du es möglicherweise vorübergehend aus dem Handschuhfach nehmen, um besser daran arbeiten zu können, oder es einfach nach hinten kippen, um die Öffnung zu sehen.
+Das LCD-Display ist einer der wesentlichen Teile von ToM+, wie in den ersten
+beiden Kapiteln besprochen, und muss daher ebenfalls aktualisiert werden. Neue Firmware
+bedeutet neue Symbole und andere Layouts, und um diese aufzuspielen,
+ist eine kleine \textbf{microSD-Karte} unverzichtbar. Der SD-Kartensteckplatz
+von ToM+ befindet sich unter dem Display; Sie müssen es daher eventuell vorübergehend aus dem
+Handschuhfach nehmen, um besser daran arbeiten zu können, oder es einfach nach hinten kippen, dann
+sehen Sie die Öffnung.
 
 \subsection{Vorbereiten der microSD-Karte}
 
-Leider funktionieren nicht alle microSD-Karten mit dem Display, insbesondere neuere, die für Kameras entwickelt wurden. Bisher habe ich jedoch Class 10 HC-Karten von 8 bis 32 GB getestet, und diese scheinen gut zu funktionieren. Du kannst es aber gerne mit deiner eigenen Speicherkarte versuchen und prüfen, ob sie funktioniert.\\
+Leider funktionieren nicht alle microSD-Karten mit dem Display, vor allem neuere
+für Kameras, aber bisher habe ich Karten der Klasse 10 HC mit 8 bis 32 GB getestet, und sie
+scheinen gut zu funktionieren. Probieren Sie aber ruhig Ihre eigene Speicherkarte aus.\\
 
-Nachdem wir eine microSD-Karte ausgewählt haben, die eine Speicherkapazität \textbf{zwischen 8 und 32 GB} besitzen muss, müssen wir die LCD-Firmware darauf kopieren. Bevor wir die Datei darauf kopieren, müssen wir sicherstellen, dass sich keine anderen Dateien darauf befinden, da das Upgrade sonst nicht funktioniert.
+Nachdem wir eine microSD-Karte gewählt haben, die eine Speicherkapazität \textbf{zwischen 8
+und 32 GB} haben muss, müssen wir die LCD-Firmware darauf kopieren. Bevor wir die Datei
+kopieren, müssen wir sicherstellen, dass keine anderen Dateien darauf sind, sonst funktioniert das Upgrade nicht.
 
-Verschiebe daher alle Dateien auf deinen Computer und formatiere die microSD-Karte im \textbf{FAT32-Format}, wie ich es im Screenshot hier getan habe. Klicke dazu mit der rechten Maustaste auf das Kartensymbol in deinem Datei-Explorer und wähle die Option \textbf{„Formatieren…“} aus dem Kontextmenü.
+Verschieben Sie also alle Dateien auf Ihren Computer und formatieren Sie die microSD-Karte im \textbf{FAT32-Format},
+wie ich es im Screenshot hier getan habe. Klicken Sie dazu im Datei-Explorer auf das Kartensymbol
+und wählen Sie im Kontextmenü die Option \textbf{„Format“}.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.7\textwidth]{figures/forma_sd_steps.png}
-    \caption{Schritte zum Formatieren der microSD-Karte in FAT32.}
+    \caption{Schritte zum Formatieren der microSD in FAT32.}
 \end{figure}
 
-Wie im Bild gezeigt, wähle das Dateisystem \textbf{FAT32}, aktiviere die Option \textbf{„Schnellformatierung“} und drücke die Schaltfläche \textbf{„Starten“}, um den Vorgang zu beginnen. Warte, bis der Vorgang abgeschlossen ist, und kopiere dann die \textit{.tft}-Datei aus dem ZIP-Ordner des Firmware-Releases, das du installieren möchtest, auf die Karte.
+Wählen Sie wie im Bild gezeigt das Dateisystem \textbf{FAT32}, kreuzen Sie dann die Option
+\textbf{„Quick Format“} an und klicken Sie auf die Schaltfläche \textbf{„Start“}, um den
+Vorgang zu starten. Warten Sie, bis er abgeschlossen ist, und kopieren Sie dann die \textit{.tft}-Datei
+der Firmware-Version, die Sie installieren möchten, aus dem Update-ZIP-Ordner.
 
 
 \subsection{Einsetzen der microSD-Karte}
 
-Jetzt sind wir bereit, die microSD-Karte in den Steckplatz des LCD-Displays einzusetzen. Es kann hilfreich sein, eine Spitzzange zu verwenden, um die microSD-Karte vorsichtig einzuführen. Dies stellt sicher, dass du den internen SD-Kartensteckplatz genau triffst.\\
+Jetzt können wir die microSD-Karte in den Steckplatz des LCD-Displays einsetzen. Dabei kann
+eine Spitzzange helfen, um die microSD-Karte vorsichtig einzuführen. So
+treffen Sie sicher den inneren SD-Kartensteckplatz.\\
 
-\textbf{WICHTIG!} Die microSD-Karte passt nur in einer Richtung in den Steckplatz: Die Kontaktseite muss zur Bildschirmoberfläche zeigen, wie im Bild dargestellt. Wenn sie nicht passt, wende keine Gewalt an! Versuche, sie umzudrehen.
+\textbf{DENKEN SIE DARAN!} Die microSD-Karte passt nur in einer Richtung in den Steckplatz, mit der
+Kontaktseite zur Displayoberfläche, wie im Bild gezeigt. Passt sie nicht, wenden Sie keine Gewalt an!
+Versuchen Sie es mit der anderen Seite.
 
-Nachdem die microSD-Karte in den internen Steckplatz eingeführt wurde, drücke sie langsam in das Gehäuse, bis du ein „Klick“-Geräusch hörst. Das bedeutet, dass du die Zange sicher entfernen kannst, ohne dass die Karte im Gehäuse verloren geht.
+Ist die microSD-Karte im inneren Steckplatz, schieben Sie sie langsam in das
+Gehäuse, bis Sie ein „Klick“ hören. Dann können Sie die Zange sicher entfernen,
+ohne die Karte im Gehäuse zu verlieren.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.6\textwidth]{figures/sd_insert.jpg}
-    \caption{microSD-Karte in die Öffnung des Displays einsetzen.}
+    \caption{microSD in die Öffnung des Displays einsetzen.}
 \end{figure}
 
 
-\subsection{Der Ablauf des Updates}
+\subsection{Der Update-Ablauf}
 
-Sobald die microSD-Karte eingesetzt ist, können wir mit dem Update-Ablauf fortfahren. Gehen wir nun zurück zum Twizy und schließen das Display wieder an die Blackbox an. Schalte dann das Display über den Schalter an der Blackbox ein (\textit{d.\,h. Symbol 1 auf dem Schalter}) und schalte erst danach deinen Twizy mit dem Zündschlüssel ein.
+Sobald die microSD eingesetzt ist, können wir mit dem Update fortfahren. Gehen wir nun
+zurück zu unserem Twizy und schließen das Display wieder an die Black Box an. Schalten Sie dann das
+Display mit dem Schalter an der Black Box ein (\textit{d. h. Symbol 1 am Schalter}) und
+erst danach Ihren Twizy mit dem Zündschlüssel.
 
-Warte, bis das LCD-Display den Aktualisierungsvorgang startet und der Fortschritt in Prozent angezeigt wird, wie in der Abbildung unten dargestellt (sowohl für das ToM+- als auch für das ToM-Display). Der Kopiervorgang von der microSD-Karte dauert in der Regel etwa eineinhalb Minuten.
+Warten Sie, bis das LCD-Display den Update-Vorgang startet und Sie die Fortschrittsanzeige
+in Prozent sehen, wie in der Abbildung unten (sowohl beim ToM+- als auch beim ToM-Display).
+Das Kopieren von der microSD dauert in der Regel bis zu anderthalb Minuten.
 
 \begin{figure}[ht]
     \centering
@@ -101,44 +164,62 @@ Warte, bis das LCD-Display den Aktualisierungsvorgang startet und der Fortschrit
     \begin{subfigure}[t]{0.48\textwidth}
         \centering
         \includegraphics[width=\linewidth]{figures/update_screen_lcd.jpg}
-        \caption{ToM+-Display-Update.}
+        \caption{Update des ToM+-Displays.}
     \end{subfigure}
     \hfill
     \begin{subfigure}[t]{0.48\textwidth}
         \centering
         \includegraphics[width=\linewidth]{figures/copy_sd_card.png}
-        \caption{ToM-Display-Update.}
+        \caption{Update des ToM-Displays.}
     \end{subfigure}
 \end{figure}
 
-Sobald die Aktualisierung der LCD-Firmware erfolgreich abgeschlossen ist, siehst du diesen Bildschirm mit der Meldung \textbf{„Update Succeeded!“}. Nach dem Update das Gerät \textbf{NICHT} mit eingesteckter microSD-Karte einschalten! Jetzt können wir das Auto ausschalten und ToM+ über den Schalter an der Blackbox wieder auf OFF schalten.
+Ist das Update der LCD-Firmware erfolgreich abgeschlossen, sehen Sie diesen
+Bildschirm mit der Meldung \textbf{„Update Succeeded!“}. Schalten Sie nach dem Update \textbf{NICHT}
+mit eingesetzter microSD ein! Jetzt können wir das Fahrzeug ausschalten und
+ToM+ mit dem Schalter an der Black Box wieder auf OFF stellen.
 
-Entferne dann die microSD-Karte, während das gesamte System ausgeschaltet ist, womit das LCD-Update abgeschlossen ist. \textbf{WICHTIG!} Wenn du die Karte entfernst, während ToM+ eingeschaltet ist, wirst du das Gerät dauerhaft unbrauchbar machen! Fahren wir danach, ohne den Zustand des Gesamtsystems zu verändern, mit dem Blackbox-Update fort, wie im nächsten Abschnitt beschrieben.
+Entfernen Sie dann die microSD-Karte, während das ganze System ausgeschaltet und das LCD-Update
+abgeschlossen ist. \textbf{DENKEN SIE DARAN!} Wenn Sie die Karte bei eingeschaltetem ToM+ entfernen,
+machen Sie das Gerät dauerhaft unbrauchbar! Fahren Sie danach, ohne den Zustand des
+Gesamtsystems zu ändern, mit dem Update der Black Box fort, wie im nächsten Abschnitt gezeigt.
 
 
 
-\section{Aktualisieren der Blackbox-Firmware (Windows)}
+\section{Update der Black-Box-Firmware (Windows)}
 
-Die Blackbox ist die zweite wesentliche Komponente von ToM+ und bildet das Gehirn des gesamten Systems. Wenn wir nur das Display aktualisieren, weiß die Blackbox nicht, wofür die neuen Icons gedacht sind, was zu Kommunikationsfehlern führt.
+Die Black Box ist die zweite wesentliche Komponente von ToM+ und das Gehirn des
+ganzen Systems. Wenn wir nur das Display aktualisieren, weiß die Black Box nicht, wofür
+die neuen Symbole gedacht sind, und es kommt zu Unstimmigkeiten in der Kommunikation.
 
-Daher ist es entscheidend, die neue Firmware auch auf der Hauptplatine von ToM+ zu installieren. Dazu benötigen wir die microSD-Karte nicht mehr, sondern verwenden das zuvor vorbereitete Micro-USB-Kabel und den Computer. Wir werden die Firmware direkt auf das ESP32-Board flashen, um die neue Software zu installieren.
+Deshalb ist es entscheidend, die neue Firmware auch auf die Hauptplatine von ToM+ zu bringen. Dafür
+brauchen wir die microSD-Karte nicht mehr, sondern das zuvor bereitgelegte Micro-USB-Kabel
+und den Computer. Wir flashen die Firmware nämlich direkt auf
+die ESP32-Platine, um die neue Software aufzuspielen.
 
 
 \subsection{Vorbereiten des Computers}
 
-Bevor wir das Kabel an den Computer anschließen, müssen wir einige Programme installieren, damit alles ordnungsgemäß funktioniert. Das \textbf{ESP32-Board} benötigt Treiber, um vom Betriebssystem erkannt zu werden. Wir laden diese direkt von der offiziellen Website herunter.
+Bevor wir das Kabel an den Computer anschließen, müssen wir einige Programme installieren, damit
+alles richtig funktioniert. Die \textbf{ESP32-Platine} braucht Treiber, damit sie vom
+Betriebssystem erkannt wird; wir laden sie direkt von der offiziellen Website herunter.
 
-Auf der Download-Seite der \href{https://www.silabs.com/software-and-tools/usb-to-uart-bridge-vcp-drivers?tab=downloads}{Silicon Labs-Website} müssen wir unsere Betriebssystemversion auswählen, wie im Screenshot unten zu sehen ist.
+Auf der Download-Seite der \href{https://www.silabs.com/software-and-tools/usb-to-uart-bridge-vcp-drivers?tab=downloads}{Silicon-Labs-Website}
+wählen wir unsere Betriebssystemversion, wie im Screenshot unten zu sehen.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{figures/driver_download.png}
-    \caption{Treiber-Downloadseite bei Silicon Labs.}
+    \caption{Treiber-Download-Seite bei Silicon Labs.}
 \end{figure}
 
-Da dieser Abschnitt der Anleitung speziell für Windows-Betriebssysteme gilt, laden wir das Paket \textit{„CP210x Windows Drivers“} herunter, indem wir auf den im Bild oben gelb markierten Link klicken.
+Da dieser Abschnitt der Anleitung für alle Windows-Betriebssysteme gilt, laden wir
+das Paket \textit{„CP210x Windows Drivers“} über den im Bild oben gelb markierten
+Link herunter.
 
-Die heruntergeladene Datei ist ein ZIP-Ordner, der gewöhnlich \textit{„CP210x\_Windows\_Drivers.zip“} heißt und in dem sich einige Ordner und Dateien befinden. Im Screenshot unten sind alle üblicherweise im ZIP-Ordner enthaltenen Dateien aufgelistet.
+Die heruntergeladene Datei ist ein ZIP-Ordner, meist \textit{„CP210x\_Windows\_Drivers.zip“} genannt,
+in dem sich einige Ordner und Dateien befinden. Im Screenshot unten
+sind alle üblicherweise im ZIP-Ordner enthaltenen Dateien aufgeführt.
 
 \begin{figure}[H]
     \centering
@@ -146,9 +227,14 @@ Die heruntergeladene Datei ist ein ZIP-Ordner, der gewöhnlich \textit{„CP210x
     \caption{Inhalt des Treiber-ZIP-Ordners.}
 \end{figure}
 
-Entpacke alle Dateien in einen temporären Ordner auf deinem Desktop. Nun ist es wichtig, die richtige \textit{„.exe“}-Datei für die Installation der Treiber auszuführen. Wenn dein Betriebssystem 64-Bit ist (bei den meisten Computern), führst du die Datei \textit{CP210xVCPInstaller\_x64.exe} aus, andernfalls ist die zweite \textit{„.exe“}-Datei die passende, wie im Bild gezeigt.
+Entpacken Sie alle Dateien in einen beliebigen Ordner auf Ihrem Desktop. Jetzt ist es wichtig,
+die richtige \textit{„.exe“}-Datei zu starten, um die Treiber zu installieren. Ist Ihr
+Betriebssystem 64-Bit (bei den meisten Computern), starten Sie die Datei \textit{CP210xVCPInstaller\_x64.exe},
+andernfalls ist die zweite \textit{„.exe“}-Datei die richtige, wie im Bild gezeigt.
 
-Stelle sicher, dass du die ausführbare Datei mit Administratorrechten startest, indem du mit der rechten Maustaste darauf klickst und die Option \textbf{„Als Administrator ausführen“} wählst. Falls du dazu aufgefordert wirst, erlaube dem Programm, Administratoraktionen auf deinem Computer auszuführen, da der Treiber-Installationsprozess sonst nicht startet.
+Starten Sie die ausführbare Datei unbedingt mit Administratorrechten: Rechtsklick darauf und
+Option \textbf{„Run as Administrator“} wählen. Erlauben Sie dem Programm bei Nachfrage,
+Administratorvorgänge auf Ihrem Computer auszuführen, sonst startet die Treiberinstallation nicht.
 
 \begin{figure}[ht]
     \centering
@@ -156,47 +242,75 @@ Stelle sicher, dass du die ausführbare Datei mit Administratorrechten startest,
     \begin{subfigure}[t]{0.48\textwidth}
         \centering
         \includegraphics[width=\linewidth]{figures/wizard_step1.png}
-        \caption{Erster Schritt: „Weiter“ drücken.}
+        \caption{Erster Schritt: „Next“ klicken.}
     \end{subfigure}
     \hfill
     \begin{subfigure}[t]{0.48\textwidth}
         \centering
         \includegraphics[width=\linewidth]{figures/wizard_step2.png}
-        \caption{Zweiter Schritt: „Akzeptieren“ und „Weiter“.}
+        \caption{Zweiter Schritt: „Accept“ und „Next“.}
     \end{subfigure}
 \end{figure}
 
-Sobald das Installationsprogramm startet, siehst du ein Fenster wie das auf der linken Seite. Dies ist ein Assistent zur Installation der Treiber, die erforderlich sind, damit dein Computer die Blackbox erkennt. Drücke nun die Schaltfläche \textbf{„Weiter“}, wie hier gezeigt, um den Vorgang zu starten.\\
+Sobald das Installationsprogramm startet, sehen Sie ein Fenster wie links abgebildet. Das ist ein
+Assistent zur Installation der Treiber, die Sie brauchen, damit Ihr Computer die Black Box
+erkennt. Klicken Sie nun wie gezeigt auf die Schaltfläche \textbf{„Next“}, um den Vorgang zu starten.\\
 
-Das nächste Fenster, das du voraussichtlich sehen wirst, ist das auf der rechten Seite. Hier musst du die Lizenz akzeptieren, indem du die erste Option \textbf{„Lizenz akzeptieren“} auswählst. Anschließend kannst du auf die Schaltfläche \textbf{„Weiter“} drücken und das Kopieren der Treiber in den richtigen Systemordner starten: Warte, bis der Kopiervorgang abgeschlossen ist.
+Das nächste Fenster sieht vermutlich aus wie rechts abgebildet. Hier
+müssen Sie die Lizenz akzeptieren, indem Sie die erste Option \textbf{„Accept the license“} wählen. Dann
+können Sie wie gezeigt auf die Schaltfläche \textbf{„Next“} klicken; das Kopieren der Treiber
+in den richtigen Systemordner beginnt: Warten Sie, bis es abgeschlossen ist.
 
-Wenn das Kopieren beendet ist, ist die Installation der CP210X-Treiber abgeschlossen und du kannst die Blackbox sicher an deinen Computer anschließen. Drücke nun die Schaltfläche \textbf{„Fertigstellen“}, um das Fenster zu schließen.\\
+Nach dem Kopieren ist die Installation der CP210X-Treiber abgeschlossen, und Sie können
+die Black Box gefahrlos an Ihren Computer anschließen. Klicken Sie nun auf die Schaltfläche \textbf{„Finish“},
+um das Fenster zu schließen.\\
 
-Stelle vor allen weiteren Schritten sicher, dass der Schalter an der ToM+-Blackbox auf OFF steht (\textit{d.\,h. Symbol 0 auf dem Schalter}). Der Twizy muss ebenfalls ausgeschaltet sein, denn wenn du versuchst, das Kabel an deinen PC anzuschließen, während ToM+ noch vom Fahrzeug mit Strom versorgt wird, vermischst du die Stromversorgungen (5V und 12V), was ToM+ definitiv beschädigen würde.
+Bevor Sie irgendetwas tun, vergewissern Sie sich, dass der Schalter an der Black Box von ToM+ auf
+OFF steht (\textit{d. h. Symbol 0 am Schalter}). Auch der Twizy muss ausgeschaltet sein,
+denn wenn Sie das Kabel an Ihren PC anschließen, während ToM+ noch vom
+Fahrzeug versorgt wird, mischen Sie Stromversorgungen (5V und 12V), und ToM+ ist definitiv hinüber.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.6\textwidth]{figures/black_box.jpg}
-    \caption{Die Komponenten der Blackbox.}\label{fig:black_box_labels}
+    \caption{Die Komponenten der Black Box.}\label{fig:black_box_labels}
 \end{figure}
 
-Die Blackbox verfügt auf der Rückseite über einen kleinen Micro-USB-Anschluss, wie im Bild oben zu sehen ist. Schließe also die Micro-USB-Seite des Kabels an die Blackbox an. Verbinde danach die USB-Seite des Kabels mit einem freien USB-Anschluss deines Computers.
+Die Black Box hat auf der Rückseite einen kleinen Micro-USB-Anschluss, wie
+im Bild oben zu sehen. Verbinden Sie also die Micro-USB-Seite des Kabels mit der Black Box.
+Stecken Sie danach die USB-Seite des Kabels in einen freien USB-Anschluss Ihres Computers.
 
-\textbf{WICHTIG!} Beide Seiten des Kabels passen nur in einer Richtung in die entsprechenden Buchsen. Wende daher keine Gewalt an, da du sonst den Anschluss des ToM+ oder deines Computers beschädigen könntest. Versuche, den Stecker umzudrehen, und prüfe, ob es so passt.\\
+\textbf{DENKEN SIE DARAN!} Beide Kabelenden passen nur in einer Richtung in die jeweiligen
+Buchsen; wenden Sie also keine Gewalt an, sonst riskieren Sie, die Buchse von ToM+ oder die Ihres Computers zu beschädigen.
+Versuchen Sie es mit der anderen Seite.\\
 
-Nun sollte der Computer das ESP32-Board der Blackbox erkennen, sofern du die Treiber ordnungsgemäß installiert hast. Um dies zu überprüfen, suche auf deinem PC nach der App \textbf{„Geräte-Manager“} und starte sie.
+Jetzt sollte der Computer die ESP32-Platine der Black Box erkennen, sofern Sie die
+Treiber richtig installiert haben. Um das zu prüfen, suchen Sie auf Ihrem PC die App \textbf{„Device Manager“}
+(Geräte-Manager) und starten Sie sie.
 
-Nun sollte sich ein Fenster öffnen, das wie in der Abbildung unten aussieht. Suche die Zeile \textbf{„Anschlüsse (COM \& LPT)“} mit dem Steckersymbol und doppelklicke darauf, um die Liste aller seriellen Geräte zu öffnen. Suche, wie im Screenshot gezeigt, nach \textit{„Silicon Labs CP210x to UART Bridge (COMx)“} und notiere dir die COM-Nummer (im Beispiel \textbf{COM8}). Diese Nummer wird im nächsten Schritt benötigt, damit der PC weiß, wohin die neue Firmware-Version hochgeladen werden soll. Setzen wir diesen Vorgang fort\ldots
+Es sollte sich ein Fenster öffnen, das aussieht wie in der Abbildung
+unten. Suchen Sie die Zeile \textbf{„Ports“} mit einem Steckersymbol und doppelklicken Sie darauf, um
+die Liste aller seriellen Geräte zu öffnen. Suchen Sie wie im Screenshot nach \textit{„Silicon Labs
+CP210x to UART Bridge (COMx)“} und notieren Sie die COM-Nummer, im Beispiel
+\textbf{COM8}. Diese Nummer brauchen wir im nächsten Schritt, um dem PC mitzuteilen,
+wohin die neue Firmware-Version geladen werden soll. Machen wir weiter\ldots
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{figures/device_manager.png}
-    \caption{Geräte-Manager UART serielle Schnittstelle (COM8).}
+    \caption{Serieller UART-Port im Geräte-Manager (COM8).}
 \end{figure}
 
-Besuche die \href{https://www.espressif.com/en/support/download/other-tools}{offizielle ESP32-Website}, um ein Tool herunterzuladen, das wir zum Flashen der Firmware auf unsere Blackbox-Platine benötigen. Suche nach \textbf{„Flash Download Tools“} und drücke die Schaltfläche wie im Bild gezeigt. Suche dann auf der Seite nach den \textit{„Flash Download Tools“} mit dem Speichern-Symbol und klicke darauf.
+Besuchen Sie die \href{https://www.espressif.com/en/support/download/other-tools}{offizielle ESP32-Website},
+um ein Tool herunterzuladen, mit dem wir die Firmware auf die Platine der Black Box flashen.
+Suchen Sie \textbf{„Flash Download Tools“} und klicken Sie wie im Bild gezeigt auf die Schaltfläche.
+Suchen Sie dann auf der Seite die \textit{„Flash Download Tools“} mit dem Speichersymbol und klicken Sie darauf.
 
-Dadurch wird ein ZIP-Ordner namens \textit{„flash\_download\_tool\_x.x.x.zip“} heruntergeladen, wobei die „x“-Symbole durch die Versionsbezeichnung ersetzt werden (in diesem Beispiel \textbf{V3.9.11}). Beim Öffnen des heruntergeladenen ZIP-Ordners wirst du feststellen, dass sich darin ein weiterer Ordner befindet. Entpacke diesen auf deinen Desktop oder an einen beliebigen Ort und öffne ihn. Die darin enthaltenen Dateien entsprechen in der Regel den im Screenshot unten aufgelisteten.
+Es wird ein ZIP-Ordner namens \textit{„flash\_download\_tool\_x.x.x.zip“} heruntergeladen,
+wobei die „x“ durch die Versionsbezeichnung ersetzt sind, in diesem Beispiel \textbf{V3.9.11}.
+Wenn Sie den heruntergeladenen ZIP-Ordner öffnen, sehen Sie darin einen weiteren Ordner.
+Entpacken Sie diesen auf Ihren Desktop oder an einen beliebigen Ort und öffnen Sie ihn. Die darin
+enthaltenen Dateien sind üblicherweise die im Screenshot unten aufgeführten.
 
 \begin{figure}[H]
     \centering
@@ -204,26 +318,41 @@ Dadurch wird ein ZIP-Ordner namens \textit{„flash\_download\_tool\_x.x.x.zip�
     \caption{Inhalt des Flash-Tools-ZIP-Ordners.}
 \end{figure}
 
-Wähle die Datei \textit{„flash\_download\_tool\_3.9.11.exe“} (oder die entsprechende heruntergeladene Version) aus und führe sie mit Administratorrechten aus, indem du mit der rechten Maustaste auf die Datei klickst und die Option \textbf{„Als Administrator ausführen“} wählst. Falls du dazu aufgefordert wirst, erlaube der ausführbaren Datei die Durchführung von Aktionen auf deinem Computer.\\
+Wählen Sie die Datei \textit{„flash\_download\_tool\_3.9.11.exe“}
+oder die von Ihnen heruntergeladene Version und starten Sie sie mit Administratorrechten: Rechtsklick
+auf die Datei und Option \textbf{„Run as Administrator“} wählen.
+Erlauben Sie der ausführbaren Datei bei Nachfrage, Vorgänge auf Ihrem Computer auszuführen.\\
 
-Sobald das Programm gestartet ist, sollte sich ein Terminal-Fenster öffnen, das nach einigen Sekunden die Benutzeroberfläche startet. Sie sollte so aussehen wie im ersten Beispiel hier gezeigt. Du musst den \textbf{„ChipType“} auf \textit{„ESP32“} ändern, wie im zweiten Schritt unten dargestellt. Lass den Rest unverändert und drücke die Schaltfläche \textbf{„OK“}.
+Nach dem Start des Programms sollte sich ein Terminalfenster öffnen, das
+nach einigen Sekunden die Benutzeroberfläche startet. Sie sollte aussehen wie die erste
+im Beispiel hier. Sie müssen \textbf{„ChypType“} auf \textit{„ESP32“} ändern,
+wie im zweiten Schritt unten gezeigt. Lassen Sie den Rest unverändert und klicken Sie auf \textbf{„OK“}.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.85\textwidth]{figures/launching_flashtool.png}
-    \caption{ESP32-Hauptplatine im Auswahldialog auswählen.}
+    \caption{ESP32-Hauptplatine im Auswahlfeld wählen.}
 \end{figure}
 
 
-\subsection{Der Ablauf des Updates}
+\subsection{Der Update-Ablauf}
 
-Sobald du die Schaltfläche \textbf{„OK“} drückst, öffnet sich ein Fenster mit dem Titel \textit{„ESP32 DOWNLOAD TOOL“}. Entpacke nun die Binärdatei (mit der Endung \textit{.bin}), die dem ToM+-Firmware-Release-ZIP beiliegt, wie in Abschnitt~\ref{sec:update_files} beschrieben.
+Sobald Sie auf \textbf{„OK“} klicken, öffnet sich ein Fenster \textit{„ESP32 DOWNLOAD TOOL“}.
+Entpacken Sie nun die Binärdatei (Endung \textit{.bin}) aus dem ZIP der ToM+-Firmware-Version,
+wie in Abschnitt~\ref{sec:update_files} besprochen.
 
-Drücke dann die im ersten Bild gezeigte Schaltfläche \textbf{„…“} und wähle den Pfad der \textit{„.bin“}-Datei aus. Sobald du das getan hast, klicke auf die Schaltfläche \textbf{„Öffnen“}, woraufhin in der ersten Zeile ein grüner Eintrag mit dem gerade bestätigten Pfad erscheint.
+Klicken Sie dann auf die im ersten Bild gezeigte Schaltfläche \textbf{„\ldots“} und wählen Sie den Pfad der \textit{„.bin“}-Datei.
+Klicken Sie danach auf \textbf{„Open“}; in der
+ersten Zeile erscheint ein grüner Eintrag mit dem eben bestätigten Pfad.
 
-Fahre fort, indem du das \textbf{Kontrollkästchen neben der ersten Zeile aktivierst}, um die Firmware auszuwählen, die du hochladen möchtest. Gib dann in das im zweiten Bild gezeigte Textfeld diese Zeichenfolge ein: \textbf{0$\times$10000} (mit vier Nullen). Dies stellt die Speicherstartadresse dar, an der die Firmware-Dateien abgelegt werden.
+Fahren Sie fort, indem Sie \textbf{das Kontrollkästchen ankreuzen} neben der ersten Zeile und so die Firmware wählen, die Sie
+hochladen möchten. Geben Sie dann in das im zweiten Bild gezeigte Textfeld diese Zeichenfolge
+ein: \textbf{0$\times$10000} (mit vier Nullen). Das ist die Startadresse
+im Speicher, ab der die Firmware-Dateien gespeichert werden.
 
-Nun folgt der letzte Konfigurationsschritt: Wähle die COM-Nummer über das Auswahlfeld in der unteren rechten Ecke. Stelle sicher, dass du den richtigen COM-Port auswählst, den wir uns zuvor im \textbf{Geräte-Manager} notiert haben.
+Nun folgt der letzte Konfigurationsschritt: Wählen Sie die COM-Nummer
+in der Liste unten rechts. Achten Sie darauf, den richtigen COM-Port zu wählen,
+nämlich den, den wir zuvor im \textbf{Device Manager} notiert haben.
 
 \begin{figure}[H]
     \centering
@@ -231,9 +360,13 @@ Nun folgt der letzte Konfigurationsschritt: Wähle die COM-Nummer über das Ausw
     \caption{Konfigurationsschritte im ESP32 Download Tool.}
 \end{figure}
 
-Starte nun das Update, indem du auf die Schaltfläche \textbf{„START“} drückst, wie im ersten Bild gezeigt. Am unteren Rand des Fensters erscheint ein grüner Fortschrittsbalken; der gesamte Vorgang dauert in der Regel ein paar Minuten.
+Starten wir nun das Update mit der Schaltfläche \textbf{„START“}, wie im ersten Bild gezeigt.
+Unten im Fenster erscheint ein grüner Fortschrittsbalken; der ganze Vorgang
+dauert in der Regel ein paar Minuten.
 
-Sobald der Upload abgeschlossen ist, siehst du die Meldung \textbf{„FINISH“} im grünen Feld in der linken unteren Ecke, wie im Bild gezeigt. Als zusätzliche Bestätigung ist der Fortschrittsbalken voll – das Update ist nun abgeschlossen.
+Nach Abschluss des Uploads sehen Sie die Meldung \textbf{„FINISH“} im grünen
+Feld unten links, wie im Bild gezeigt.
+Zur zusätzlichen Bestätigung ist der Fortschrittsbalken voll, und das Update ist fertig.
 
 \begin{figure}[H]
     \centering
@@ -241,58 +374,90 @@ Sobald der Upload abgeschlossen ist, siehst du die Meldung \textbf{„FINISH“}
     \caption{ESP32 Download Tool schließt das Update ab.}
 \end{figure}
 
-Schließe nun dieses Fenster. Anschließend kannst du das Kabel sicher von deinem PC und vom ToM+ trennen. Erst nach diesen Schritten kannst du die normale Stromversorgung des ToM+ wiederherstellen, indem du den Schalter in den Zustand 1 bringst und deinen Twizy mit dem Zündschlüssel einschaltest.
+Schließen Sie nun dieses Fenster; dann können Sie das Kabel gefahrlos von PC
+und ToM+ trennen. Erst danach dürfen Sie die normale Stromversorgung von ToM+ wiederherstellen,
+indem Sie den Schalter auf 1 stellen und Ihren Twizy mit dem Zündschlüssel einschalten.
 
-Um deine vorherigen Konfigurationen wiederherzustellen, rufe die ToM+-Einstellungsseite auf, indem du auf die drei Punkte in der oberen rechten Ecke drückst, und drücke dann die Beenden-Taste, ohne etwas zu ändern. Auf diese Weise wird die im Blackbox-Speicher gespeicherte Datenstruktur aktualisiert und deine Einstellungen sind wieder vorhanden.\\
+Um Ihre bisherigen Einstellungen wiederherzustellen, öffnen Sie die Einstellungsseite von ToM+ über
+die drei Punkte oben rechts und klicken Sie dann auf die Schaltfläche zum Verlassen, ohne
+etwas zu ändern. So wird die im Speicher der Black Box gespeicherte Datenstruktur aktualisiert,
+und Ihre Einstellungen sind wieder da.\\
 
-\textbf{Herzlichen Glückwunsch!} Du hast den gesamten Update-Vorgang abgeschlossen. Genieße nun die neue Firmware und denke daran, mir Fehler oder Probleme per privater Nachricht zu melden, eventuell mit einem beigefügten Bild.
-
+\textbf{Herzlichen Glückwunsch!} Sie haben das ganze Update abgeschlossen. Viel Spaß mit der neuen Firmware,
+und denken Sie daran, mir Fehler oder Probleme per Privatnachricht zu melden, am besten
+mit einem Bild.
 
 \clearpage
 
-\section{Aktualisieren der Blackbox (Unix)}
+\section{Update der Black Box (Unix)}
 
-Die Blackbox ist die zweite wesentliche Komponente von ToM+ und bildet das Gehirn des gesamten Systems. Wenn wir nur das Display aktualisieren, weiß die Blackbox nicht, wofür die neuen Icons gedacht sind, was zu Kommunikationsfehlern führt.
+Die Black Box ist die zweite wesentliche Komponente von ToM+ und das Gehirn des
+ganzen Systems. Wenn wir nur das Display aktualisieren, weiß die Black Box nicht, wofür
+die neuen Symbole gedacht sind, und es kommt zu Unstimmigkeiten in der Kommunikation.
 
-Daher ist es entscheidend, die neue Firmware auch auf der Hauptplatine von ToM+ zu installieren. Dazu benötigen wir die microSD-Karte nicht mehr, sondern verwenden das zuvor vorbereitete Micro-USB-Kabel und den Computer. Wir werden die Firmware direkt auf das ESP32-Board flashen, um die neue Software zu installieren.
+Deshalb ist es entscheidend, die neue Firmware auch auf die Hauptplatine von ToM+ zu bringen. Dafür
+brauchen wir die microSD-Karte nicht mehr, sondern das zuvor bereitgelegte Micro-USB-Kabel
+und den Computer. Wir flashen die Firmware nämlich direkt auf
+die ESP32-Platine, um die neue Software aufzuspielen.
 
-Stelle vor allen weiteren Schritten den Schalter der ToM+-Blackbox auf OFF (\textit{d.\,h. Symbol 0 darauf}) und schalte auch deinen Twizy aus. Dies ist ein wichtiger Schritt, der strikt befolgt werden muss, um Schäden am Gerät zu vermeiden.
+Bevor Sie irgendetwas tun, stellen Sie den Schalter der Black Box von ToM+ auf OFF (\textit{d. h. Symbol 0 darauf})
+und schalten Sie auch Ihren Twizy aus. Diesen wichtigen Schritt müssen Sie genau befolgen, um
+Schäden am Gerät zu vermeiden.
 
 \subsection{Vorbereiten des Computers}
 
-Lade den im Firmware-Release-Beitrag angehängten ToM+-Firmware-Update-Ordner herunter. Entpacke nun die im ToM+-Firmware-Release-ZIP enthaltene Binärdatei (Endung \textit{.bin}), wie in Abschnitt~\ref{sec:update_files} beschrieben. Die Datei heißt in der Regel \textit{„FwXX\_ESP32.bin“}, wobei das Symbol \textit{„XX“} durch die Versionsnummer ersetzt wird, zum Beispiel \textit{„23“}.\\
+Laden Sie den Ordner mit dem ToM+-Firmware-Update aus dem Beitrag zur Firmware-Version herunter.
+Entpacken Sie nun die Binärdatei (Endung \textit{.bin}) aus dem ZIP der ToM+-Firmware-Version,
+wie in Abschnitt~\ref{sec:update_files} besprochen.
+Die Datei darin heißt üblicherweise \textit{„FwXX\_ESP32.bin“},
+wobei \textit{„XX“} durch die Versionsnummer ersetzt ist, zum Beispiel \textit{„23“}.\\
 
-\textbf{Haftungsausschluss:} \textit{Dieser Blackbox-Vorgang wurde unter Ubuntu 20.04 getestet (hoffe, er funktioniert auch mit anderen Unix-Distributionen). Schließe die Blackbox erst an, wenn du ausdrücklich dazu aufgefordert wirst}.\\
+\textbf{Hinweis:} \textit{Dieser Vorgang für die Black Box wurde mit Ubuntu 20.04 getestet
+(hoffentlich funktioniert er auch mit anderen Unix-Distributionen). Schließen Sie die Black Box erst an,
+wenn ausdrücklich dazu aufgefordert wird}.\\
 
-Nun müssen wir das Paket esptool installieren, um die neue Firmware auf die Blackbox zu flashen. Führe dies entweder über die grafische Benutzeroberfläche der Paketverwaltung deiner Unix-Distribution aus oder mit dem entsprechenden Befehl im Terminal. Zum Beispiel \textit{„sudo apt-get esptool“}, wie im Bild gezeigt. Gib bei Aufforderung das Passwort des Sudo-Benutzers ein, drücke EINGABE und warte.
+Nun müssen wir das Paket esptool installieren, um die neue Firmware auf die Black Box
+zu flashen. Das geht entweder mit der grafischen Paketverwaltung Ihrer Unix-Distribution oder
+mit dem passenden Befehl im Terminal, zum Beispiel \textit{„sudo apt-get esptool“},
+wie im Bild gezeigt. Geben Sie bei Nachfrage das Passwort des sudo-Benutzers ein, drücken Sie ENTER und warten Sie.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{figures/apt_get_esptool.png}
-    \caption{Installation des esptool-Pakets unter Ubuntu.}
+    \caption{Installation des Pakets esptool unter Ubuntu.}
 \end{figure}
 
-Als Nächstes musst du Python installieren, falls du es noch nicht installiert hast, da das esptool in der Sprache Python geschrieben ist. Gib daher den Befehl \textit{„sudo apt-get python“} ein, wie im Bild gezeigt. Gib bei Aufforderung erneut das Passwort des Sudo-Benutzers ein, drücke EINGABE und warte.
+Als Nächstes müssen Sie Python installieren, falls nicht vorhanden, da esptool in Python geschrieben ist.
+Geben Sie also den Befehl \textit{„sudo apt-get python“} ein, wie im Bild gezeigt. Geben Sie auch hier bei
+Nachfrage das Passwort des sudo-Benutzers ein, drücken Sie ENTER und warten Sie.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{figures/apt_get_python.png}
-    \caption{Installation des Python-Pakets unter Ubuntu.}
+    \caption{Installation des Pakets python unter Ubuntu.}
 \end{figure}
 
-Sobald beide Pakete installiert sind, gib \textit{„sudo tail -f /var/log/messages“} im Terminal ein, wie im Bild gezeigt, um die Logdatei in Echtzeit zu überwachen. Diese zeigt an, welchem COM-Port die Blackbox vom Betriebssystem zugewiesen wird.~Gib bei Aufforderung das Passwort des Sudo-Benutzers ein und drücke EINGABE.~\textbf{Jetzt können wir die Blackbox anschließen}.
+Sind beide Pakete installiert, geben Sie \textit{„sudo tail -f /var/log/messages“} im
+Terminal ein, wie im Bild gezeigt, um die Protokolldatei in Echtzeit zu verfolgen. Sie zeigt uns,
+welchem COM-Port die Black Box vom Betriebssystem (OS) zugeordnet wird.~Geben Sie bei Nachfrage das
+Passwort des sudo-Benutzers ein und drücken Sie ENTER.~\textbf{Jetzt können wir die Black Box anschließen}.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{figures/tail_com.png}
-    \caption{Echtzeit-Überwachung der COM-Verbindungen.}
+    \caption{COM-Verbindungen in Echtzeit überwachen.}
 \end{figure}
 
-Die Blackbox verfügt auf der Rückseite über einen kleinen Micro-USB-Anschluss, wie in Abbildung~\ref{fig:black_box_labels} zu sehen ist. Schließe also die Micro-USB-Seite des Kabels an die Blackbox an. Verbinde danach die USB-Seite des Kabels mit einem freien USB-Anschluss deines Computers.
+Die Black Box hat auf der Rückseite einen kleinen Micro-USB-Anschluss, wie in
+Abbildung~\ref{fig:black_box_labels} zu sehen. Verbinden Sie also die Micro-USB-Seite des Kabels mit der
+Black Box. Stecken Sie danach die USB-Seite des Kabels in einen freien USB-Anschluss Ihres Computers.
 
-\textbf{WICHTIG!} Beide Seiten des Kabels passen nur in einer Richtung in die entsprechenden Buchsen. Wende daher keine Gewalt an, da du sonst den Anschluss des ToM+ oder deines Computers beschädigen könntest. Versuche, den Stecker umzudrehen, und prüfe, ob es so passt.\\
+\textbf{DENKEN SIE DARAN!} Beide Kabelenden passen nur in einer Richtung in die jeweiligen Buchsen;
+wenden Sie also keine Gewalt an, sonst riskieren Sie, die Buchse von ToM+ oder die Ihres Computers zu beschädigen. Versuchen Sie es
+mit der anderen Seite.\\
 
-Sobald du die Blackbox an den Computer anschließt, solltest du eine Ausgabe erhalten, die der hier im Codeblock gezeigten ähnelt.
+Sobald Sie die Black Box an den Computer anschließen, sollten Sie eine Ausgabe ähnlich
+der im Codeblock unten erhalten.
 
 \begin{lstlisting}[language=bash]
 Oct 15 11:05:14 Kubuntu2004 kernel: [ 172.232228] usb 1-3: new full-speed USB
@@ -327,13 +492,22 @@ Oct 15 11:05:14 Kubuntu2004 mtp-probe: checking bus 1, device 3:
 Oct 15 11:05:14 Kubuntu2004 mtp-probe: bus: 1, device: 3 was not an MTP device
 \end{lstlisting}
 
-Die Zeile, die uns interessiert, ist diese: \textit{„cp210x converter now attached to ttyUSB0“}, wobei das Wort \textbf{„ttyUSB0“} die serielle Schnittstelle ist, an der die Blackbox angeschlossen ist. Notiere dir daher diesen Port (der von meinem abweichen kann), da wir ihn beim Hochladen der neuen Firmware benötigen.
+Uns interessiert diese Zeile: \textit{„cp210x converter now
+attached to ttyUSB0“}, wobei \textbf{„ttyUSB0“} der serielle
+Port ist, an dem die Black Box hängt. Notieren Sie diesen Port, der sich
+von meinem unterscheiden kann, denn wir brauchen ihn beim Hochladen der neuen Firmware.
 
-\subsection{Der Ablauf des Updates}
+\subsection{Der Update-Ablauf}
 
-Navigiere mit deinem Dateimanager in den Ordner, in dem die Firmware-\textit{.bin}-Datei gespeichert ist, und öffne dort ein Terminal, indem du mit der rechten Maustaste auf den Ordner klickst und die Option \textbf{„Terminal öffnen“} aus dem Kontextmenü wählst. Alternativ kannst du auch manuell mit dem Befehl „cd“ durch deine Ordner navigieren, bis du den richtigen Ordner gefunden hast.
+Navigieren Sie mit Ihrem Dateimanager in den Ordner, in dem die \textit{.bin}-Datei der Firmware liegt, und
+öffnen Sie dort ein Terminal: Rechtsklick auf den Ordner und Option \textbf{„Open Terminal“}
+im Kontextmenü wählen. Oder Sie navigieren, wenn Sie möchten, mit dem Befehl „cd“ von Hand
+durch Ihre Ordner, bis Sie den richtigen gefunden haben.
 
-Sobald du dich im richtigen Verzeichnis befindest, führe diesen langen und etwas trockenen Befehl aus. Ersetze dabei \textit{„ttyUSBx“} durch den Namen der seriellen Schnittstelle, den wir im vorherigen Schritt notiert haben (z.\,B. \textit{„ttyUSB0“}), und \textit{„ESP32\_FwXX.bin“} durch den Namen der \textit{„.bin“}-Datei, die die auf ToM+ zu ladende Firmware-Version enthält (z.\,B. \textit{„ESP32\_Fw23.bin“}).
+Sobald Sie im richtigen Verzeichnis sind, führen Sie diesen langen und langweiligen Befehl aus. Ersetzen Sie dabei \textit{„ttyUSBx“} durch den
+im vorigen Schritt notierten Namen des seriellen Ports (z. B. \textit{„ttyUSB0“}) und \textit{„ESP32\_FwXX.bin“} durch
+den Namen der \textit{„.bin“}-Datei mit der Firmware-Version, die auf ToM+ geladen werden soll
+(z. B. \textit{„ESP32\_Fw23.bin“}).
 
 \begin{verbatim}
     python /usr/share/esptool/esptool.py --chip auto --port /dev/ttyUSBx --baud
@@ -341,7 +515,7 @@ Sobald du dich im richtigen Verzeichnis befindest, führe diesen langen und etwa
 --flash_freq 40m --flash_size 4MB 0x10000 ESP32_FwXX.bin
 \end{verbatim}
 
-Du solltest eine Ausgabe ähnlich der folgenden erhalten:
+Sie sollten eine Ausgabe ähnlich der folgenden erhalten:
 
 \begin{lstlisting}[language=bash]
 Serial port /dev/ttyUSB0
@@ -366,8 +540,15 @@ Leaving...
 Hard resetting via RTS pin...
 \end{lstlisting}
 
-Schließe nun dieses Fenster und alle anderen. Anschließend kannst du das Kabel sicher von deinem PC und vom ToM+ trennen. Erst nach diesen Schritten kannst du die normale Stromversorgung des ToM+ wiederherstellen, indem du den Schalter in den Zustand 1 bringst und deinen Twizy mit dem Zündschlüssel einschaltest.
+Schließen Sie nun dieses und alle anderen Fenster; dann können Sie das Kabel gefahrlos
+von PC und ToM+ trennen. Erst danach dürfen Sie die normale Stromversorgung von ToM+ wiederherstellen,
+indem Sie den Schalter auf 1 stellen und Ihren Twizy mit dem Zündschlüssel einschalten.
 
-Um deine vorherigen Konfigurationen wiederherzustellen, rufe die ToM+-Einstellungsseite auf, indem du auf die drei Punkte in der oberen rechten Ecke drückst, und drücke dann die Beenden-Taste, ohne etwas zu ändern. Auf diese Weise wird die im Blackbox-Speicher gespeicherte Datenstruktur aktualisiert und deine Einstellungen sind wieder vorhanden.\\
+Um Ihre bisherigen Einstellungen wiederherzustellen, öffnen Sie die Einstellungsseite von ToM+ über
+die drei Punkte oben rechts und klicken Sie dann auf die Schaltfläche zum Verlassen, ohne
+etwas zu ändern. So wird die im Speicher der Black Box gespeicherte Datenstruktur aktualisiert,
+und Ihre Einstellungen sind wieder da.\\
 
-\textbf{Herzlichen Glückwunsch!} Du hast den gesamten Update-Vorgang abgeschlossen. Genieße nun die neue Firmware und denke daran, mir Fehler oder Probleme per privater Nachricht zu melden, eventuell mit einem beigefügten Bild.
+\textbf{Herzlichen Glückwunsch!} Sie haben das ganze Update abgeschlossen. Viel Spaß mit der neuen Firmware,
+und denken Sie daran, mir Fehler oder Probleme per Privatnachricht zu melden, am besten
+mit einem Bild.

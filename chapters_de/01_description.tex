@@ -1,66 +1,66 @@
 \chapter*{Vorwort}
 
-\textit{Dies ist das offizielle ToM+-Benutzerhandbuch, das von mir (Fabio Java) eigenhändig in englischer Sprache verfasst wurde, ohne den Einsatz
-von KI-Tools – weder in diesem Handbuch noch im Code, auf dem ToM+ basiert. Andere Sprachen
-als Englisch wurden automatisch mithilfe von} \href{https://www.deepl.com/en/translator}{DeepL} übersetzt.\\
+\textit{Dies ist das offizielle Benutzerhandbuch von ToM+, von mir (Fabio Java) selbst auf Englisch geschrieben, ohne
+irgendein KI-Werkzeug, weder für dieses Handbuch noch für den Code, mit dem ToM+ arbeitet. Die anderen Sprachen
+wurden automatisch übersetzt, entweder mit einem KI-Sprachmodell (LLM) oder mit} \href{https://www.deepl.com/en/translator}{DeepL}.\\
 
-\textit{In einer Zeit der automatisierten Inhaltserstellung hebt sich dieses Handbuch von anderen ab, und Sie können
-sicher sein, dass alle bereitgestellten Funktionen und die Benutzeroberfläche von Menschen verfasst wurden.
-Das macht dieses Projekt unter allen Alternativen einzigartig: Genau zu wissen,
-was der Code tut, ist der Schlüssel dazu, bewusst neue Funktionen zu entwickeln, Fehler zu beheben und
-bei Bedarf anderen ToM+-Besitzern Support zu garantieren.}\\
+\textit{In einer Zeit automatisch erzeugter Inhalte hebt sich dieses Handbuch ab, und Sie können
+sicher sein, dass alle beschriebenen Funktionen und die Benutzeroberfläche von einem Menschen geschrieben wurden.
+Genau das macht dieses Projekt unter allen Alternativen einzigartig: Wer genau weiß,
+was der Code tut, kann bewusst neue Funktionen entwickeln, Fehler beheben und
+anderen ToM+-Besitzern bei Bedarf Unterstützung garantieren.}\\
 
-\textit{ToM+ entwickelt sich dank seiner großen Community, die aus dem} \href{https://www.twizy-forum.de/twiz-o-meter}{deutschen Twizy-Forum} hervorgegangen ist, ständig weiter. \textit{Wenn Sie 
-ein ToM+-Gerät erwerben möchten, senden Sie mir bitte eine E-Mail an} \textbf{info.twizometer@gmail.com}.
-\textit{Wenn Sie eine neue Funktion vorschlagen, einen Fehler oder sogar einen Tippfehler in diesem
-Handbuch melden möchten, senden Sie mir bitte eine E-Mail oder erstellen Sie einen Pull-Request auf} \href{https://codeberg.org/fabio-java/ToM-Wizard}{Codeberg}.\\
+\textit{ToM+ entwickelt sich ständig weiter, mit Hilfe seiner großen Community, die im} \href{https://www.twizy-forum.de/twiz-o-meter}{deutschen Twizy-Forum} \textit{entstanden ist. Wenn Sie
+ein ToM+ haben möchten, schreiben Sie mir eine E-Mail an} \textbf{info.twizometer@gmail.com}.
+\textit{Wenn Sie eine neue Funktion vorschlagen, einen Fehler oder auch nur einen Tippfehler in diesem
+Handbuch melden möchten, schreiben Sie mir bitte eine E-Mail oder öffnen Sie einen Pull Request auf} \href{https://codeberg.org/fabio-java/ToM-Wizard}{Codeberg}.\\
 
-\textit{Wenn Sie ein Standard-ToM oder ein BigToM besitzen, können Sie ebenfalls auf dieses Benutzerhandbuch zurückgreifen,
-da die Funktionen im Wesentlichen identisch sind, mit Ausnahme des Standard-ToM, bei dem die Dashboard-Seite
-und die 3D-Ladeseiten fehlen.}\\
+\textit{Wenn Sie einen Standard-ToM oder einen BigToM besitzen, können Sie dieses Handbuch ebenfalls verwenden,
+da die Funktionen im Wesentlichen gleich sind; beim Standard-ToM fehlen lediglich die Dashboard-Seite
+und die 3D-Ladeseiten.}\\
 
-\textit{ToM ist kein kommerzielles Produkt und wird von einem Hobbybastler wie mir in Handarbeit hergestellt; jedes 
-Exemplar ist ein Unikat und muss als Prototyp betrachtet werden, ohne CE-Zeichen oder sonstige 
-offizielle Prüfungen. Das Twiz O’meter liest Daten vom CAN-Bus aus, ohne dass
-Änderungen am Fahrzeug vorgenommen werden müssen; ich übernehme jedoch keine Haftung für dessen Einbau
+\textit{ToM ist kein kommerzielles Produkt, sondern wird von einem Hobbybastler wie mir von Hand gefertigt. Jedes
+Gerät ist ein Einzelstück und muss als Prototyp betrachtet werden, ohne CE-Kennzeichen oder andere
+offizielle Prüfungen. Twiz O'meter liest Daten vom CAN-Bus, ohne
+Änderungen am Fahrzeug vorzunehmen, ich übernehme jedoch keine Verantwortung für Einbau
 und Nutzung.}\\
 
-\textit{Diese Bedienungsanleitung wurde am 03.09.2026 auf die ESP-Firmware-Version 2.4 aktualisiert.}
+\textit{Dieses Benutzerhandbuch entspricht der ESP-Firmware-Version 2.4, Stand 03/09/2026.}
 
 
-\chapter{Beschreibung und Funktionsübersicht}
+\chapter{Beschreibung und Funktionsliste}
 
-\section{Die wichtigsten Funktionen des ToM+}
+\section{Die wichtigsten Funktionen von ToM+}
 
-ToM+ verfügt über zahlreiche Funktionen und kann im Zuge der Firmware-Entwicklung
-laufend aktualisiert werden. In den folgenden Abschnitten werde ich Ihnen eine kurze Einführung in die
-Funktionen geben, um Ihnen einen Eindruck von der Art des Produkts zu vermitteln, das ich später in dieser Anleitung näher erläutern werde.
+ToM+ bietet viele Funktionen und kann mit der Weiterentwicklung der Firmware ständig
+aktualisiert werden. In den nächsten Abschnitten gebe ich Ihnen eine kurze Einführung in seine
+Funktionen, damit Sie eine Vorstellung von dem Produkt bekommen, das ich später im Handbuch erkläre.
 
-\subsection{Ein neues Twizy-Armaturenbrett}
+\subsection{Ein neues Twizy-Dashboard}
 
-Da das Armaturenbrett unseres Twizy nur einige wenige Werte anzeigt, wie beispielsweise die Geschwindigkeit und die
-verbleibende Reichweite in Kilometern, habe ich mich entschlossen, dieses coole Display zu entwickeln, das weitaus
-mehr Daten anzeigt, indem es diese direkt vom CAN-Bus des Twizy über den OBD-Anschluss
-im linken Handschuhfach ausliest. ToM „erfasst“ lediglich die vom Twizy gesendeten Werte und
-zeigt sie dann auf dem LCD-Display an, was zahlreiche weitere Funktionen ermöglicht. ToM verfügt über einen winzigen,
-aber leistungsstarken Speicher, der einige dieser Werte während der Fahrt speichern kann, um
-Ihnen einen Fahrverlauf zu liefern. Dank dieser Speicherfunktion ist es möglich,
-Ihre Konfigurationen und individuellen Einstellungen auf dem ToM zu speichern – auch nach einem Firmware-Update.
+Da das Dashboard unseres Twizy nur wenige Werte anzeigt, wie die Geschwindigkeit und die
+verbleibenden Kilometer, habe ich dieses tolle Display entwickelt, das viel
+mehr Daten anzeigt. Es liest sie direkt vom CAN-Bus des Twizy über den OBD-Anschluss
+im linken Handschuhfach. ToM „hört“ einfach die Werte mit, die der Twizy sendet, und
+ zeigt sie auf dem LCD-Display an, was viele weitere Funktionen ermöglicht. ToM hat einen kleinen,
+aber leistungsfähigen Speicher, der einige dieser Werte während der Fahrt speichern kann, um Ihnen
+einen Fahrtverlauf zu liefern. Dank dieser Speicherfähigkeit können auch
+Ihre Einstellungen und Anpassungen auf dem ToM gespeichert werden, sogar über ein Firmware-Update hinweg.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{figures/dashboard.jpg}
-    \caption{Armaturenbrett des ToM+}
+    \caption{Dashboard des ToM+}
 \end{figure}
 
-Es versucht, den Stil des ursprünglichen Twizy-Armaturenbretts beizubehalten, jedoch mit einem moderneren und
-3D-ähnlichen Erscheinungsbild.
-Wie beim Original werden der Akkustand, der Gang, die verbleibende Reichweite in Kilometern, die Geschwindigkeit und die Uhrzeit angezeigt.
-Ich habe jedoch den genauen \textbf{Akkustand in Prozent}, das Motordrehmoment, einige Statussymbole, Fahrteninformationen und viele weitere Elemente hinzugefügt, die Sie nach Belieben konfigurieren können und auf die wir später noch im Detail eingehen werden.
+Es versucht, den Stil des originalen Twizy-Dashboards beizubehalten, jedoch mit einem moderneren
+3D-Look.
+Wie beim Original sehen Sie die Batterie, den Gang, die verbleibenden Kilometer, die Geschwindigkeit und die Uhrzeit.
+Hinzugekommen sind aber der genaue \textbf{Batterieladestand in Prozent}, das Motordrehmoment, einige Statussymbole, Fahrtinformationen und vieles mehr, das Sie nach Belieben konfigurieren können und das wir später im Detail ansehen.
 
-Die Hauptseite ist anpassbar, und Sie können auswählen, was darauf angezeigt werden soll, ebenso wie auf den anderen Seiten, durch die Sie mithilfe der Taste blättern können, die Sie am Scheibenwischerhebel anbringen können.
-Das allgemeine Erscheinungsbild der anderen Seiten ist in der Abbildung dargestellt, wobei ein Wert im Vordergrund und die anderen auf der linken Seite angezeigt werden. Unten
-können Sie die angezeigte Seite ändern, indem Sie auf das entsprechende Symbol tippen.
+Die Hauptseite ist anpassbar: Sie können wählen, was darauf angezeigt wird, ebenso wie auf den anderen Seiten, durch die Sie mit dem Taster blättern können, den Sie am Scheibenwischerhebel anbringen können.
+Das allgemeine Aussehen der anderen Seiten zeigt das Bild: ein Wert im Vordergrund und die übrigen auf der linken Seite. Unten
+können Sie die angezeigte Seite wechseln, indem Sie auf ihr Symbol tippen.
 
 \begin{figure}[H]
     \centering
@@ -68,20 +68,20 @@ können Sie die angezeigte Seite ändern, indem Sie auf das entsprechende Symbol
     \caption{Motorseite des ToM+}
 \end{figure}
 
-\subsection{WLAN-Konnektivität}
+\subsection{WLAN-Verbindung}
 
-Das in der schwarzen Box enthaltene ESP32-Board verfügt über die Fähigkeit, eine Verbindung zu einem WLAN-
-Netzwerkzugangspunkt herzustellen. Sobald das ToM+ verbunden ist, stehen Ihnen zahlreiche Möglichkeiten offen. So
-kann dieses Gerät beispielsweise dazu verwendet werden, Daten von Ihrem Twizy an Ihren persönlichen \textbf{MQTT}
-Broker übertragen, wo Sie diese Werte nutzen können, um Ihr Fahrzeug in Ihr IoT-System für die Hausautomation einzubinden. 
+Die ESP32-Platine in der Black Box kann sich mit einem WLAN-Zugangspunkt
+verbinden. Sobald ToM+ verbunden ist, können Sie viele Dinge tun. Zum
+Beispiel kann das Gerät Daten von Ihrem Twizy an Ihren eigenen \textbf{MQTT}-Broker
+übertragen, wo Sie diese Werte nutzen können, um Ihr Fahrzeug in Ihr Smart-Home- bzw. IoT-System einzubinden.
 
-Dies ist nicht die einzige Funktion im Zusammenhang mit der WLAN-Fähigkeit, über die das ToM+ verfügt. Es kann 
-auch als Zugangspunkt mit eigener SSID und eigenem Passwort fungieren und so ein privates Netzwerk ohne 
-Internetverbindung erstellen. Auf diese Weise können Sie eine sichere Verbindung herstellen und \textbf{akzeptieren, das Verbindungsprofil}
-aktiv zu lassen, auch wenn keine Internetverbindung besteht (dies wird in der Regel bei
-Android-Smartphones 10 Sekunden nach der ersten Verbindung durch eine Benachrichtigung angezeigt), um anschließend Ihre
-weiteren Konfigurationen auf einigen Webseiten vorzunehmen, die von ToM+ selbst gehostet werden. Geben Sie einfach
-in Ihrem bevorzugten Browser die statische private IPv4-Adresse von ToM (\textbf{\textit{192.188.1.188}}) ein und viel Spaß!
+Das ist nicht die einzige WLAN-Funktion von ToM+. Es kann auch
+selbst als Zugangspunkt mit eigener SSID und eigenem Passwort arbeiten und ein privates Netzwerk ohne
+Internetverbindung aufbauen. So können Sie sich sicher verbinden, \textbf{wobei Sie zustimmen, die Verbindung}
+ beizubehalten, auch wenn sie keinen Internetzugang bietet (auf Android-Telefonen erscheint dazu meist eine
+Benachrichtigung 10 Sekunden nach dem ersten Verbinden), und anschließend weitere
+Einstellungen auf den Webserver-Seiten vornehmen, die ToM+ selbst bereitstellt. Geben Sie einfach
+in Ihrem bevorzugten Browser die feste private IPv4-Adresse von ToM ein (\textbf{\textit{192.188.1.188}}) und los geht's!
 
 \begin{figure}[H]
     \centering
@@ -93,29 +93,29 @@ in Ihrem bevorzugten Browser die statische private IPv4-Adresse von ToM (\textbf
     \caption{Startseite des Webservers}
 \end{figure}
 
-Wie Sie in dieser neuen Version von ToM sehen können, ist der Webserver wesentlich umfassender und benutzerfreundlicher. Sie können problemlos durch die Seiten navigieren und Ihr Gerät nach Ihren Wünschen konfigurieren. Der Webserver ist zudem responsiv, sodass Sie ihn auch auf Ihrem Smartphone oder Tablet nutzen können.
+Wie Sie sehen, ist der Webserver in dieser neuen Version von ToM viel umfangreicher und benutzerfreundlicher. Sie können bequem durch die Seiten navigieren und Ihr Gerät nach Belieben konfigurieren. Der Webserver ist außerdem responsiv, sodass Sie ihn auch auf dem Smartphone oder Tablet nutzen können.
 
-\subsection{ToM-Smartphone-App}
+\subsection{Die ToM-App für das Telefon}
 
-Neben den Firmware-Updates für das LCD und die Blackbox wird auch eine minimalistische Android-App
-ständig auf dem neuesten Stand gehalten, mit der Sie die Echtzeitdaten Ihres Twizy über
-Ihr Smartphone überwachen können. 
+Zusammen mit den Firmware-Updates für LCD und Black Box wird auch eine einfache Android-App
+gepflegt, mit der Sie die Echtzeitdaten Ihres Twizy auf
+Ihrem Smartphone verfolgen können.
 
-Das Layout versucht, die ursprüngliche grafische Benutzeroberfläche von ToM nachzubilden, und nutzt das \textbf{MQTT}-Protokoll, um
-Werte von ToM+ an die App weiterzugeben und zu übertragen; daher müssen Sie die Konfiguration sowohl
-in der App als auch auf der ToM+-MQTT-Seite vornehmen und dabei die IN- und OUT-Themen vertauschen. Die App wird
-als \textbf{APK}-Datei bereitgestellt, ein gepacktes Installationsprogramm für Android-Anwendungen, mit dem
-Sie diese App auch ohne Internetverbindung installieren können. Sie ist \href{https://www.mediafire.com/file/du7px1bzq0zzdxu/TwizOMeter_v3.1.2.apk/file}{hier klicken} verfügbar.
+Das Layout ahmt die originale Benutzeroberfläche von ToM nach und nutzt das \textbf{MQTT}-Protokoll, um
+die Werte von ToM+ an die App zu übertragen. Sie müssen MQTT daher sowohl
+in der App als auch auf der MQTT-Seite von ToM+ konfigurieren und dabei die IN- und OUT-Topics vertauschen. Die App wird
+als \textbf{APK}-Datei verteilt, ein Installationspaket für Android-Apps, mit dem
+Sie die App auch ohne Internetverbindung installieren können. Sie ist \href{https://www.mediafire.com/file/du7px1bzq0zzdxu/TwizOMeter_v3.1.2.apk/file}{hier erhältlich}.
 
-Möglicherweise müssen Sie in Ihren Telefoneinstellungen die Option „Apps aus unbekannten Quellen installieren“ aktivieren, um eine Datei
-mit der Endung \textit{(.apk)} zu öffnen. Beim ersten Start wird möglicherweise ein Popup-Fenster angezeigt, das darauf hinweist, dass diese Anwendung
-für eine ältere Android-Version erstellt wurde, falls Sie ein neueres Smartphone besitzen: Klicken Sie einfach auf „OK“
-und ignorieren Sie die Meldung (die App funktioniert einwandfrei). Hier eine Vorschau auf die Lade- und Einstellungsseite der App:
+Möglicherweise müssen Sie in den Einstellungen Ihres Telefons die Option „Apps aus unbekannten Quellen installieren“ aktivieren, um eine Datei mit dieser
+Endung \textit{(.apk)} öffnen zu können. Beim ersten Start erscheint auf neueren Telefonen eventuell ein Hinweis, dass diese App
+für eine ältere Android-Version entwickelt wurde: Bestätigen Sie einfach mit OK
+und ignorieren Sie ihn (die App funktioniert trotzdem). Eine Vorschau der Lade- und der Einstellungsseite der App:
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{figures/tom_app_charging.png}
-    \caption{Ladeseite der ToM+ Android-App}
+    \caption{Ladeseite der ToM+-Android-App}
 \end{figure}
 
 \begin{figure}[H]
@@ -126,117 +126,117 @@ und ignorieren Sie die Meldung (die App funktioniert einwandfrei). Hier eine Vor
 
 \subsection{Kurzer Überblick über den Stromverbrauch}
 
-ToM nutzt die 12-V-Batteriestromversorgung, die direkt über den OBD-Stecker bezogen wird, und
-verbraucht dabei nur wenig Strom, wie die folgenden Messwerte zeigen.
+ToM wird von der 12-V-Batterie versorgt, direkt über den OBD-Anschluss, und
+verbraucht nur wenig, wie die Messungen unten zeigen.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.65\textwidth]{figures/consumption_off.png}
-    \caption{Stromverbrauch bei ausgeschaltetem Twizy}
+    \caption{Verbrauch bei ausgeschaltetem Twizy}
 \end{figure}
 
-Wenn die Hauptplatine aktiv ist und das Display eingeschaltet ist, beträgt der Stromverbrauch etwa 90 mA. Ist zudem das WLAN eingeschaltet, liegt der Stromverbrauch in etwa bei dem unten angegebenen Wert (möglicherweise etwas höher aufgrund der letzten Updates, mit denen die 3D-Grafik eingeführt wurde).
+Wenn die Hauptplatine aktiv und das Display eingeschaltet ist, verbraucht es etwa 90 mA. Ist zusätzlich das WLAN eingeschaltet, liegt der Verbrauch ungefähr beim unten gezeigten Wert (vielleicht etwas höher wegen der letzten Updates, die die 3D-Grafik eingeführt haben).
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.65\textwidth]{figures/consumption_on_wifi.png}
-    \caption{Stromverbrauch, wenn ToM+ eingeschaltet ist und WLAN aktiv ist}
+    \caption{Verbrauch von ToM+ im eingeschalteten Zustand mit WLAN}
 \end{figure}
 
-Wenn der Twizy ausgeschaltet ist, wechselt die Blackbox in den Ruhemodus und verbraucht 18 mA.
-Darüber hinaus ermöglicht Ihnen die Touch-Funktion eine wesentlich einfachere Interaktion mit dem
-Gerät und dessen LCD-Display. Da es eine resistive Touch-Technologie verwendet, können Sie  Ihre
-Finger oder einen kleinen Stylus aus hartem Kunststoff verwenden, um die Tasten zu betätigen. Es ist zwar nicht so leistungsstark wie
-  Armaturenbretter mit kapazitivem Touchscreen, aber wenn Sie es einmal ausprobiert haben, werden Sie nicht mehr darauf verzichten wollen, 
+Wenn der Twizy ausgeschaltet ist, geht die Black Box in den Ruhemodus und verbraucht 18 mA.
+Außerdem können Sie dank der Touch-Funktion viel einfacher mit dem
+Gerät und seinem LCD-Display arbeiten. Da es sich um einen resistiven Touchscreen handelt, können Sie die Tasten mit den
+ Fingern oder einem kleinen Eingabestift aus hartem Kunststoff drücken. Er ist nicht so leistungsfähig wie
+  kapazitive Touchscreen-Dashboards, aber wenn Sie ihn einmal ausprobiert haben, wollen Sie ihn nicht mehr missen,
   glauben Sie mir!
 
 \clearpage
 
-\section{Mitgeliefertes ToM+-Kit}
+\section{Lieferumfang des ToM+}
 
-Beim Versand wird das ToM+ in der Regel in einem braunen Karton verpackt, um die internen Platinen
-und Sensoren vor Stößen während des Transports zu schützen. In dieser neueren Version sind keine langen Kabel mehr erforderlich, sondern lediglich ein kürzeres, das an die interne ToM+-Hauptplatine angeschlossen ist und in einem kleinen schwarzen Kunststoffgehäuse
-untergebracht ist, das ich gewöhnlich als „Black Box“ bezeichne. Selbstverständlich ist auch das resistive LCD-Touchdisplay im Lieferumfang enthalten, auf dem Sie alle Funktionen anzeigen und konfigurieren können.
-Es werden keine Schrauben oder Klebeband mehr benötigt! Nur noch ein einfaches Clip-On-Display, das direkt auf das ursprüngliche Armaturenbrett passt.
+ToM+ wird in der Regel in einem braunen Karton verschickt, der die internen Platinen
+und Sensoren beim Transport vor Stößen schützt. In dieser neueren Version sind keine langen Kabel mehr nötig, nur noch ein kürzeres, das mit der internen ToM+-Hauptplatine verbunden ist. Diese steckt in einem kleinen schwarzen Kunststoffgehäuse,
+das ich meist „Black Box“ nenne. Dazu gehört natürlich das resistive LCD-Touch-Display, auf dem Sie alles anzeigen und konfigurieren können.
+Keine Schrauben und kein Klebeband mehr! Das Display wird einfach aufgeclipst und sitzt direkt auf dem originalen Dashboard.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{figures/box.png}
-    \caption{Mitgeliefertes ToM+-Kit}
+    \caption{Lieferumfang des ToM+}
 \end{figure}
 
 \subsection{Die Black Box}
 
-Die Black Box ist die Hauptplatine von ToM+ und enthält die meisten Komponenten, die
-für den Betrieb des Systems erforderlich sind. Sie bietet:
+Die Black Box ist die Hauptplatine von ToM+ und enthält die meisten Bauteile, die
+das System zum Betrieb braucht. Sie bietet:
 \begin{itemize}
     \item Einen externen Anschluss für das LCD-Display;
-    \item Einen Erweiterungsstecker mit Stromversorgungs- und GPIO-Pins;
-    \item Einen integrierten OBD-Buchsenanschluss für den Twizy-CAN-Bus;
-    \item Einen Micro-USB-Anschluss für Firmware-Updates;
-    \item Eine Buchse für den Schalter am Scheibenwischerhebel.
-    \item Ein-/Ausschalter für ToM+
+    \item Einen Erweiterungsanschluss mit Stromversorgung und GPIO-Pins;
+    \item Eine eingebaute OBD-Buchse für den CAN-Bus des Twizy;
+    \item Einen microUSB-Anschluss für Firmware-Updates;
+    \item Eine Buchse für den Taster am Scheibenwischerhebel.
+    \item EIN/AUS-Schalter von ToM+
 \end{itemize}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.75\textwidth]{figures/black_box.jpg}
-    \caption{Die Blackbox}\label{fig:blackbox_components}
+    \caption{Die Black Box}\label{fig:blackbox_components}
 \end{figure}
 
-\subsection{Der Erweiterungsstecker}
+\subsection{Der Erweiterungsanschluss}
 
-Wenn Sie Ihr ToM+ weiter anpassen möchten, können Sie dies ganz einfach über den
-hier abgebildeten Stecker tun. Tatsächlich stellt er eine zusätzliche 5-V-Stromversorgung bereit, die von
-VCC (ehemals rotes Kabel) und GND (ehemals schwarzes Kabel) stammt, sodass Sie eine externe LED, einen
-kleinen Summer oder was auch immer Sie wünschen, mit Strom versorgen können. Die beiden anderen Kabel sind allgemeine Ein- und Ausgangspins:
-PIN1 (ehemals gelb) und PIN2 (ehemals blau). Sie können entweder als Ein- oder als Ausgang dienen, je nachdem, welche Einstellung Sie auf der \textit{„Erweiterungsseite“} des ToM-\textbf{Webservers} wählen. In dieser neuesten Version des Geräts ist der Erweiterungsstecker in die schwarze Box (ohne farbige Kabel) integriert, die Pinbelegung bleibt jedoch unverändert.
-Denken Sie daran, vor der Verwendung die Schutzabdeckung zu entfernen und eine Eingangsspannung von \textbf{maximal 3,3 V} zu verwenden. Bei höheren
-Spannungen müssen Sie einen geeigneten Widerstandsteiler vorsehen.
+Wenn Sie Ihr ToM+ weiter anpassen möchten, geht das ganz einfach über den Anschluss
+im Bild. Er liefert eine zusätzliche 5-V-Versorgung über
+VCC (früher rotes Kabel) und GND (früher schwarzes Kabel), sodass Sie eine externe LED, einen
+kleinen Summer oder was immer Sie möchten versorgen können. Die beiden anderen Kabel sind universelle Ein-/Ausgangs-Pins
+(GPIO), PIN1 (früher gelb) und PIN2 (früher blau). Sie können als Eingang oder als Ausgang arbeiten, je nachdem, was Sie auf der \textit{„Expansion“-Seite} des ToM-\textbf{Webservers} einstellen. In der neuesten Version des Geräts ist der Erweiterungsanschluss in die Black Box integriert (ohne farbige Kabel), die Pinbelegung bleibt aber gleich.
+Denken Sie daran, vor der Verwendung die Schutzabdeckung zu entfernen und eine Eingangsspannung von \textbf{höchstens 3,3V} zu verwenden. Bei höheren
+Spannungen sehen Sie einen passenden Spannungsteiler vor.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.7\textwidth]{figures/expansion_bb.jpg}
-    \caption{Erweiterungsstecker}\label{fig:expansion_pinout}
+    \caption{Erweiterungsanschluss}\label{fig:expansion_pinout}
 \end{figure}
 
-\subsection{Das LCD-Display und der Ständer}
+\subsection{Das LCD-Display und die Halterung}
 
-Das resistive Touch-LCD-Display ist in einen 3D-gedruckten Ständer eingebettet, der auf das Original-Armaturenbrett aufgesteckt wird. Auf Wunsch erhalten Sie auch eine eigenständige 3D-Halterung, mit der Sie das Display wie das Standard-ToM am Handschuhfach befestigen können. Auf diese Weise verfügen Sie über ein 2-in-1-Gerät, das je nach Wunsch sowohl aufgesteckt als auch eigenständig verwendet werden kann. Für Firmware-Updates steht ein microSD-Steckplatz zur Verfügung.
+Das resistive LCD-Touch-Display sitzt in einer 3D-gedruckten Halterung, die auf das originale Dashboard geclipst wird. Auf Wunsch können Sie auch eine freistehende 3D-Halterung bekommen, um das Display wie beim Standard-ToM auf dem Handschuhfach zu montieren. So haben Sie ein 2-in-1-Gerät, das sich nach Belieben aufclipsen oder freistehend verwenden lässt. Ein microSD-Steckplatz ist für Firmware-Updates zugänglich.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{figures/display.png}
-    \caption{LCD-Display zum Aufstecken}
+    \caption{LCD-Display zum Aufclipsen}
 \end{figure}
 
-Das Display, das – wie auf den Abbildungen zu sehen – mit einer Schutzfolie versehen ist, kann in den 3D-Behälter eingesetzt werden, um einen verstellbaren Ständer zu erhalten, den Sie an einer beliebigen Stelle aufstellen können.
+Das Display wird mit einer Schutzfolie geliefert, wie in den Bildern zu sehen, und kann in das 3D-Gehäuse eingesetzt werden. So erhalten Sie eine verstellbare Halterung, die Sie aufstellen können, wo Sie möchten.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{figures/3d_stand_wdisplay.png}
-    \caption{LCD-Display als Standalone-Version}
+    \caption{Freistehendes LCD-Display}
 \end{figure}
 
-In der Standalone-Version können Sie das Display mit der Abdeckung und den Schrauben befestigen, die Sie zusammen mit dem zusammenklappbaren 3D-Ständer in der Verpackung vorfinden, wie in den folgenden Abbildungen dargestellt.
+In der freistehenden Version können Sie es mit dem Deckel und den Schrauben befestigen, die zusammen mit der faltbaren 3D-Halterung im Paket liegen, wie in den Bildern unten gezeigt.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{figures/back_cover.png}
-    \caption{Mitgelieferte LCD-Abdeckung}\label{fig:back_cover}
+    \caption{Mitgelieferter LCD-Deckel}\label{fig:back_cover}
 \end{figure}
 
-Der 3D-Ständer verfügt außerdem über Löcher an der Basis, falls Sie ihn am Handschuhfach befestigen möchten. Die übrigen Löcher am Rahmen dienen zur Befestigung der Rückabdeckung, um das Display im Inneren an seinem Platz zu halten.
+Die 3D-Halterung hat außerdem Löcher im Boden, falls Sie sie auf dem Handschuhfach festschrauben möchten. Die übrigen Löcher im Rahmen dienen dazu, den hinteren Deckel festzuschrauben, damit das Display im Inneren an seinem Platz bleibt.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{figures/bottom_cover_screwholes.png}
-    \caption{Schraubbefestigung der LCD-Abdeckung}\label{fig:bottom_cover_screwholes}
+    \caption{Verschraubung des LCD-Deckels}\label{fig:bottom_cover_screwholes}
 \end{figure}
 
-\subsection{Weitere nützliche Komponenten}
+\subsection{Weiteres nützliches Zubehör}
 
-Im Lieferumfang ist ein Kabelbinder enthalten, mit dem der 3D-gedruckte Halter für den Knopf am rechten Scheibenwischerhebel (ebenfalls im Lieferumfang enthalten) befestigt werden kann. Darüber hinaus gibt es einen Bonus-Aufkleber, falls Sie das Projekt unterstützen möchten, indem Sie ihn irgendwo an Ihrem Twizy anbringen.
+Im Paket liegt ein Kabelbinder, mit dem Sie die 3D-gedruckte Halterung des Tasters am rechten Scheibenwischerhebel befestigen (ebenfalls enthalten). Außerdem gibt es einen Bonus-Aufkleber, falls Sie das Projekt unterstützen und ihn irgendwo auf Ihren Twizy kleben möchten.
 
 \begin{figure}[H]
     \centering
@@ -247,7 +247,7 @@ Im Lieferumfang ist ein Kabelbinder enthalten, mit dem der 3D-gedruckte Halter f
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{figures/wiper_stalk_button.jpg}
-    \caption{3D-gedruckter Knopf für den Scheibenwischerhebel}\label{fig:wiper_stalk_button}
+    \caption{3D-gedruckter Taster für den Scheibenwischerhebel}\label{fig:wiper_stalk_button}
 \end{figure}
 
 \begin{figure}[H]
